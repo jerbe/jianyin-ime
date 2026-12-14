@@ -158,4 +158,5 @@ if __name__ == "__main__":
     try:
         actions[sys.argv[1]]()
     except (ValueError, KeyError, IndexError, OSError, subprocess.CalledProcessError) as error:
-        sys.exit(f"Release check failed: {error}")
+        print(f"::error::Release check failed: {error}", file=sys.stderr)
+        sys.exit(1)
