@@ -2,23 +2,44 @@ name: 简隐输入法发布
 
 on:
   push:
+    branches: [main]
     tags: ['v*.*.*']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch' || !github.event.deleted
+    if: '!github.event.deleted'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
       apk: ${{ steps.version.outputs.apk }}
+    env:
+      SIGN_APK: ${{ github.event_name == 'workflow_dispatch' || github.ref_type == 'tag' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+
+      - name: Validate tag and signing configuration
+        id: prepare
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: python3 -B tools/release.py prepare
+
+      - name: Test release checks
+        run: python3 -B -m unittest discover -s tools -p 'test_release.py' -v
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
         with:
@@ -27,29 +48,27 @@ jobs:
           cache: gradle
 
       - name: Install Android SDK
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
 
       - name: Test, lint and build universal APK
-        run: bash gradlew --no-daemon :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
+        env:
+          RELEASE_VERSION: ${{ steps.prepare.outputs.version }}
+          RELEASE_VERSION_CODE: ${{ steps.prepare.outputs.version_code }}
+        run: |
+          args=()
+          if [[ -n "$RELEASE_VERSION" ]]; then
+            args+=("-PreleaseVersion=$RELEASE_VERSION" "-PreleaseVersionCode=$RELEASE_VERSION_CODE")
+          fi
+          bash gradlew --no-daemon "${args[@]}" :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
 
       - name: Validate release version
         id: version
-        shell: bash
-        run: |
-          set -euo pipefail
-          metadata=app/build/outputs/apk/release/output-metadata.json
-          version=$(jq -er 'select(.applicationId == "com.jerbe.jianyin") | .elements | select(length == 1 and .[0].type == "SINGLE") | .[0].versionName' "$metadata")
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
-            echo "::error::Tag must match the APK version v$version"
-            exit 1
-          fi
-          unsigned=$(jq -er '.elements[0].outputFile' "$metadata")
-          [[ "$unsigned" == "JianYin-ime-v$version-release-unsigned.apk" ]]
-          echo "apk=${unsigned%-release-unsigned.apk}.apk" >> "$GITHUB_OUTPUT"
-          echo "unsigned=$unsigned" >> "$GITHUB_OUTPUT"
+        run: python3 -B tools/release.py metadata
 
       - name: Sign, verify and hash APK
+        if: env.SIGN_APK == 'true'
         shell: bash
         env:
           APK: ${{ steps.version.outputs.apk }}
@@ -60,10 +79,6 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          : "${ANDROID_KEYSTORE_BASE64:?Missing ANDROID_KEYSTORE_BASE64}"
-          : "${ANDROID_KEYSTORE_PASSWORD:?Missing ANDROID_KEYSTORE_PASSWORD}"
-          : "${ANDROID_KEY_ALIAS:?Missing ANDROID_KEY_ALIAS}"
-          : "${ANDROID_KEY_PASSWORD:?Missing ANDROID_KEY_PASSWORD}"
           store=$(mktemp "$RUNNER_TEMP/jianyin.XXXXXXXX")
           trap 'rm -f "$store"' EXIT
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$store"
@@ -76,7 +91,17 @@ jobs:
           java -jar "$signer" verify --verbose "$APK"
           sha256sum "$APK" > "$APK.sha256"
 
+      - name: Verify upgrade compatibility
+        if: env.SIGN_APK == 'true'
+        env:
+          APK: ${{ steps.version.outputs.apk }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ANDROID_SIGNING_CERT_SHA256: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
+        run: python3 -B tools/release.py upgrade
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: env.SIGN_APK == 'true'
         with:
           name: JianYin-ime
           path: |
@@ -84,25 +109,39 @@ jobs:
             dist/${{ steps.version.outputs.apk }}.sha256
           if-no-files-found: error
 
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verification-reports
+          path: |
+            app/build/reports/
+            app/build/test-results/
+          if-no-files-found: ignore
+
   publish:
     needs: build
     if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: ${{ github.workflow }}-publish
+      cancel-in-progress: false
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: JianYin-ime
           path: dist
 
       - name: Publish GitHub Release
-        working-directory: dist
         env:
           APK: ${{ needs.build.outputs.apk }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: |
-          sha256sum --check "$APK.sha256"
-          gh release create "$GITHUB_REF_NAME" "$APK" "$APK.sha256" \
-            --verify-tag --title "简隐输入法 $GITHUB_REF_NAME" --generate-notes
+        run: python3 -B tools/release.py publish

@@ -89,13 +89,13 @@ Gradle 项目名为 `JianYin-ime`，Android 应用 ID 和 Java 命名空间均�
 
 运行 `.\gradlew.bat assembleDebug`。
 
-当前版本的调试包输出到 `app/build/outputs/apk/debug/JianYin-ime-v0.1.1-debug.apk`。
+当前版本的调试包输出到 `app/build/outputs/apk/debug/JianYin-ime-v0.1.2-debug.apk`。
 
 运行 `.\gradlew.bat testDebugUnitTest` 可执行拼音回归测试和五笔全表查询校验。日常构建直接读取随项目提供的码表。需要重新生成五笔码表时，运行 `python -B tools/build_wubi.py` 下载并校验固定版本的源文件。已有缓存时可加 `--offline`。
 
 ## GitHub 发布
 
-当前版本为 `v0.1.1`，对应 `app/build.gradle` 中的 `versionName "0.1.1"` 和 `versionCode 101`。应用不含特定 CPU 架构的原生库，所有支持的设备共用一个 APK。词库加载线程数根据运行时可用的 CPU 核心数决定。
+本地默认版本为 `v0.1.2`，对应 `app/build.gradle` 中的版本名 `0.1.2` 和版本码 `102`。应用不含特定 CPU 架构的原生库，所有支持的设备共用一个 APK。词库加载线程数根据运行时可用的 CPU 核心数决定。
 
 在仓库的 **Settings → Secrets and variables → Actions** 中配置四个仓库密钥。正式升级包必须继续使用同一把发布密钥，请在仓库外妥善保管签名文件和密码。
 
@@ -106,9 +106,20 @@ Gradle 项目名为 `JianYin-ime`，Android 应用 ID 和 Java 命名空间均�
 | `ANDROID_KEY_ALIAS` | 签名密钥别名 |
 | `ANDROID_KEY_PASSWORD` | 签名密钥密码 |
 
-在 **Actions → 简隐输入法发布** 手动运行可生成 `JianYin-ime` 构建产物。推送与版本号一致的标签（如 `v0.1.1`）时，工作流会在词库测试、隐私检查、Lint、构建和签名验证通过后创建 GitHub Release。标签与版本号不符或缺少签名配置时会停止。
+推送到 `main` 或提交面向 `main` 的 PR 时，工作流自动执行发布检查测试、词库测试、隐私检查、Lint 和构建，无需签名密钥。测试与 Lint 报告会单独归档，失败时也会保存已有报告。
 
-发布附件只有 `JianYin-ime-v0.1.1.apk` 和 `JianYin-ime-v0.1.1.apk.sha256`。下载到同一目录后，运行 `sha256sum -c JianYin-ime-v0.1.1.apk.sha256` 核对安装包。调试包与正式发布包签名不同，无法直接互相覆盖。
+在 **Actions → 简隐输入法发布** 手动运行可生成签名的 `JianYin-ime` 构建产物。推送新版本标签（如 `v0.1.2`）时，工作流检出该标签对应的提交，从标签自动设置 APK 版本并创建 GitHub Release。后续发布 `v0.1.3` 等新标签时，无需另行修改源码中的默认版本。标签格式必须为 `v主版本.次版本.修订版本`，次版本与修订版本范围均为 0–99；版本码按 `主版本 × 10000 + 次版本 × 100 + 修订版本` 计算，必须为 1–2100000000。
+
+标签或签名配置缺失会在构建前停止。签名后会对照最高已发布稳定版本的 APK，检查签名证书一致且版本码递增；首次发布建立基准。也可在仓库 Actions Variables 中设置 `ANDROID_SIGNING_CERT_SHA256` 固定预期证书指纹，首次发布同样检查。重复运行同一标签时会验证已有发布附件并保留它们；附件缺失或校验失败时会报错。不同版本的发布步骤串行运行，防止较旧版本在较新版本之后发布。
+
+发布示例（先将所需代码提交到 `main`）：
+
+```sh
+git tag -a v0.1.2 -m "简隐输入法 v0.1.2"
+git push origin main v0.1.2
+```
+
+发布附件只有 `JianYin-ime-v0.1.2.apk` 和 `JianYin-ime-v0.1.2.apk.sha256`。下载到同一目录后，运行 `sha256sum -c JianYin-ime-v0.1.2.apk.sha256` 核对安装包。调试包与正式发布包签名不同，无法直接互相覆盖。
 
 ## 候选字号验收
 
