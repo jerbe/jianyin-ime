@@ -1,0 +1,119 @@
+import com.android.build.api.artifact.SingleArtifact
+
+plugins {
+    id "com.android.application"
+}
+
+def appPackage = "com.jerbe.jianyin"
+def privacySourceFiles = fileTree("src/main/java") { include "**/*.java" }
+def clipboardPreview = file("src/main/java/${appPackage.replace('.', '/')}/ime/ClipboardPreview.java")
+def clipboardReads = /\b(?:ClipboardManager|ClipData|ClipDescription|getPrimaryClip|getPrimaryClipDescription|hasPrimaryClip|CLIPBOARD_SERVICE)\b/
+def forbiddenPrivacyApis = [
+    "clipboard monitoring/writes": /\b(?:addPrimaryClipChangedListener|OnPrimaryClipChangedListener|setPrimaryClip|clearPrimaryClip)\b/,
+    "speech recognition": /\b(?:SpeechRecognizer|RecognizerIntent|switchInputMethod)\b/,
+    "network clients": /\b(?:HttpURLConnection|HttpsURLConnection|Socket|DatagramSocket|OkHttpClient|Retrofit|WebSocket|URLConnection)\b/,
+    "network APIs": /\b(?:android\.net\.(?:http|wifi\.p2p)|java\.net\.(?:URL|URI|HttpURLConnection|Socket))\b/,
+    "WebView": /\bandroid\.webkit\.WebView\b/
+]
+
+def checkManifestPrivacy = { File source ->
+    def manifest = new XmlSlurper().parse(source)
+    manifest.declareNamespace(android: "http://schemas.android.com/apk/res/android")
+    def permissionTags = ["uses-permission", "uses-permission-sdk-23", "uses-permission-sdk-m"]
+    def blockedPermissions = ["android.permission.INTERNET", "android.permission.RECORD_AUDIO"]
+    manifest.children().findAll { it.name() in permissionTags }.each { permission ->
+        def permissionName = permission.'@android:name'.text()
+        if (permissionName in blockedPermissions) {
+            throw new GradleException("Privacy check failed: ${source} requests ${permissionName}.")
+        }
+    }
+    def application = manifest.application[0]
+    if (application.'@android:allowBackup'.text() != "false") {
+        throw new GradleException("Privacy check failed: ${source} must disable backup.")
+    }
+    if (application.'@android:dataExtractionRules'.text() != "@xml/data_extraction_rules") {
+        throw new GradleException("Privacy check failed: ${source} must configure data extraction rules.")
+    }
+}
+
+tasks.register("verifyPrivacy") {
+    inputs.files(privacySourceFiles, "src/main/AndroidManifest.xml", "src/main/res/xml/data_extraction_rules.xml")
+    doLast {
+        checkManifestPrivacy(file("src/main/AndroidManifest.xml"))
+        def extraction = new XmlSlurper(false, false).parse(file("src/main/res/xml/data_extraction_rules.xml"))
+        ["cloud-backup", "device-transfer"].each { domain ->
+            def rules = extraction."${domain}".exclude.collect { [it.@domain.text(), it.@path.text()] } as Set
+            [["root", "."], ["file", "."], ["database", "."], ["sharedpref", "."]].each { required ->
+                if (!rules.contains(required)) {
+                    throw new GradleException("Privacy check failed: ${domain} must exclude ${required[0]}:${required[1]}.")
+                }
+            }
+        }
+
+        privacySourceFiles.each { source ->
+            source.eachLine { line, number ->
+                if (source != clipboardPreview && (line =~ clipboardReads)) {
+                    throw new GradleException("Privacy check failed: clipboard access outside ClipboardPreview in $source at line $number.")
+                }
+                forbiddenPrivacyApis.each { label, pattern ->
+                    if (line =~ pattern) {
+                        throw new GradleException("Privacy check failed: ${label} API in ${source}:${number}.")
+                    }
+                }
+            }
+        }
+    }
+}
+
+tasks.named("preBuild").configure { dependsOn("verifyPrivacy") }
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def suffix = variant.name.capitalize()
+        def manifest = variant.artifacts.get(SingleArtifact.MERGED_MANIFEST.INSTANCE)
+        def verifyManifest = tasks.register("verify${suffix}MergedPrivacy") {
+            inputs.file(manifest)
+            doLast { checkManifestPrivacy(manifest.get().asFile) }
+        }
+        tasks.configureEach {
+            if (name == "package${suffix}" || name == "process${suffix}Resources") dependsOn(verifyManifest)
+        }
+    }
+}
+
+android {
+    namespace appPackage
+    compileSdk 34
+
+    defaultConfig {
+        applicationId appPackage
+        minSdk 33
+        targetSdk 34
+        versionCode 101
+        versionName "0.1.1"
+        resValue "string", "app_version", "v${versionName}"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+base {
+    archivesName = "${rootProject.name}-v${android.defaultConfig.versionName}"
+}
+
+def dictionaryChecks = ["Pinyin", "Wubi"].collect { dictionary ->
+    tasks.register("verify" + dictionary + "Dictionary", JavaExec) {
+        group = "verification"
+        workingDir = rootProject.projectDir
+        classpath = files(tasks.named("compileDebugJavaWithJavac", JavaCompile).flatMap { it.destinationDirectory },
+                tasks.named("compileDebugUnitTestJavaWithJavac", JavaCompile).flatMap { it.destinationDirectory })
+        mainClass = "${appPackage}.ime.${dictionary}DictionaryTest"
+    }
+}
+
+tasks.withType(Test).configureEach {
+    if (name == "testDebugUnitTest") dependsOn(dictionaryChecks)
+}

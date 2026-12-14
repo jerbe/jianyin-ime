@@ -1,0 +1,12 @@
+.gradle/
+.idea/
+local.properties
+build/
+**/build/
+*.iml
+/dist/
+*.jks
+*.keystore
+*.p12
+/wx.png
+/zfb.jpg

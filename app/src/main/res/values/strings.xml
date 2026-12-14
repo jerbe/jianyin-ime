@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">简隐输入法</string>
+    <string name="enable_ime">到系统设置启用%1$s</string>
+    <string name="select_ime">切换到%1$s</string>
+    <string name="active_ime">正在使用%1$s</string>
+    <string name="clipboard_hint">点按粘贴，%1$s不保存剪贴板历史</string>
+    <string name="size_dp">%1$d dp</string>
+    <string name="candidate_size_hint">候选词和联想词共用此字号，默认 %1$d dp。</string>
+    <string name="about">关于</string>
+    <string name="close">关闭</string>
+    <string name="about_purpose">让输入数据留在你自己的设备上，是我做简隐输入法的初衷。</string>
+    <string name="about_local_data">简隐在本机处理输入，不上传你键入的文字、选词记录或剪贴板内容。</string>
+    <string name="about_privacy_title">为什么输入隐私很重要</string>
+    <string name="about_privacy_intro">一段没发出去的消息、一个家庭住址、一次关于健康的搜索，都可能透露你的私事。即使使用知名输入法，也值得了解它收集什么、用在哪里。</string>
+    <string name="about_privacy_risks">如果输入法过度收集你键入的文字，或滥用麦克风权限监听周围的谈话，这些信息就可能被用来建立用户画像、定向投放广告。隐私数据还可能被非法收集或交易，成为他人牟利的工具。</string>
+    <string name="repository">项目仓库</string>
+    <string name="repository_url" translatable="false">https://github.com/jerbe/jianyin-ime.git</string>
+    <string name="no_browser">未找到可打开链接的应用，请长按仓库地址复制。</string>
+    <string name="advantages">产品优势</string>
+    <string-array name="advantage_list">
+        <item>不申请联网或麦克风权限，不用你的输入数据投放广告。</item>
+        <item>默认开启隐私模式，不保存剪贴板历史。选词记忆由你开启，只存在本机，可随时清空。</item>
+        <item>拼音、九键和 86 五笔都能离线输入，支持简繁切换。</item>
+        <item>键盘高度、候选字号、皮肤和工具栏都能按习惯调整。</item>
+    </string-array>
+    <string name="donate">捐款支持</string>
+    <string name="donate_hint">如果简隐输入法对你有帮助，欢迎扫码支持后续开发与维护。</string>
+    <string name="donate_alipay">支付宝捐款二维码</string>
+    <string name="donate_wechat">微信支付捐款二维码</string>
+</resources>
