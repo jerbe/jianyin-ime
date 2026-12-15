@@ -112,6 +112,22 @@ class ReleaseChecksTest(unittest.TestCase):
         release.upgrade()
         self.assertEqual(download.call_args.args[0], "v0.1.2")
 
+    @patch.object(release, "download_release")
+    @patch.object(release, "apk_details", side_effect=[(102, "0.1.2", "a"), (102, "0.1.2", "b")])
+    @patch.object(release, "releases", return_value=[published("v0.1.2")])
+    def test_overwrite_still_requires_same_signing_certificate(self, history, details, download):
+        with self.assertRaisesRegex(ValueError, "signing certificate differs"):
+            release.upgrade()
+
+    @patch.object(release.subprocess, "run")
+    def test_upgrade_baseline_does_not_require_old_checksum_asset(self, command):
+        with tempfile.TemporaryDirectory() as directory:
+            self.assertEqual(release.download_release("v0.1.1", directory),
+                             Path(directory) / "JianYin-ime-v0.1.1.apk")
+        args = command.call_args.args[0]
+        self.assertEqual(args.count("--pattern"), 1)
+        self.assertIn("JianYin-ime-v0.1.1.apk", args)
+
     @patch.object(release.subprocess, "run")
     @patch.object(release, "releases", return_value=[])
     def test_first_release_uploads_only_verified_apk_and_checksum(self, history, command):
@@ -123,16 +139,26 @@ class ReleaseChecksTest(unittest.TestCase):
     @patch.object(release.subprocess, "run")
     @patch.object(release, "download_release")
     @patch.object(release, "releases", return_value=[published("v0.1.2")])
-    def test_rerun_preserves_existing_release(self, history, download, command):
+    def test_rerun_overwrites_existing_apk_and_checksum(self, history, download, command):
         release.publish()
-        download.assert_called_once()
+        download.assert_not_called()
+        command.assert_called_once_with([
+            "gh", "release", "upload", "v0.1.2", str(self.apk), str(self.apk) + ".sha256",
+            "--repo", "test/jianyin", "--clobber",
+        ], check=True)
+
+    @patch.object(release.subprocess, "run")
+    @patch.object(release, "releases", return_value=[published("v0.1.2")])
+    def test_overwrite_rejects_corrupt_new_artifact(self, history, command):
+        self.apk.write_bytes(b"tampered")
+        with self.assertRaisesRegex(ValueError, "checksum mismatch"):
+            release.publish()
         command.assert_not_called()
 
     @patch.object(release.subprocess, "run")
-    @patch.object(release, "download_release", side_effect=ValueError("APK checksum mismatch"))
-    @patch.object(release, "releases", return_value=[published("v0.1.2")])
-    def test_rerun_does_not_hide_broken_published_assets(self, history, download, command):
-        with self.assertRaisesRegex(ValueError, "checksum mismatch"):
+    @patch.object(release, "releases", return_value=[{**published("v0.1.2"), "draft": True}])
+    def test_overwrite_does_not_publish_a_draft(self, history, command):
+        with self.assertRaisesRegex(ValueError, "unpublished or prerelease"):
             release.publish()
         command.assert_not_called()
 

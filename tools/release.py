@@ -1,4 +1,4 @@
-"""Validate tag-driven Android releases and preserve published artifacts on reruns."""
+"""Validate tag-driven Android releases and replace matching assets on reruns."""
 
 import hashlib
 import json
@@ -82,10 +82,8 @@ def check_hash(apk):
 def download_release(tag, directory):
     name = f"JianYin-ime-{tag}.apk"
     subprocess.run(["gh", "release", "download", tag, "--repo", os.environ["GH_REPO"],
-                    "--pattern", name, "--pattern", name + ".sha256", "--dir", str(directory)], check=True)
-    apk = Path(directory) / name
-    check_hash(apk)
-    return apk
+                    "--pattern", name, "--dir", str(directory)], check=True)
+    return Path(directory) / name
 
 
 def apk_details(apk):
@@ -140,9 +138,11 @@ def publish():
     if existing:
         if existing["draft"] or existing["prerelease"]:
             raise ValueError("An unpublished or prerelease version already exists for this tag")
-        with tempfile.TemporaryDirectory() as directory:
-            download_release(tag, directory)
-        print(f"Release {tag} already exists with valid APK/checksum assets; preserving it")
+        subprocess.run([
+            "gh", "release", "upload", tag, str(apk), str(apk) + ".sha256", "--repo", os.environ["GH_REPO"],
+            "--clobber",
+        ], check=True)
+        print(f"Release {tag} APK and checksum assets replaced")
         return
     previous = latest_release(history)
     if previous and version_code(tag[1:]) <= version_code(previous["tag_name"][1:]):
