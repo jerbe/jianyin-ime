@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.drawable.GradientDrawable;
@@ -14,17 +15,21 @@ import android.os.SystemClock;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.TypedValue;
-import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
+import android.widget.AbsListView;
+import android.widget.BaseAdapter;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -60,10 +65,14 @@ final class KeyboardView extends LinearLayout {
     private static final int EXPANDED_COLUMNS = 6;
     private static final int EXPANDED_CONTROLS_DP = 46;
     private final JianYinImeService service;
+    private final DictionaryStore extensions;
+    private final int touchSlop;
     private AboutDialog aboutDialog;
     private final LinearLayout header, body;
+    private LinearLayout toolbar;
+    private CandidateStrip strip;
     private final List<Runnable> caseUpdates = new ArrayList<>();
-    private final Paint candidatePaint = new Paint();
+    private final Paint candidatePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private Palette colors;
     private Page page = Page.LETTERS;
     private String layout;
@@ -76,14 +85,16 @@ final class KeyboardView extends LinearLayout {
     private boolean tapUpper;
     private String composing = "", spelling = "", locked = "", lastWord = "";
     private List<String> choices = List.of();
+    private PinyinDictionary.Decoder decoder;
     private LinearLayout nineRail;
+    private SpellingAdapter spellings;
     private TextView nineAction;
     private final Runnable finishMultiTap = this::finishTap;
     private String tab;
     private final int codeHeightPx, rawHeightPx;
     private int height, candidateSize, candidateHeightPx, hintSize, hintHeightPx;
     private EditorInfo editor;
-    private View heldDelete;
+    private View heldDelete, space;
     private final SharedPreferences.OnSharedPreferenceChangeListener preferenceChange = (prefs, name) -> {
         if (page != Page.LETTERS && page != Page.NUMBERS && page != Page.MORE && page != Page.TOOLS) return;
         String nextLayout = JianYinPreferences.getLayout(getContext());
@@ -122,6 +133,8 @@ final class KeyboardView extends LinearLayout {
     KeyboardView(JianYinImeService service) {
         super(service);
         this.service = service;
+        extensions = DictionaryStore.get(service);
+        touchSlop = ViewConfiguration.get(service).getScaledTouchSlop();
         layout = JianYinPreferences.getLayout(service);
         chinese = preferredChinese = JianYinPreferences.isChinese(service);
         setOrientation(VERTICAL);
@@ -219,7 +232,7 @@ final class KeyboardView extends LinearLayout {
         if (connection() != null) connection().finishComposingText();
         clearState();
         if (page == Page.MORE || page == Page.CLIPBOARD) body.removeAllViews();
-        header.removeAllViews();
+        resetHeader();
     }
 
     private void clearState() {
@@ -298,18 +311,29 @@ final class KeyboardView extends LinearLayout {
 
     private void action(View v, int background, Runnable click) {
         GradientDrawable shape = new GradientDrawable();
-        shape.setColor(background);
         shape.setCornerRadius(dp(6));
-        GradientDrawable mask = new GradientDrawable();
-        mask.setColor(Color.WHITE);
-        mask.setCornerRadius(dp(6));
-        v.setBackground(new RippleDrawable(ColorStateList.valueOf((colors.text & 0xffffff) | 0x30000000), shape, mask));
+        if ((page == Page.LETTERS || page == Page.NUMBERS)
+                && (background == colors.key || background == colors.special)) {
+            int pressed = background == colors.key ? colors.special : colors.key;
+            shape.setColor(new ColorStateList(new int[][]{{android.R.attr.state_pressed}, {}},
+                    new int[]{pressed, background}));
+            v.setBackground(shape);
+        } else {
+            shape.setColor(background);
+            GradientDrawable mask = new GradientDrawable();
+            mask.setColor(Color.WHITE);
+            mask.setCornerRadius(dp(6));
+            v.setBackground(new RippleDrawable(ColorStateList.valueOf((colors.text & 0xffffff) | 0x30000000), shape, mask));
+        }
         v.setSoundEffectsEnabled(false);
         v.setOnClickListener(view -> { feedback(view); click.run(); });
     }
 
     private void add(LinearLayout row, View key, float weight, int color, Runnable click) {
         action(key, color, click);
+        if (page == Page.LETTERS || page == Page.NUMBERS || key == space) {
+            key.setOnTouchListener(new KeyPress(key));
+        }
         LayoutParams params = new LayoutParams(0, -1, weight);
         int gap = dp(2);
         int vertical = dp(height < 250 || page == Page.LAYOUT ? 2 : 3);
@@ -355,11 +379,14 @@ final class KeyboardView extends LinearLayout {
         }
         header.setLayoutParams(new LayoutParams(-1, barHeightPx));
         body.setLayoutParams(new LayoutParams(-1, dp(height) - barHeightPx - getPaddingBottom()));
+        resetHeader();
         renderHeader();
         stopDelete();
         caseUpdates.clear();
+        space = null;
         body.removeAllViews();
         nineRail = null;
+        spellings = null;
         nineAction = null;
         switch (page) {
             case LETTERS -> {
@@ -369,7 +396,7 @@ final class KeyboardView extends LinearLayout {
             }
             case NUMBERS -> numbers();
             case EMOJI -> collection(KeyboardCollections.EMOJI);
-            case PHRASES -> collection(KeyboardCollections.PHRASES);
+            case PHRASES -> collection(PhraseEditorActivity.groups(service));
             case SYMBOLS -> collection(KeyboardCollections.SYMBOLS);
             case TOOLS -> tools();
             case TOOLBAR -> customizeToolbar();
@@ -381,13 +408,30 @@ final class KeyboardView extends LinearLayout {
         }
     }
 
-    private void renderHeader() {
+    private void resetHeader() {
+        strip = null;
+        toolbar = null;
         header.removeAllViews();
+    }
+
+    private void renderHeader() {
         if (page == Page.MORE || (page == Page.LETTERS && (!choices.isEmpty() || !composing.isEmpty()))) {
-            candidateStrip();
+            if (toolbar != null) toolbar.setVisibility(GONE);
+            if (strip == null) strip = new CandidateStrip();
+            strip.update();
             return;
         }
+        if (page == Page.LETTERS) {
+            if (strip != null) strip.hide();
+            if (toolbar != null) {
+                toolbar.setVisibility(VISIBLE);
+                return;
+            }
+        } else {
+            resetHeader();
+        }
         LinearLayout bar = row(header);
+        if (page == Page.LETTERS) toolbar = bar;
         if (page != Page.LETTERS && page != Page.NUMBERS && page != Page.TOOLBAR) {
             icon(bar, "back", () -> show(home()));
             String title = switch (page) {
@@ -404,7 +448,6 @@ final class KeyboardView extends LinearLayout {
             bar.addView(text(title, 16, colors.text), new LayoutParams(0, -1, 5));
         } else {
             icon(bar, "menu", () -> show(Page.TOOLS));
-            icon(bar, "about", this::showAbout);
             LinearLayout shortcuts = horizontalList(bar, true);
             Set<String> hidden = JianYinPreferences.hiddenToolbarTools(service);
             for (ToolbarTool tool : toolbarTools) {
@@ -438,40 +481,97 @@ final class KeyboardView extends LinearLayout {
         return list;
     }
 
-    private void candidateStrip() {
-        if (!composing.isEmpty()) {
-            TextView code = text(spelling, CODE_SIZE, colors.muted);
+    private final class CandidateStrip {
+        private final TextView code = text("", CODE_SIZE, colors.muted);
+        private final TextView raw = text("", RAW_SIZE, colors.muted);
+        private final TextView close = text("×", 25, colors.muted);
+        private final CandidateWord[] words = new CandidateWord[16];
+        private final LinearLayout bar, list;
+        private final KeyboardIcon more;
+
+        CandidateStrip() {
             code.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
             code.setEllipsize(TextUtils.TruncateAt.START);
             code.setPadding(dp(10), 0, dp(6), 0);
             header.addView(code, new LayoutParams(-1, codeHeightPx));
-        }
-        LinearLayout bar = row(header);
-        LinearLayout list = horizontalList(bar, false);
-        for (String option : choices.subList(0, Math.min(16, choices.size()))) {
-            TextView word = text(outputText(option), candidateSize, list.getChildCount() == 0 ? colors.accent : colors.text);
-            word.setPadding(dp(11), 0, dp(11), 0);
-            action(word, Color.TRANSPARENT, () -> select(option));
-            list.addView(word, new LayoutParams(-2, -1));
-        }
-        if (!composing.isEmpty()) {
-            String original = composing;
-            TextView raw = text(original, RAW_SIZE, colors.muted);
+            bar = row(header);
+            list = horizontalList(bar, false);
             raw.setPadding(dp(10), 0, dp(10), 0);
-            action(raw, Color.TRANSPARENT, () -> literal(original));
+            action(raw, Color.TRANSPARENT, () -> literal(composing));
             list.addView(raw, new LayoutParams(-2, -1));
-        }
-        if (choices.isEmpty()) return;
-        boolean expanded = page == Page.MORE;
-        KeyboardIcon more = new KeyboardIcon(service, expanded ? "up" : "down", colors.text);
-        more.setContentDescription(expanded ? "收起候选" : "展开候选");
-        action(more, Color.TRANSPARENT, this::toggleExpanded);
-        bar.addView(more, new LayoutParams(dp(TOOL_WIDTH_DP), -1));
-        if (composing.isEmpty()) {
-            TextView close = text("×", 25, colors.muted);
+            boolean expanded = page == Page.MORE;
+            more = new KeyboardIcon(service, expanded ? "up" : "down", colors.text);
+            more.setContentDescription(expanded ? "收起候选" : "展开候选");
+            action(more, Color.TRANSPARENT, KeyboardView.this::toggleExpanded);
+            bar.addView(more, new LayoutParams(dp(TOOL_WIDTH_DP), -1));
             close.setContentDescription("关闭联想");
             action(close, Color.TRANSPARENT, () -> show(home()));
             bar.addView(close, new LayoutParams(dp(40), -1));
+        }
+
+        void hide() {
+            bar.setVisibility(GONE);
+            code.setVisibility(GONE);
+            code.setText("");
+            raw.setText("");
+        }
+
+        void update() {
+            bar.setVisibility(VISIBLE);
+            boolean predicting = composing.isEmpty();
+            code.setVisibility(predicting ? GONE : VISIBLE);
+            raw.setVisibility(predicting ? GONE : VISIBLE);
+            close.setVisibility(predicting ? VISIBLE : GONE);
+            more.setVisibility(choices.isEmpty() ? GONE : VISIBLE);
+            code.setText(spelling);
+            raw.setText(composing);
+            for (int i = 0; i < words.length; i++) {
+                if (i >= choices.size()) {
+                    if (words[i] == null) break;
+                    words[i].setVisibility(GONE);
+                    continue;
+                }
+                if (words[i] == null) {
+                    words[i] = new CandidateWord(i);
+                    list.addView(words[i], i, new LayoutParams(0, -1));
+                }
+                words[i].setVisibility(VISIBLE);
+                words[i].bind(outputText(choices.get(i)));
+            }
+            ((HorizontalScrollView) list.getParent()).scrollTo(0, 0);
+        }
+    }
+
+    @SuppressLint("ViewConstructor")
+    private final class CandidateWord extends View {
+        private final int color;
+        private final int inset = dp(11);
+        private String value = "";
+
+        CandidateWord(int index) {
+            super(service);
+            color = index == 0 ? colors.accent : colors.text;
+            action(this, Color.TRANSPARENT, () -> {
+                if (index < choices.size()) select(choices.get(index));
+            });
+        }
+
+        void bind(String text) {
+            if (value.equals(text)) return;
+            value = text;
+            setContentDescription(text);
+            int width = 2 * inset + (int) Math.ceil(candidatePaint.measureText(text));
+            if (getLayoutParams().width != width) {
+                getLayoutParams().width = width;
+                requestLayout();
+            }
+            invalidate();
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            candidatePaint.setColor(color);
+            float baseline = (getHeight() - candidatePaint.ascent() - candidatePaint.descent()) / 2f;
+            canvas.drawText(value, inset, baseline, candidatePaint);
         }
     }
 
@@ -603,12 +703,15 @@ final class KeyboardView extends LinearLayout {
 
     private void renderRail() {
         if (nineRail == null) return;
-        nineRail.removeAllViews();
-        if (nineAction != null) nineAction.setText(composing.isEmpty() ? "常用语" : "重输");
+        String label = composing.isEmpty() ? "常用语" : "重输";
+        if (nineAction != null && !label.contentEquals(nineAction.getText())) nineAction.setText(label);
         int offset = Math.max(locked.length(), composing.lastIndexOf('\'') + 1);
         String digits = composing.substring(Math.min(offset, composing.length()));
         List<String> options = chinese && !digits.isEmpty() ? PinyinDictionary.spellings(digits) : List.of();
         if (options.isEmpty()) {
+            if (spellings == null && nineRail.getChildCount() > 0) return;
+            spellings = null;
+            nineRail.removeAllViews();
             for (String mark : new String[]{",", ".", "?", "!", "、"}) {
                 String value = punctuation(mark);
                 TextView item = fittingText(value, 18, colors.text);
@@ -616,17 +719,53 @@ final class KeyboardView extends LinearLayout {
                 nineRail.addView(item, new LayoutParams(-1, 0, 1));
             }
         } else {
-            LinearLayout list = scroller(nineRail);
-            for (String option : options) {
-                TextView item = fittingText(option, 15, colors.text);
-                action(item, Color.TRANSPARENT, () -> {
-                    locked = composing.substring(0, offset) + option;
-                    String rest = digits.substring(Math.min(digits.length(), option.length()));
-                    composing = locked + (rest.isEmpty() ? "" : "'" + rest);
-                    updateComposition();
-                });
-                list.addView(item, new LayoutParams(-1, dp(40)));
+            if (spellings == null) spellings = new SpellingAdapter();
+            spellings.update(options, offset);
+        }
+    }
+
+    private final class SpellingAdapter extends BaseAdapter {
+        private final ListView list = new ListView(service);
+        private List<String> options = List.of();
+        private int offset;
+
+        SpellingAdapter() {
+            list.setDivider(null);
+            list.setSoundEffectsEnabled(false);
+            list.setVerticalScrollBarEnabled(false);
+            list.setAdapter(this);
+            list.setOnItemClickListener((parent, view, position, id) -> {
+                feedback(view);
+                String option = getItem(position);
+                String rest = composing.substring(Math.min(composing.length(), offset + option.length()));
+                locked = composing.substring(0, offset) + option;
+                composing = locked + (rest.isEmpty() ? "" : "'" + rest);
+                updateComposition();
+            });
+            nineRail.removeAllViews();
+            nineRail.addView(list, new LayoutParams(-1, -1));
+        }
+
+        void update(List<String> values, int start) {
+            offset = start;
+            if (options.equals(values)) return;
+            options = values;
+            notifyDataSetChanged();
+            list.setSelection(0);
+        }
+
+        @Override public int getCount() { return options.size(); }
+        @Override public String getItem(int position) { return options.get(position); }
+        @Override public long getItemId(int position) { return position; }
+
+        @Override public View getView(int position, View recycled, ViewGroup parent) {
+            TextView item = (TextView) recycled;
+            if (item == null) {
+                item = fittingText("", 15, colors.text);
+                item.setLayoutParams(new AbsListView.LayoutParams(-1, dp(40)));
             }
+            item.setText(getItem(position));
+            return item;
         }
     }
 
@@ -660,25 +799,56 @@ final class KeyboardView extends LinearLayout {
             caseUpdates.forEach(Runnable::run);
         });
         hold(key, () -> { shift = caps = !caps; caseUpdates.forEach(Runnable::run); });
-        enableRapidTaps(key);
     }
 
-    private void enableRapidTaps(View key) {
-        GestureDetector taps = new GestureDetector(service, new GestureDetector.SimpleOnGestureListener() {
-            @Override public boolean onDown(MotionEvent event) { return true; }
-            @Override public boolean onSingleTapUp(MotionEvent event) { return true; }
-            @Override public void onLongPress(MotionEvent event) {
-                if (key.isPressed() && key.isAttachedToWindow()) key.performLongClick();
+    private final class KeyPress implements OnTouchListener, Runnable {
+        private final View key;
+        private boolean consumed;
+        private float x;
+
+        KeyPress(View key) {
+            this.key = key;
+        }
+
+        @Override public void run() {
+            if (key.isPressed() && key.isShown()) consumed = key.performLongClick();
+        }
+
+        @Override public boolean onTouch(View view, MotionEvent event) {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN -> {
+                    consumed = false;
+                    x = event.getX();
+                    key.setPressed(true);
+                    if (key.isLongClickable()) key.postDelayed(this, ViewConfiguration.getLongPressTimeout());
+                }
+                case MotionEvent.ACTION_MOVE -> {
+                    float delta = event.getX() - x;
+                    if (key == space && Math.abs(delta) >= dp(15)) {
+                        consumed = true;
+                        acceptFirst();
+                        arrow(delta < 0 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT);
+                        x = event.getX();
+                    } else if (event.getY() < -touchSlop || event.getY() >= key.getHeight() + touchSlop
+                            || event.getX() < -touchSlop || event.getX() >= key.getWidth() + touchSlop) {
+                        cancel();
+                    }
+                }
+                case MotionEvent.ACTION_UP -> {
+                    boolean click = !consumed && key.isPressed();
+                    cancel();
+                    if (click) view.performClick();
+                }
+                case MotionEvent.ACTION_CANCEL -> cancel();
             }
-        });
-        taps.setOnDoubleTapListener(null);
-        key.setOnTouchListener((view, event) -> {
-            int action = event.getActionMasked();
-            if (action == MotionEvent.ACTION_DOWN) view.setPressed(true);
-            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) view.setPressed(false);
-            if (taps.onTouchEvent(event) && action == MotionEvent.ACTION_UP) view.performClick();
             return true;
-        });
+        }
+
+        private void cancel() {
+            key.removeCallbacks(this);
+            key.setPressed(false);
+            if (key == heldDelete) stopDelete();
+        }
     }
 
     private void hold(View v, Runnable click) {
@@ -691,10 +861,7 @@ final class KeyboardView extends LinearLayout {
         KeyboardIcon key = new KeyboardIcon(service, "backspace", colors.text);
         add(row, key, weight, colors.special, this::backspace);
         hold(key, () -> { heldDelete = key; repeatDelete.run(); });
-        key.setOnTouchListener((v, e) -> {
-            if (e.getActionMasked() == MotionEvent.ACTION_UP || e.getActionMasked() == MotionEvent.ACTION_CANCEL) stopDelete();
-            return false;
-        });
+        if (page != Page.LETTERS && page != Page.NUMBERS) key.setOnTouchListener(new KeyPress(key));
     }
 
     private void stopDelete() {
@@ -702,34 +869,10 @@ final class KeyboardView extends LinearLayout {
         removeCallbacks(repeatDelete);
     }
 
-    @SuppressLint("ClickableViewAccessibility")
     private void spaceKey(LinearLayout row, float weight) {
-        KeyboardIcon key = new KeyboardIcon(service, "space", colors.muted);
-        add(row, key, weight, colors.key, () -> {
+        space = new KeyboardIcon(service, "space", colors.muted);
+        add(row, space, weight, colors.key, () -> {
             if (composing.isEmpty()) literal(" "); else acceptFirst();
-        });
-        key.setOnTouchListener(new OnTouchListener() {
-            private float x;
-            private boolean sliding;
-            @Override public boolean onTouch(View view, MotionEvent event) {
-                switch (event.getActionMasked()) {
-                    case MotionEvent.ACTION_DOWN -> { x = event.getX(); sliding = false; }
-                    case MotionEvent.ACTION_MOVE -> {
-                        float delta = event.getX() - x;
-                        if (Math.abs(delta) >= dp(15)) {
-                            sliding = true;
-                            view.cancelLongPress();
-                            acceptFirst();
-                            arrow(delta < 0 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT);
-                            x = event.getX();
-                        }
-                    }
-                    case MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                        if (sliding) { view.setPressed(false); return true; }
-                    }
-                }
-                return false;
-            }
         });
     }
 
@@ -802,8 +945,15 @@ final class KeyboardView extends LinearLayout {
         if (page != Page.EMOJI) control(footer, "表情", 1, () -> show(Page.EMOJI));
         if (page != Page.SYMBOLS) control(footer, "符号", 1, () -> show(Page.SYMBOLS));
         if (page != Page.PHRASES) control(footer, "常用语", 1, () -> show(Page.PHRASES));
+        else control(footer, "新增", 1, () -> editPhrase(-1));
         deleteKey(footer, 1);
         enterKey(footer, 1);
+    }
+
+    private void editPhrase(int index) {
+        service.startActivity(new Intent(service, PhraseEditorActivity.class)
+                .putExtra("group", tab).putExtra("index", index)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     }
 
     private void fillCollection(LinearLayout tabs, LinearLayout items, List<String> values) {
@@ -822,7 +972,7 @@ final class KeyboardView extends LinearLayout {
         for (int i = 0; i < values.size(); i++) {
             if (i % cols == 0) {
                 line = fixedRow(grid, 45);
-                line.setWeightSum(cols);
+                if (!phrases) line.setWeightSum(cols);
             }
             String value = phrases ? outputText(values.get(i)) : values.get(i);
             TextView item = key(line, value, 1, cols <= 2 ? 15 : 23,
@@ -831,6 +981,12 @@ final class KeyboardView extends LinearLayout {
                         if (phrases) show(home());
                     });
             if (phrases) {
+                int index = i;
+                TextView edit = fittingText("编辑", 14, colors.accent);
+                line.addView(edit, new LayoutParams(dp(52), -1));
+                action(edit, Color.TRANSPARENT, () -> editPhrase(index));
+                item.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_NONE);
+                item.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 item.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
                 item.setPadding(dp(10), 0, dp(6), 0);
             }
@@ -867,7 +1023,7 @@ final class KeyboardView extends LinearLayout {
     }
 
     private void tools() {
-        LinearLayout grid = contentWidth() < dp(264) ? scroller(body) : body;
+        LinearLayout grid = body.getLayoutParams().height < dp(153) ? scroller(body) : body;
         toolButton(grid, "toolbar", "定制工具栏", colors.accent, () -> show(Page.TOOLBAR));
         toolButton(grid, "phrases", "常用语", colors.text, () -> show(Page.PHRASES));
         boolean privacy = JianYinPreferences.isPrivacyModeEnabled(service);
@@ -880,6 +1036,7 @@ final class KeyboardView extends LinearLayout {
                 haptic ? colors.accent : colors.muted, () -> JianYinPreferences.setHapticEnabled(service, !haptic));
         toolButton(grid, "punctuation", englishMarks ? "英文标点" : "中文标点", colors.text,
                 () -> JianYinPreferences.setEnglishPunctuation(service, !englishMarks));
+        toolButton(grid, "about", service.getString(R.string.about), colors.text, this::showAbout);
         toolButton(grid, "settings", "更多设置", colors.text, () -> {
             service.requestHideSelf(0);
             service.startActivity(new Intent(service, MainActivity.class)
@@ -888,7 +1045,7 @@ final class KeyboardView extends LinearLayout {
     }
 
     private void toolButton(LinearLayout grid, String icon, String label, int tint, Runnable click) {
-        tileButton(gridRow(grid, grid == body ? 4 : 2, 68), icon, label, tint, false, click);
+        tileButton(gridRow(grid, 3, 60), icon, label, tint, false, click);
     }
 
     private LinearLayout gridRow(LinearLayout grid, int columns, int rowHeight) {
@@ -911,7 +1068,7 @@ final class KeyboardView extends LinearLayout {
         TextView caption = fittingText(label, 14, selected ? colors.onAccent : colors.text);
         caption.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         LayoutParams params = new LayoutParams(-1, dp(20));
-        params.topMargin = dp(height < 180 ? 2 : 6);
+        params.topMargin = dp(height < 180 || (page == Page.TOOLS && height <= 220) ? 2 : 6);
         tile.addView(caption, params);
         add(row, tile, 1, selected ? colors.accent : colors.key, click);
     }
@@ -1171,10 +1328,6 @@ final class KeyboardView extends LinearLayout {
                 && JianYinPreferences.isAssociationEnabled(service);
     }
 
-    void dictionaryReady(boolean isWubi) {
-        if (!composing.isEmpty() && wubiActive() == isWubi) updateComposition();
-    }
-
     private String learningKey() {
         return wubiActive() ? JianYinPreferences.LAYOUT_WUBI + ":" + composing : composing;
     }
@@ -1189,16 +1342,33 @@ final class KeyboardView extends LinearLayout {
     }
 
     private void refreshChoices() {
-        if (wubiActive()) {
+        boolean wubi = wubiActive(), nineKey = nineKeysActive();
+        if (wubi) {
             WubiDictionary dictionary = service.wubiDictionary();
             spelling = composing;
             choices = dictionary == null ? List.of() : dictionary.lookup(composing);
             if (!choices.isEmpty()) choices.removeIf(this::missingGlyph);
         } else {
-            PinyinDictionary.Result result = PinyinDictionary.lookup(composing, nineKeysActive());
+            if (decoder == null) decoder = new PinyinDictionary.Decoder();
+            PinyinDictionary.Result result = PinyinDictionary.lookup(composing, nineKey, decoder);
             spelling = result.spelling;
             choices = result.choices;
         }
+        preferLearned();
+        extensions.search(composing, nineKey, wubi, extra -> {
+            if (wubi && service.wubiDictionary() == null) return;
+            List<String> merged = wubi ? service.wubiDictionary().merge(composing, choices, extra)
+                    : PinyinDictionary.merge(composing, nineKey, choices, extra);
+            if (wubi) merged.removeIf(this::missingGlyph);
+            if (merged.equals(choices)) return;
+            choices = merged;
+            preferLearned();
+            if (page == Page.MORE) rebuild();
+            else if (page == Page.LETTERS) renderHeader();
+        });
+    }
+
+    private void preferLearned() {
         if (!choices.isEmpty() && learnComposition && canLearn()) {
             String chosen = JianYinPreferences.userDictionary(service).getString(learningKey(), null);
             if (chosen != null && choices.remove(chosen)) choices.add(0, chosen);
@@ -1217,10 +1387,17 @@ final class KeyboardView extends LinearLayout {
         }
     }
 
-    private void resetCandidates() {
-        composing = spelling = locked = lastWord = "";
-        choices = List.of();
+    private void finishComposition() {
+        extensions.cancelSearch();
+        composing = spelling = locked = "";
+        decoder = null;
         learnComposition = false;
+    }
+
+    private void resetCandidates() {
+        finishComposition();
+        lastWord = "";
+        choices = List.of();
     }
 
     private void clearCandidates() {
@@ -1242,7 +1419,7 @@ final class KeyboardView extends LinearLayout {
             }
             edit.putString(key, word).apply();
         }
-        composing = spelling = locked = "";
+        finishComposition();
         lastWord = canPredict() ? lastWord + word : "";
         if (lastWord.length() > 8) lastWord = lastWord.substring(lastWord.length() - 8);
         choices = lastWord.isEmpty() ? List.of() : PinyinDictionary.associations(lastWord);

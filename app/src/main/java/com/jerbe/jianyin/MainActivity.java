@@ -215,8 +215,9 @@ public class MainActivity extends Activity {
         Button clear = button("清空本机记录并开启隐私模式", false);
         clear.setOnClickListener(view -> confirmClear());
         privacy.addView(clear, ui.below(12));
-        privacy.addView(ui.text("也可在工具箱切换隐私模式。清空记录需要单独确认。键盘不联网、不上报输入内容，也不保存剪贴板历史。",
-                13, palette.muted, false), ui.below(14));
+        Button packs = button("词库管理", false);
+        packs.setOnClickListener(view -> startActivity(new Intent(this, DictionaryActivity.class)));
+        privacy.addView(packs, ui.below(12));
 
         LinearLayout about = card(content);
         about.setOrientation(LinearLayout.HORIZONTAL);

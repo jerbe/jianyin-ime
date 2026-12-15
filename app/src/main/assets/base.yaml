@@ -1,0 +1,1896 @@
+name: jianyin_base
+version: 1
+pinyin: |
+  啊	a	140
+  阿	a	131
+  唉	a	122
+  爱	ai	140
+  哎	ai	131
+  矮	ai	122
+  艾	ai	113
+  碍	ai	104
+  安	an	140
+  按	an	131
+  案	an	122
+  岸	an	113
+  昂	ang	140
+  奥	ao	140
+  熬	ao	131
+  把	ba	140
+  吧	ba	131
+  八	ba	122
+  爸	ba	113
+  巴	ba	104
+  拔	ba	95
+  白	bai	140
+  百	bai	131
+  摆	bai	122
+  败	bai	113
+  办	ban	140
+  半	ban	131
+  班	ban	122
+  般	ban	113
+  板	ban	104
+  帮	bang	140
+  棒	bang	131
+  邦	bang	122
+  包	bao	140
+  报	bao	131
+  保	bao	122
+  宝	bao	113
+  抱	bao	104
+  被	bei	140
+  北	bei	131
+  倍	bei	122
+  备	bei	113
+  杯	bei	104
+  本	ben	140
+  笨	ben	131
+  比	bi	140
+  必	bi	131
+  笔	bi	122
+  币	bi	113
+  闭	bi	104
+  边	bian	140
+  变	bian	131
+  便	bian	122
+  遍	bian	113
+  编	bian	104
+  表	biao	140
+  标	biao	131
+  别	bie	140
+  憋	bie	131
+  并	bing	140
+  病	bing	131
+  冰	bing	122
+  饼	bing	113
+  波	bo	140
+  播	bo	131
+  博	bo	122
+  薄	bo	113
+  不	bu	140
+  部	bu	131
+  步	bu	122
+  布	bu	113
+  补	bu	104
+  才	cai	140
+  菜	cai	131
+  采	cai	122
+  财	cai	113
+  餐	can	140
+  参	can	131
+  残	can	122
+  藏	cang	140
+  仓	cang	131
+  草	cao	140
+  操	cao	131
+  测	ce	140
+  册	ce	131
+  侧	ce	122
+  曾	ceng	140
+  层	ceng	131
+  查	cha	140
+  茶	cha	131
+  差	cha	122
+  插	cha	113
+  察	cha	104
+  拆	chai	140
+  柴	chai	131
+  产	chan	140
+  缠	chan	131
+  蝉	chan	122
+  馋	chan	113
+  常	chang	140
+  长	chang	131
+  场	chang	122
+  唱	chang	113
+  厂	chang	104
+  超	chao	140
+  朝	chao	131
+  吵	chao	122
+  炒	chao	113
+  车	che	140
+  彻	che	131
+  陈	chen	140
+  沉	chen	131
+  晨	chen	122
+  趁	chen	113
+  成	cheng	140
+  城	cheng	131
+  程	cheng	122
+  乘	cheng	113
+  称	cheng	104
+  吃	chi	140
+  迟	chi	131
+  持	chi	122
+  尺	chi	113
+  冲	chong	140
+  重	chong	131
+  虫	chong	122
+  抽	chou	140
+  愁	chou	131
+  臭	chou	122
+  出	chu	140
+  处	chu	131
+  初	chu	122
+  除	chu	113
+  楚	chu	104
+  穿	chuan	140
+  船	chuan	131
+  传	chuan	122
+  窗	chuang	140
+  床	chuang	131
+  创	chuang	122
+  吹	chui	140
+  垂	chui	131
+  春	chun	140
+  纯	chun	131
+  唇	chun	122
+  戳	chuo	140
+  次	ci	140
+  此	ci	131
+  词	ci	122
+  辞	ci	113
+  从	cong	140
+  聪	cong	131
+  粗	cu	140
+  促	cu	131
+  窜	cuan	140
+  催	cui	140
+  脆	cui	131
+  翠	cui	122
+  村	cun	140
+  存	cun	131
+  错	cuo	140
+  措	cuo	131
+  搓	cuo	122
+  大	da	140
+  打	da	131
+  答	da	122
+  达	da	113
+  带	dai	140
+  代	dai	131
+  待	dai	122
+  戴	dai	113
+  但	dan	140
+  单	dan	131
+  蛋	dan	122
+  担	dan	113
+  当	dang	140
+  党	dang	131
+  挡	dang	122
+  到	dao	140
+  道	dao	131
+  倒	dao	122
+  岛	dao	113
+  的	de	180
+  得	de	171
+  地	de	162
+  德	de	153
+  等	deng	140
+  灯	deng	131
+  登	deng	122
+  地	di	140
+  第	di	131
+  低	di	122
+  底	di	113
+  弟	di	104
+  滴	di	95
+  点	dian	140
+  电	dian	131
+  店	dian	122
+  典	dian	113
+  掉	diao	140
+  调	diao	131
+  雕	diao	122
+  跌	die	140
+  爹	die	131
+  叠	die	122
+  定	ding	140
+  顶	ding	131
+  订	ding	122
+  丁	ding	113
+  丢	diu	140
+  东	dong	140
+  动	dong	131
+  懂	dong	122
+  冬	dong	113
+  都	dou	140
+  斗	dou	131
+  豆	dou	122
+  抖	dou	113
+  都	du	140
+  度	du	131
+  读	du	122
+  独	du	113
+  肚	du	104
+  短	duan	140
+  段	duan	131
+  断	duan	122
+  对	dui	140
+  队	dui	131
+  堆	dui	122
+  顿	dun	140
+  吨	dun	131
+  蹲	dun	122
+  多	duo	140
+  躲	duo	131
+  朵	duo	122
+  饿	e	140
+  额	e	131
+  恶	e	122
+  恩	en	140
+  二	er	140
+  而	er	131
+  儿	er	122
+  耳	er	113
+  发	fa	140
+  法	fa	131
+  罚	fa	122
+  反	fan	140
+  饭	fan	131
+  凡	fan	122
+  烦	fan	113
+  翻	fan	104
+  方	fang	140
+  放	fang	131
+  房	fang	122
+  防	fang	113
+  非	fei	140
+  飞	fei	131
+  费	fei	122
+  肥	fei	113
+  分	fen	140
+  份	fen	131
+  粉	fen	122
+  奋	fen	113
+  风	feng	140
+  封	feng	131
+  峰	feng	122
+  丰	feng	113
+  佛	fo	140
+  否	fou	140
+  服	fu	140
+  父	fu	131
+  付	fu	122
+  复	fu	113
+  福	fu	104
+  富	fu	95
+  嘎	ga	140
+  该	gai	140
+  改	gai	131
+  盖	gai	122
+  干	gan	140
+  感	gan	131
+  敢	gan	122
+  赶	gan	113
+  刚	gang	140
+  港	gang	131
+  钢	gang	122
+  高	gao	140
+  搞	gao	131
+  告	gao	122
+  个	ge	140
+  各	ge	131
+  歌	ge	122
+  哥	ge	113
+  格	ge	104
+  给	gei	140
+  跟	gen	140
+  根	gen	131
+  更	geng	140
+  耕	geng	131
+  工	gong	140
+  公	gong	131
+  共	gong	122
+  功	gong	113
+  供	gong	104
+  够	gou	140
+  狗	gou	131
+  购	gou	122
+  构	gou	113
+  古	gu	140
+  故	gu	131
+  顾	gu	122
+  鼓	gu	113
+  股	gu	104
+  挂	gua	140
+  瓜	gua	131
+  刮	gua	122
+  怪	guai	140
+  乖	guai	131
+  关	guan	140
+  管	guan	131
+  官	guan	122
+  馆	guan	113
+  惯	guan	104
+  光	guang	140
+  广	guang	131
+  逛	guang	122
+  贵	gui	140
+  归	gui	131
+  规	gui	122
+  鬼	gui	113
+  滚	gun	140
+  国	guo	180
+  过	guo	171
+  果	guo	162
+  锅	guo	153
+  哈	ha	140
+  还	hai	140
+  海	hai	131
+  害	hai	122
+  孩	hai	113
+  汉	han	140
+  含	han	131
+  寒	han	122
+  喊	han	113
+  行	hang	140
+  航	hang	131
+  巷	hang	122
+  好	hao	180
+  号	hao	171
+  毫	hao	162
+  浩	hao	153
+  和	he	140
+  喝	he	131
+  合	he	122
+  河	he	113
+  何	he	104
+  盒	he	95
+  黑	hei	140
+  很	hen	140
+  狠	hen	131
+  恨	hen	122
+  横	heng	140
+  恒	heng	131
+  红	hong	140
+  洪	hong	131
+  宏	hong	122
+  后	hou	140
+  候	hou	131
+  厚	hou	122
+  喉	hou	113
+  湖	hu	140
+  户	hu	131
+  护	hu	122
+  呼	hu	113
+  互	hu	104
+  虎	hu	95
+  话	hua	140
+  花	hua	131
+  化	hua	122
+  画	hua	113
+  华	hua	104
+  坏	huai	140
+  怀	huai	131
+  还	huai	122
+  换	huan	140
+  欢	huan	131
+  环	huan	122
+  还	huan	113
+  黄	huang	140
+  皇	huang	131
+  慌	huang	122
+  会	hui	140
+  回	hui	131
+  灰	hui	122
+  汇	hui	113
+  慧	hui	104
+  婚	hun	140
+  混	hun	131
+  魂	hun	122
+  或	huo	140
+  活	huo	131
+  火	huo	122
+  伙	huo	113
+  获	huo	104
+  机	ji	140
+  几	ji	131
+  及	ji	122
+  记	ji	113
+  级	ji	104
+  急	ji	95
+  鸡	ji	86
+  家	jia	140
+  加	jia	131
+  价	jia	122
+  假	jia	113
+  架	jia	104
+  见	jian	140
+  间	jian	131
+  件	jian	122
+  建	jian	113
+  简	jian	104
+  键	jian	95
+  肩	jian	86
+  将	jiang	140
+  讲	jiang	131
+  江	jiang	122
+  奖	jiang	113
+  降	jiang	104
+  叫	jiao	140
+  教	jiao	131
+  交	jiao	122
+  脚	jiao	113
+  角	jiao	104
+  接	jie	140
+  节	jie	131
+  街	jie	122
+  结	jie	113
+  解	jie	104
+  今	jin	140
+  进	jin	131
+  金	jin	122
+  近	jin	113
+  仅	jin	104
+  紧	jin	95
+  经	jing	140
+  精	jing	131
+  京	jing	122
+  静	jing	113
+  景	jing	104
+  竟	jing	95
+  窘	jiong	140
+  就	jiu	140
+  九	jiu	131
+  久	jiu	122
+  酒	jiu	113
+  旧	jiu	104
+  句	ju	140
+  局	ju	131
+  举	ju	122
+  具	ju	113
+  居	ju	104
+  卷	juan	140
+  捐	juan	131
+  倦	juan	122
+  觉	jue	140
+  决	jue	131
+  绝	jue	122
+  角	jue	113
+  军	jun	140
+  均	jun	131
+  君	jun	122
+  卡	ka	140
+  咖	ka	131
+  开	kai	140
+  凯	kai	131
+  慨	kai	122
+  看	kan	140
+  刊	kan	131
+  砍	kan	122
+  康	kang	140
+  抗	kang	131
+  考	kao	140
+  靠	kao	131
+  烤	kao	122
+  可	ke	140
+  客	ke	131
+  课	ke	122
+  科	ke	113
+  颗	ke	104
+  肯	ken	140
+  啃	ken	131
+  坑	keng	140
+  空	kong	140
+  恐	kong	131
+  孔	kong	122
+  口	kou	140
+  扣	kou	131
+  寇	kou	122
+  苦	ku	140
+  哭	ku	131
+  库	ku	122
+  裤	ku	113
+  夸	kua	140
+  跨	kua	131
+  快	kuai	140
+  块	kuai	131
+  会	kuai	122
+  宽	kuan	140
+  款	kuan	131
+  狂	kuang	140
+  况	kuang	131
+  矿	kuang	122
+  亏	kui	140
+  愧	kui	131
+  困	kun	140
+  昆	kun	131
+  阔	kuo	140
+  扩	kuo	131
+  啦	la	140
+  拉	la	131
+  辣	la	122
+  来	lai	140
+  赖	lai	131
+  蓝	lan	140
+  兰	lan	131
+  懒	lan	122
+  览	lan	113
+  浪	lang	140
+  狼	lang	131
+  郎	lang	122
+  老	lao	140
+  劳	lao	131
+  牢	lao	122
+  姥	lao	113
+  了	le	140
+  乐	le	131
+  累	lei	140
+  类	lei	131
+  泪	lei	122
+  雷	lei	113
+  冷	leng	140
+  里	li	140
+  理	li	131
+  力	li	122
+  李	li	113
+  利	li	104
+  立	li	95
+  离	li	86
+  俩	lia	140
+  连	lian	140
+  脸	lian	131
+  联	lian	122
+  练	lian	113
+  恋	lian	104
+  两	liang	140
+  亮	liang	131
+  量	liang	122
+  凉	liang	113
+  了	liao	140
+  聊	liao	131
+  料	liao	122
+  廖	liao	113
+  列	lie	140
+  烈	lie	131
+  裂	lie	122
+  林	lin	140
+  临	lin	131
+  邻	lin	122
+  零	ling	140
+  领	ling	131
+  另	ling	122
+  灵	ling	113
+  六	liu	140
+  流	liu	131
+  留	liu	122
+  刘	liu	113
+  龙	long	140
+  隆	long	131
+  楼	lou	140
+  漏	lou	131
+  露	lou	122
+  路	lu	140
+  陆	lu	131
+  录	lu	122
+  露	lu	113
+  乱	luan	140
+  论	lun	140
+  轮	lun	131
+  落	luo	140
+  罗	luo	131
+  洛	luo	122
+  锣	luo	113
+  吗	ma	140
+  妈	ma	131
+  马	ma	122
+  麻	ma	113
+  嘛	ma	104
+  买	mai	140
+  卖	mai	131
+  麦	mai	122
+  埋	mai	113
+  慢	man	140
+  满	man	131
+  漫	man	122
+  忙	mang	140
+  茫	mang	131
+  毛	mao	140
+  猫	mao	131
+  帽	mao	122
+  冒	mao	113
+  么	me	140
+  吗	me	131
+  没	mei	140
+  每	mei	131
+  美	mei	122
+  妹	mei	113
+  眉	mei	104
+  们	men	140
+  门	men	131
+  闷	men	122
+  梦	meng	140
+  猛	meng	131
+  蒙	meng	122
+  米	mi	140
+  迷	mi	131
+  密	mi	122
+  秘	mi	113
+  面	mian	140
+  免	mian	131
+  棉	mian	122
+  眠	mian	113
+  秒	miao	140
+  描	miao	131
+  妙	miao	122
+  灭	mie	140
+  民	min	140
+  敏	min	131
+  闽	min	122
+  明	ming	140
+  名	ming	131
+  命	ming	122
+  鸣	ming	113
+  谬	miu	140
+  摸	mo	140
+  默	mo	131
+  莫	mo	122
+  末	mo	113
+  磨	mo	104
+  某	mou	140
+  谋	mou	131
+  目	mu	140
+  木	mu	131
+  母	mu	122
+  幕	mu	113
+  那	na	140
+  拿	na	131
+  哪	na	122
+  纳	na	113
+  奶	nai	140
+  耐	nai	131
+  乃	nai	122
+  南	nan	140
+  难	nan	131
+  男	nan	122
+  囊	nang	140
+  脑	nao	140
+  闹	nao	131
+  恼	nao	122
+  呢	ne	140
+  内	nei	140
+  那	nei	131
+  嫩	nen	140
+  能	neng	140
+  你	ni	180
+  呢	ni	171
+  泥	ni	162
+  拟	ni	153
+  逆	ni	144
+  年	nian	140
+  念	nian	131
+  粘	nian	122
+  娘	niang	140
+  鸟	niao	140
+  尿	niao	131
+  捏	nie	140
+  涅	nie	131
+  您	nin	140
+  宁	ning	140
+  拧	ning	131
+  牛	niu	140
+  扭	niu	131
+  农	nong	140
+  弄	nong	131
+  耨	nou	140
+  怒	nu	140
+  奴	nu	131
+  暖	nuan	140
+  虐	nue	140
+  诺	nuo	140
+  挪	nuo	131
+  哦	o	140
+  噢	o	131
+  欧	ou	140
+  偶	ou	131
+  藕	ou	122
+  怕	pa	140
+  爬	pa	131
+  趴	pa	122
+  排	pai	140
+  拍	pai	131
+  派	pai	122
+  盘	pan	140
+  判	pan	131
+  盼	pan	122
+  旁	pang	140
+  胖	pang	131
+  跑	pao	140
+  泡	pao	131
+  炮	pao	122
+  陪	pei	140
+  配	pei	131
+  培	pei	122
+  喷	pen	140
+  盆	pen	131
+  朋	peng	140
+  碰	peng	131
+  捧	peng	122
+  批	pi	140
+  皮	pi	131
+  屁	pi	122
+  披	pi	113
+  片	pian	140
+  篇	pian	131
+  骗	pian	122
+  票	piao	140
+  漂	piao	131
+  撇	pie	140
+  品	pin	140
+  拼	pin	131
+  贫	pin	122
+  平	ping	140
+  凭	ping	131
+  瓶	ping	122
+  评	ping	113
+  破	po	140
+  坡	po	131
+  婆	po	122
+  剖	pou	140
+  普	pu	140
+  铺	pu	131
+  谱	pu	122
+  扑	pu	113
+  起	qi	140
+  其	qi	131
+  气	qi	122
+  期	qi	113
+  七	qi	104
+  器	qi	95
+  恰	qia	140
+  前	qian	140
+  钱	qian	131
+  千	qian	122
+  签	qian	113
+  欠	qian	104
+  强	qiang	140
+  抢	qiang	131
+  墙	qiang	122
+  桥	qiao	140
+  乔	qiao	131
+  悄	qiao	122
+  切	qie	140
+  且	qie	131
+  窃	qie	122
+  亲	qin	140
+  琴	qin	131
+  勤	qin	122
+  寝	qin	113
+  请	qing	140
+  情	qing	131
+  清	qing	122
+  轻	qing	113
+  青	qing	104
+  穷	qiong	140
+  求	qiu	140
+  秋	qiu	131
+  球	qiu	122
+  去	qu	140
+  取	qu	131
+  区	qu	122
+  曲	qu	113
+  趣	qu	104
+  全	quan	140
+  权	quan	131
+  圈	quan	122
+  券	quan	113
+  却	que	140
+  确	que	131
+  缺	que	122
+  群	qun	140
+  裙	qun	131
+  然	ran	140
+  燃	ran	131
+  让	rang	140
+  嚷	rang	131
+  绕	rao	140
+  扰	rao	131
+  热	re	140
+  人	ren	140
+  任	ren	131
+  认	ren	122
+  忍	ren	113
+  仍	reng	140
+  日	ri	140
+  容	rong	140
+  荣	rong	131
+  融	rong	122
+  肉	rou	140
+  柔	rou	131
+  如	ru	140
+  入	ru	131
+  汝	ru	122
+  乳	ru	113
+  软	ruan	140
+  瑞	rui	140
+  锐	rui	131
+  润	run	140
+  若	ruo	140
+  弱	ruo	131
+  撒	sa	140
+  洒	sa	131
+  赛	sai	140
+  塞	sai	131
+  三	san	140
+  散	san	131
+  伞	san	122
+  桑	sang	140
+  丧	sang	131
+  扫	sao	140
+  嫂	sao	131
+  色	se	140
+  涩	se	131
+  森	sen	140
+  僧	seng	140
+  啥	sha	140
+  杀	sha	131
+  沙	sha	122
+  傻	sha	113
+  晒	shai	140
+  筛	shai	131
+  山	shan	140
+  闪	shan	131
+  删	shan	122
+  善	shan	113
+  上	shang	140
+  商	shang	131
+  伤	shang	122
+  尚	shang	113
+  少	shao	140
+  烧	shao	131
+  稍	shao	122
+  社	she	140
+  设	she	131
+  舍	she	122
+  谁	shei	140
+  身	shen	140
+  什	shen	131
+  深	shen	122
+  神	shen	113
+  申	shen	104
+  生	sheng	140
+  声	sheng	131
+  省	sheng	122
+  胜	sheng	113
+  圣	sheng	104
+  是	shi	180
+  时	shi	171
+  事	shi	162
+  十	shi	153
+  世	shi	144
+  市	shi	135
+  使	shi	126
+  式	shi	117
+  识	shi	108
+  手	shou	140
+  收	shou	131
+  受	shou	122
+  首	shou	113
+  守	shou	104
+  书	shu	140
+  数	shu	131
+  树	shu	122
+  熟	shu	113
+  输	shu	104
+  叔	shu	95
+  刷	shua	140
+  耍	shua	131
+  帅	shuai	140
+  摔	shuai	131
+  栓	shuan	140
+  双	shuang	140
+  爽	shuang	131
+  水	shui	140
+  谁	shui	131
+  睡	shui	122
+  顺	shun	140
+  瞬	shun	131
+  说	shuo	140
+  硕	shuo	131
+  四	si	140
+  思	si	131
+  死	si	122
+  私	si	113
+  似	si	104
+  送	song	140
+  松	song	131
+  宋	song	122
+  搜	sou	140
+  艘	sou	131
+  素	su	140
+  速	su	131
+  诉	su	122
+  苏	su	113
+  算	suan	140
+  酸	suan	131
+  岁	sui	140
+  随	sui	131
+  虽	sui	122
+  碎	sui	113
+  孙	sun	140
+  损	sun	131
+  所	suo	140
+  锁	suo	131
+  索	suo	122
+  他	ta	180
+  她	ta	171
+  它	ta	162
+  塔	ta	153
+  踏	ta	144
+  太	tai	140
+  台	tai	131
+  态	tai	122
+  抬	tai	113
+  谈	tan	140
+  弹	tan	131
+  叹	tan	122
+  堂	tang	140
+  糖	tang	131
+  汤	tang	122
+  躺	tang	113
+  套	tao	140
+  逃	tao	131
+  桃	tao	122
+  讨	tao	113
+  特	te	140
+  疼	teng	140
+  体	ti	140
+  题	ti	131
+  提	ti	122
+  踢	ti	113
+  天	tian	140
+  田	tian	131
+  甜	tian	122
+  填	tian	113
+  条	tiao	140
+  调	tiao	131
+  跳	tiao	122
+  铁	tie	140
+  贴	tie	131
+  听	ting	140
+  停	ting	131
+  挺	ting	122
+  厅	ting	113
+  同	tong	140
+  通	tong	131
+  痛	tong	122
+  童	tong	113
+  头	tou	140
+  投	tou	131
+  偷	tou	122
+  图	tu	140
+  土	tu	131
+  突	tu	122
+  吐	tu	113
+  团	tuan	140
+  退	tui	140
+  推	tui	131
+  腿	tui	122
+  吞	tun	140
+  托	tuo	140
+  脱	tuo	131
+  拖	tuo	122
+  妥	tuo	113
+  哇	wa	140
+  挖	wa	131
+  外	wai	140
+  歪	wai	131
+  完	wan	140
+  万	wan	131
+  晚	wan	122
+  玩	wan	113
+  碗	wan	104
+  王	wang	140
+  望	wang	131
+  网	wang	122
+  忘	wang	113
+  往	wang	104
+  为	wei	140
+  位	wei	131
+  未	wei	122
+  味	wei	113
+  伟	wei	104
+  喂	wei	95
+  问	wen	140
+  文	wen	131
+  闻	wen	122
+  温	wen	113
+  翁	weng	140
+  我	wo	180
+  握	wo	171
+  窝	wo	162
+  卧	wo	153
+  五	wu	140
+  物	wu	131
+  无	wu	122
+  务	wu	113
+  午	wu	104
+  屋	wu	95
+  西	xi	140
+  系	xi	131
+  喜	xi	122
+  戏	xi	113
+  习	xi	104
+  细	xi	95
+  下	xia	140
+  夏	xia	131
+  吓	xia	122
+  虾	xia	113
+  先	xian	140
+  现	xian	131
+  线	xian	122
+  鲜	xian	113
+  县	xian	104
+  闲	xian	95
+  咸	xian	86
+  想	xiang	140
+  向	xiang	131
+  象	xiang	122
+  香	xiang	113
+  像	xiang	104
+  小	xiao	140
+  笑	xiao	131
+  校	xiao	122
+  消	xiao	113
+  晓	xiao	104
+  些	xie	140
+  写	xie	131
+  谢	xie	122
+  鞋	xie	113
+  血	xie	104
+  新	xin	140
+  心	xin	131
+  信	xin	122
+  辛	xin	113
+  行	xing	140
+  性	xing	131
+  星	xing	122
+  形	xing	113
+  兴	xing	104
+  醒	xing	95
+  兄	xiong	140
+  熊	xiong	131
+  胸	xiong	122
+  修	xiu	140
+  休	xiu	131
+  秀	xiu	122
+  需	xu	140
+  许	xu	131
+  续	xu	122
+  须	xu	113
+  徐	xu	104
+  选	xuan	140
+  宣	xuan	131
+  悬	xuan	122
+  学	xue	140
+  雪	xue	131
+  血	xue	122
+  寻	xun	140
+  训	xun	131
+  讯	xun	122
+  迅	xun	113
+  呀	ya	140
+  压	ya	131
+  牙	ya	122
+  亚	ya	113
+  眼	yan	140
+  言	yan	131
+  研	yan	122
+  严	yan	113
+  演	yan	104
+  烟	yan	95
+  样	yang	140
+  阳	yang	131
+  养	yang	122
+  洋	yang	113
+  羊	yang	104
+  要	yao	140
+  药	yao	131
+  摇	yao	122
+  咬	yao	113
+  邀	yao	104
+  也	ye	140
+  业	ye	131
+  夜	ye	122
+  叶	ye	113
+  页	ye	104
+  一	yi	140
+  以	yi	131
+  已	yi	122
+  意	yi	113
+  衣	yi	104
+  医	yi	95
+  易	yi	86
+  义	yi	77
+  因	yin	140
+  音	yin	131
+  引	yin	122
+  银	yin	113
+  印	yin	104
+  应	ying	140
+  影	ying	131
+  英	ying	122
+  赢	ying	113
+  硬	ying	104
+  哟	yo	140
+  用	yong	140
+  永	yong	131
+  勇	yong	122
+  拥	yong	113
+  有	you	180
+  又	you	171
+  友	you	162
+  由	you	153
+  右	you	144
+  油	you	135
+  与	yu	140
+  于	yu	131
+  语	yu	122
+  雨	yu	113
+  鱼	yu	104
+  余	yu	95
+  遇	yu	86
+  元	yuan	140
+  远	yuan	131
+  原	yuan	122
+  院	yuan	113
+  愿	yuan	104
+  圆	yuan	95
+  月	yue	140
+  越	yue	131
+  约	yue	122
+  阅	yue	113
+  乐	yue	104
+  云	yun	140
+  运	yun	131
+  允	yun	122
+  晕	yun	113
+  杂	za	140
+  砸	za	131
+  在	zai	140
+  再	zai	131
+  载	zai	122
+  灾	zai	113
+  咱	zan	140
+  暂	zan	131
+  赞	zan	122
+  脏	zang	140
+  早	zao	140
+  造	zao	131
+  遭	zao	122
+  则	ze	140
+  责	ze	131
+  择	ze	122
+  贼	zei	140
+  怎	zen	140
+  增	zeng	140
+  曾	zeng	131
+  扎	zha	140
+  查	zha	131
+  炸	zha	122
+  渣	zha	113
+  摘	zhai	140
+  窄	zhai	131
+  债	zhai	122
+  站	zhan	140
+  战	zhan	131
+  展	zhan	122
+  占	zhan	113
+  张	zhang	140
+  长	zhang	131
+  章	zhang	122
+  掌	zhang	113
+  涨	zhang	104
+  找	zhao	140
+  照	zhao	131
+  招	zhao	122
+  赵	zhao	113
+  这	zhe	140
+  着	zhe	131
+  者	zhe	122
+  折	zhe	113
+  这	zhei	140
+  真	zhen	140
+  针	zhen	131
+  镇	zhen	122
+  阵	zhen	113
+  正	zheng	140
+  整	zheng	131
+  证	zheng	122
+  争	zheng	113
+  郑	zheng	104
+  只	zhi	140
+  知	zhi	131
+  之	zhi	122
+  直	zhi	113
+  指	zhi	104
+  纸	zhi	95
+  止	zhi	86
+  中	zhong	180
+  种	zhong	171
+  重	zhong	162
+  众	zhong	153
+  终	zhong	144
+  钟	zhong	135
+  周	zhou	140
+  州	zhou	131
+  洲	zhou	122
+  轴	zhou	113
+  住	zhu	140
+  主	zhu	131
+  注	zhu	122
+  猪	zhu	113
+  竹	zhu	104
+  抓	zhua	140
+  拽	zhuai	140
+  转	zhuan	140
+  专	zhuan	131
+  赚	zhuan	122
+  装	zhuang	140
+  状	zhuang	131
+  庄	zhuang	122
+  撞	zhuang	113
+  追	zhui	140
+  坠	zhui	131
+  准	zhun	140
+  桌	zhuo	140
+  着	zhuo	131
+  捉	zhuo	122
+  卓	zhuo	113
+  字	zi	140
+  子	zi	131
+  自	zi	122
+  紫	zi	113
+  资	zi	104
+  总	zong	140
+  宗	zong	131
+  棕	zong	122
+  走	zou	140
+  奏	zou	131
+  组	zu	140
+  足	zu	131
+  族	zu	122
+  租	zu	113
+  钻	zuan	140
+  最	zui	140
+  嘴	zui	131
+  罪	zui	122
+  尊	zun	140
+  做	zuo	140
+  作	zuo	131
+  坐	zuo	122
+  左	zuo	113
+  座	zuo	104
+  你好	ni hao	180
+  你好世界	ni hao shi jie	140
+  女	nv	140
+  绿	lv	140
+  旅	lv	131
+  率	lv	122
+  吕	lv	113
+  律	lv	104
+  虐	nve	140
+  略	lve	140
+  学习	xue xi	140
+  输入	shu ru	140
+  简隐	jian yin	140
+  简隐输入法	jian yin shu ru fa	140
+  中国人	zhong guo ren	140
+  西安	xi an	140
+  很好	hen hao	140
+  怎么样	zen me yang	140
+  等等	deng deng	140
+  中华人民共和国	zhong hua ren min gong he guo	140
+  我好	wo hao	140
+  我们	wo men	180
+  你们	ni men	140
+  他们	ta men	140
+  她们	ta men	131
+  它们	ta men	122
+  中国	zhong guo	140
+  中文	zhong wen	140
+  汉语	han yu	140
+  拼音	pin yin	140
+  英文	ying wen	140
+  键盘	jian pan	140
+  手机	shou ji	140
+  电脑	dian nao	140
+  时间	shi jian	140
+  今天	jin tian	140
+  昨天	zuo tian	140
+  明天	ming tian	140
+  现在	xian zai	140
+  早上	zao shang	140
+  早上好	zao shang hao	140
+  晚上	wan shang	140
+  晚安	wan an	140
+  谢谢	xie xie	140
+  不谢	bu xie	140
+  再见	zai jian	140
+  早安	zao an	140
+  请问	qing wen	140
+  清楚	qing chu	140
+  可以	ke yi	140
+  不可以	bu ke yi	140
+  没有	mei you	140
+  好的	hao de	140
+  好得	hao de	131
+  好吗	hao ma	140
+  号码	hao ma	131
+  什么	shen me	140
+  什么时候	shen me shi hou	140
+  什么意思	shen me yi si	140
+  什么样	shen me yang	140
+  怎么办	zen me ban	140
+  怎么	zen me	140
+  为什么	wei shen me	140
+  这里	zhe li	140
+  那里	na li	140
+  这个	zhe ge	140
+  那个	na ge	140
+  一个	yi ge	140
+  两个	liang ge	140
+  多少	duo shao	140
+  多久	duo jiu	140
+  多大	duo da	140
+  我爱你	wo ai ni	140
+  我爱	wo ai	140
+  爱我	ai wo	140
+  喜欢	xi huan	140
+  不要	bu yao	140
+  没事	mei shi	140
+  美食	mei shi	131
+  放心	fang xin	140
+  开心	kai xin	140
+  高兴	gao xing	140
+  男朋友	nan peng you	140
+  女朋友	nv peng you	140
+  朋友	peng you	140
+  家庭	jia ting	140
+  工作	gong zuo	140
+  学校	xue xiao	140
+  老师	lao shi	140
+  学生	xue sheng	140
+  世界	shi jie	140
+  生活	sheng huo	140
+  名字	ming zi	140
+  姓名	xing ming	140
+  身份证	shen fen zheng	140
+  地址	di zhi	140
+  电话	dian hua	140
+  微信	wei xin	140
+  消息	xiao xi	140
+  发送	fa song	140
+  收到	shou dao	140
+  帮助	bang zhu	140
+  问题	wen ti	140
+  答案	da an	140
+  安全	an quan	140
+  公司	gong si	140
+  开发	kai fa	140
+  应用	ying yong	140
+  软件	ruan jian	140
+  网络	wang luo	140
+  数据	shu ju	140
+  文件	wen jian	140
+  图片	tu pian	140
+  电影	dian ying	140
+  水果	shui guo	140
+  苹果	ping guo	140
+  香蕉	xiang jiao	140
+  吃饭	chi fan	140
+  睡觉	shui jiao	140
+  起床	qi chuang	140
+  去哪儿	qu na er	140
+  出来	chu lai	140
+  进来	jin lai	140
+  回家	hui jia	140
+  出发	chu fa	140
+  开车	kai che	140
+  坐车	zuo che	140
+  车票	che piao	140
+  地铁	di tie	140
+  公交	gong jiao	140
+  飞机	fei ji	140
+  高铁	gao tie	140
+  上海	shang hai	140
+  北京	bei jing	140
+  广州	guang zhou	140
+  深圳	shen zhen	140
+  杭州	hang zhou	140
+  南昌	nan chang	140
+  张三	zhang san	140
+  李四	li si	140
+  王五	wang wu	140
+  语音	yu yin	140
+  输入法	shu ru fa	140
+  简洁	jian jie	140
+  轻量	qing liang	140
+  标点	biao dian	140
+  问号	wen hao	140
+  感谢	gan xie	140
+  专业	zhuan ye	140
+  文字	wen zi	140
+  语言	yu yan	140
+  声音	sheng yin	140
+  天气	tian qi	140
+  星期	xing qi	140
+  周末	zhou mo	140
+  米饭	mi fan	140
+  咖啡	ka fei	140
+  牛奶	niu nai	140
+  今天天气	jin tian tian qi	140
+  今天天气很好	jin tian tian qi hen hao	140
+  今天很好	jin tian hen hao	140
+  天气很好	tian qi hen hao	140
+  今天早上	jin tian zao shang	140
+  今天晚上	jin tian wan shang	140
+  你在干吗	ni zai gan ma	140
+  你好吗	ni hao ma	140
+  我想	wo xiang	140
+  我像	wo xiang	131
+  我想你	wo xiang ni	140
+  我想要	wo xiang yao	140
+  我想去	wo xiang qu	140
+  我喜欢	wo xi huan	140
+  我觉得	wo jue de	140
+  我知道	wo zhi dao	140
+  我在这里	wo zai zhe li	140
+  我要回去	wo yao hui qu	140
+  我要学习	wo yao xue xi	140
+  我们今天	wo men jin tian	140
+  我们一起	wo men yi qi	140
+  我们去	wo men qu	140
+  今天去	jin tian qu	140
+  可以一起	ke yi yi qi	140
+  可以吗	ke yi ma	140
+  可以不可以	ke yi bu ke yi	140
+  能不能	neng bu neng	140
+  好不好	hao bu hao	140
+  没问题	mei wen ti	140
+  不错	bu cuo	140
+  不想	bu xiang	140
+  不知道	bu zhi dao	140
+  现在好吗	xian zai hao ma	140
+  想要	xiang yao	140
+  想去	xiang qu	140
+  想看	xiang kan	140
+  下载这里	xia zai zhe li	140
+  昨天晚上	zuo tian wan shang	140
+  明天早上见	ming tian zao shang jian	140
+  工作开心	gong zuo kai xin	140
+  学习进步	xue xi jin bu	140
+  生活愉快	sheng huo yu kuai	140
+  谢谢你	xie xie ni	140
+  再见了	zai jian le	140
+  再讲	zai jiang	140
+  这个好吃	zhe ge hao chi	140
+  今天很忙	jin tian hen mang	140
+  今天很累	jin tian hen lei	140
+  今天很开心	jin tian hen kai xin	140
+  今天有空	jin tian you kong	140
+  天气不好	tian qi bu hao	140
+  天气不好吗	tian qi bu hao ma	140
+  大家好	da jia hao	140
+  开心就好	kai xin jiu hao	140
+  你好呀	ni hao ya	140
+  你好啊	ni hao a	140
+  多抱抱	duo bao bao	140
+  宝宝	bao bao	140
+  抱抱	bao bao	131
+  请帮忙	qing bang mang	140
+  请等一下	qing deng yi xia	140
+  等一下	deng yi xia	140
+  忙完了	mang wan le	140
+  我们在这里	wo men zai zhe li	140
+  拿去吧	na qu ba	140
+  来问我	lai wen wo	140
+  说话	shuo hua	140
+  看见	kan jian	140
+  吃饭了吗	chi fan le ma	140
+  吃饭了没有	chi fan le mei you	140
+  现在去	xian zai qu	140
+  现在回家	xian zai hui jia	140
+  今天学习	jin tian xue xi	140
+  明天见	ming tian jian	140
+  你有空吗	ni you kong ma	140
+  我在忙	wo zai mang	140
+  谢谢你们	xie xie ni men	140
+  收到了	shou dao le	140
+  计算机	ji suan ji	140
+  长江大桥	chang jiang da qiao	140
+  神秘	shen mi	115
+  银行	yin hang	140
+  重庆	chong qing	140
+  长安街	chang an jie	140
+  音乐	yin yue	140
+  女儿	nv er	140
+  寂	ji	70
+  蓟	ji	60
+  词库	ci ku	140
+  输入法词库	shu ru fa ci ku	140
+  隐私	yin si	140
+  隐私模式	yin si mo shi	140
+  更新	geng xin	140
+  我也不知道	wo ye bu zhi dao	140
+  你什么时候回来	ni shen me shi hou hui lai	140
+  今天晚上吃什么	jin tian wan shang chi shen me	140
+  你现在在哪里	ni xian zai zai na li	140
+  界	jie	87
+  隐	yin	87
+  昨	zuo	87
+  码	ma	87
+  食	shi	87
+  庭	ting	87
+  师	shi	87
+  姓	xing	87
+  址	zhi	87
+  微	wei	87
+  息	xi	87
+  助	zhu	87
+  司	si	87
+  络	luo	87
+  据	ju	87
+  苹	ping	87
+  蕉	jiao	87
+  觉	jiao	87
+  圳	zhen	87
+  杭	hang	87
+  昌	chang	87
+  洁	jie	87
+  啡	fei	87
+  愉	yu	87
+  计	ji	87
+  庆	qing	87
+  模	mo	87
+  始	shi	87
+  束	shu	87
+  恭	gong	87
+  递	di	87
+  议	yi	87
+  邮	you	87
+  箱	xiang	87
+  验	yan	87
+  置	zhi	87
+  版	ban	87
+  导	dao	87
+  基	ji	87
+  础	chu	87
+  宫	gong	87
+  试	shi	87
+  询	xun	87
+  启	qi	87
+  支	zhi	87
+  统	tong	87
+  屏	ping	87
+  辑	ji	87
+  制	zhi	87
+  粘	zhan	87
+  剪	jian	87
+  繁	fan	87
+  下午	xia wu	138
+  中午	zhong wu	138
+  上午	shang wu	138
+  晚上好	wan shang hao	138
+  今天下午	jin tian xia wu	138
+  明天上午	ming tian shang wu	138
+  明天晚上	ming tian wan shang	138
+  昨天早上	zuo tian zao shang	138
+  前天	qian tian	138
+  后天	hou tian	138
+  半小时	ban xiao shi	138
+  小时	xiao shi	138
+  分钟	fen zhong	138
+  一会儿	yi hui er	138
+  等一会儿	deng yi hui er	138
+  马上到	ma shang dao	138
+  快到了	kuai dao le	138
+  我到了	wo dao le	138
+  我马上到	wo ma shang dao	138
+  我回来了	wo hui lai le	138
+  我到家了	wo dao jia le	138
+  路上	lu shang	138
+  在路上	zai lu shang	138
+  回来了	hui lai le	138
+  你在哪里	ni zai na li	138
+  在哪里	zai na li	138
+  在哪里见面	zai na li jian mian	138
+  什么时候回来	shen me shi hou hui lai	138
+  几点	ji dian	138
+  几点钟	ji dian zhong	138
+  几点见	ji dian jian	138
+  见面	jian mian	138
+  有空	you kong	138
+  有时间吗	you shi jian ma	138
+  没时间	mei shi jian	138
+  来得及	lai de ji	138
+  等我一下	deng wo yi xia	138
+  稍等	shao deng	138
+  稍等一下	shao deng yi xia	138
+  好久不见	hao jiu bu jian	138
+  您好	nin hao	138
+  不客气	bu ke qi	138
+  不用谢	bu yong xie	138
+  对不起	dui bu qi	138
+  没关系	mei guan xi	138
+  不好意思	bu hao yi si	138
+  麻烦你了	ma fan ni le	138
+  辛苦了	xin ku le	138
+  谢谢大家	xie xie da jia	138
+  没事的	mei shi de	138
+  没什么	mei shen me	138
+  知道了	zhi dao le	138
+  明白了	ming bai le	138
+  我也是	wo ye shi	138
+  我也想	wo ye xiang	138
+  当然可以	dang ran ke yi	138
+  没办法	mei ban fa	138
+  怎么办呢	zen me ban ne	138
+  怎么回事	zen me hui shi	138
+  为什么呢	wei shen me ne	138
+  真的吗	zhen de ma	138
+  你觉得呢	ni jue de ne	138
+  还有	hai you	138
+  然后	ran hou	138
+  如果	ru guo	138
+  因为	yin wei	138
+  所以	suo yi	138
+  但是	dan shi	138
+  应该	ying gai	138
+  可能	ke neng	138
+  已经	yi jing	138
+  正在	zheng zai	138
+  准备	zhun bei	138
+  一起	yi qi	138
+  开始	kai shi	138
+  结束	jie shu	138
+  事情	shi qing	138
+  下次	xia ci	138
+  上次	shang ci	138
+  最近	zui jin	138
+  需要	xu yao	138
+  发现	fa xian	138
+  感觉	gan jue	138
+  非常	fei chang	138
+  重要	zhong yao	138
+  注意安全	zhu yi an quan	138
+  一路平安	yi lu ping an	138
+  生日快乐	sheng ri kuai le	138
+  新年快乐	xin nian kuai le	138
+  恭喜	gong xi	138
+  快乐	kuai le	138
+  吃什么	chi shen me	138
+  想吃什么	xiang chi shen me	138
+  晚饭	wan fan	138
+  午饭	wu fan	138
+  早饭	zao fan	138
+  外卖	wai mai	138
+  餐厅	can ting	138
+  快递	kuai di	138
+  上班	shang ban	138
+  下班	xia ban	138
+  下班了	xia ban le	138
+  开会	kai hui	138
+  会议	hui yi	138
+  安排	an pai	138
+  通知	tong zhi	138
+  联系	lian xi	138
+  回复	hui fu	138
+  打电话	da dian hua	138
+  电话号码	dian hua hao ma	138
+  手机号码	shou ji hao ma	138
+  邮箱	you xiang	138
+  验证码	yan zheng ma	138
+  密码	mi ma	138
+  设置	she zhi	138
+  工具	gong ju	138
+  版本	ban ben	138
+  用户	yong hu	138
+  保存	bao cun	138
+  下载	xia zai	138
+  上传	shang chuan	138
+  导入	dao ru	138
+  导出	dao chu	138
+  安装	an zhuang	138
+  本地	ben di	138
+  离线	li xian	138
+  词典	ci dian	138
+  基础词典	ji chu ci dian	138
+  基础词库	ji chu ci ku	138
+  五笔	wu bi	138
+  九宫格	jiu gong ge	138
+  候选词	hou xuan ci	138
+  日常	ri chang	138
+  测试	ce shi	138
+  查询	cha xun	138
+  内容	nei rong	138
+  删除	shan chu	138
+  选择	xuan ze	138
+  确认	que ren	138
+  取消	qu xiao	138
+  关闭	guan bi	138
+  开启	kai qi	138
+  打开	da kai	138
+  使用	shi yong	138
+  支持	zhi chi	138
+  系统	xi tong	138
+  屏幕	ping mu	138
+  大小	da xiao	138
+  快速	kuai su	138
+  编辑	bian ji	138
+  复制	fu zhi	138
+  粘贴	zhan tie	138
+  剪贴板	jian tie ban	138
+  常用语	chang yong yu	138
+  简体	jian ti	138
+  繁体	fan ti	138
+  保护隐私	bao hu yin si	138
+  隐私保护	yin si bao hu	138
+associations: |
+  今	天	天真	天冷	天热
+  今天	天气	晚上	早上	下午	过得	可以
+  天气	很好	不错	怎么样	预报
+  天	气	空	下	亮
+  我	是	有	在	想	要	觉得	喜欢	可以	知道	认为
+  你	好	们	的	是	有	想	要	可以	觉得	喜欢
+  您	好	们	的
+  他	们	的	是	有	在
+  她	们	的	是	有	在
+  我们	一起	可以	觉得	知道	要	去	在
+  你们	好	可以	一起	要	知道
+  大家	好	都	一起	可以
+  你好	吗	呀	啊	很高兴认识你
+  好	的	了	吗	看	像	吃	喝	用	玩	朋友	天气	一点	不好意思
+  不	错	是	要	想	知道	可以	好	太	用
+  没	有	关系	事	问题	错
+  谢	谢	谢你
+  谢谢	你	大家	啦	了
+  再	见	来	说	联系
+  再见	啦	了	下次见
+  早	上	安	点	饭
+  早上	好	起来	吃饭	天气不错
+  晚	上	安	饭	点
+  晚上	好	见	再聊	吃什么
+  工作	顺利	愉快	加油	时间	安排
+  学习	加油	进步	计划	中文
+  生活	愉快	开心	顺利	方式
+  朋友	们	你好	一起	聚会
+  中国	人	文化	话	地图
+  中文	输入	学习	拼音	键盘
+  键盘	输入	布局	按键	高度
+  输入	法	框	内容	方式
+  天气很好	适合出门	出去走走
+  很好	谢谢	呀	啊	的	用
+  可以	吗	的	用	试试	一起
+  觉得	很好	不错	可以	还行
+  需要	帮助	时间	什么	吗
+  喜欢	你	它	这个	中文	输入
+  祝	你	大家
+  祝你	开心	快乐	顺利	好运
+  开心	每一天	就好	快乐
+  一起	去	吃饭	看看	努力	加油
+  现在	开始	可以	正在	几点
+  明天	见	再说	有空	天气
+  请问	一下	你	怎么走	在哪里
+  怎么	了	样	办	回事	走
+  什么	时候	意思	事情	情况
+  手机	输入法	键盘	号码	设置
+  电脑	键盘	屏幕	软件
+  你好呀	很高兴认识你
+wubi: |
+  工	a	150
+  了	b	150
+  以	c	150
+  在	d	150
+  有	e	150
+  地	f	150
+  一	g	150
+  上	h	150
+  不	i	150
+  是	j	150
+  中	k	150
+  国	l	150
+  同	m	150
+  民	n	150
+  为	o	150
+  这	p	150
+  我	q	150
+  的	r	150
+  要	s	150
+  和	t	150
+  产	u	150
+  发	v	150
+  人	w	150
+  经	x	150
+  主	y	150
+  你	wq	150
+  你	wqiy	150
+  你好	wqvb	150
+  您好	wqvb	149
+  好	vb	150
+  好	vbg	150
+  王	gggg	150
+  五笔	ggtt	150
+  中国	khlg	150
+  输入法	ltif	150
+  简隐	tubq	150
+  简隐输入法	tbli	150
+  中华人民共和国	kwwl	150
+  工	aaaa	150
+  土	ffff	150
+  目	hhhh	150
+  水	iiii	150
+  日	jjjj	150
+  口	kkkk	150
+  田	llll	150
+  山	mmmm	150
+  火	oooo	150
+  金	qqqq	150
+  白	rrrr	150
+  木	ssss	150
+  禾	tttt	150
+  立	uuuu	150
+  女	vvvv	150
+  人	wwww	150
+  言	yyyy	150
+  我们	trwu	145
+  你们	wqwu	145
+  他们	wbwu	145
+  大家	ddpe	145
+  谢谢	ytyt	145
+  再见	gmmq	145
+  好的	vbrq	145
+  今天	wygd	145
+  明天	jegd	145
+  昨天	jtgd	145
+  早上	jhhh	145
+  早安	jhpv	145
+  晚上	jqhh	145
+  晚安	jqpv	145
+  时间	jfuj	145
+  朋友	eedc	145
+  工作	aawt	145
+  学习	ipnu	145
+  拼音	ruuj	145
+  手机	rtsm	145
+  键盘	qvte	145
+  中文	khyy	145
+  英文	amyy	145
+  汉字	icpb	145
+  输入	lwty	145
+  输出	lwbm	145
+  词库	ynyl	145
+  隐私	bqtc	145
+  安全	pvwg	145
+  设置	ymlf	145
+  选择	tfrc	145
+  确定	dqpg	145
+  取消	bcii	145
+  北京	uxyi	145
+  上海	hhit	145
+  中国人	klww	145
+  吃饭	ktqn	145
+  回家	lkpe	145
+  知道	tdut	145

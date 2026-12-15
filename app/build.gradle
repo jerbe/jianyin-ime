@@ -7,12 +7,13 @@ plugins {
 def appPackage = "com.jerbe.jianyin"
 def privacySourceFiles = fileTree("src/main/java") { include "**/*.java" }
 def clipboardPreview = file("src/main/java/${appPackage.replace('.', '/')}/ime/ClipboardPreview.java")
+def downloader = file("src/main/java/${appPackage.replace('.', '/')}/download/DictionaryDownloadProvider.java")
 def clipboardReads = /\b(?:ClipboardManager|ClipData|ClipDescription|getPrimaryClip|getPrimaryClipDescription|hasPrimaryClip|CLIPBOARD_SERVICE)\b/
 def forbiddenPrivacyApis = [
     "clipboard monitoring/writes": /\b(?:addPrimaryClipChangedListener|OnPrimaryClipChangedListener|setPrimaryClip|clearPrimaryClip)\b/,
     "speech recognition": /\b(?:SpeechRecognizer|RecognizerIntent|switchInputMethod)\b/,
-    "network clients": /\b(?:HttpURLConnection|HttpsURLConnection|Socket|DatagramSocket|OkHttpClient|Retrofit|WebSocket|URLConnection)\b/,
-    "network APIs": /\b(?:android\.net\.(?:http|wifi\.p2p)|java\.net\.(?:URL|URI|HttpURLConnection|Socket))\b/,
+    "network clients": /\b(?:DownloadManager|HttpURLConnection|Socket|DatagramSocket|OkHttpClient|Retrofit|WebSocket|URLConnection)\b/,
+    "network APIs": /\b(?:android\.net\.(?:http|wifi\.p2p)|java\.net\.(?:URI|HttpURLConnection|Socket))\b/,
     "WebView": /\bandroid\.webkit\.WebView\b/
 ]
 
@@ -20,14 +21,30 @@ def checkManifestPrivacy = { File source ->
     def manifest = new XmlSlurper().parse(source)
     manifest.declareNamespace(android: "http://schemas.android.com/apk/res/android")
     def permissionTags = ["uses-permission", "uses-permission-sdk-23", "uses-permission-sdk-m"]
-    def blockedPermissions = ["android.permission.INTERNET", "android.permission.RECORD_AUDIO"]
+    def internet = "android.permission.INTERNET"
     manifest.children().findAll { it.name() in permissionTags }.each { permission ->
         def permissionName = permission.'@android:name'.text()
-        if (permissionName in blockedPermissions) {
+        if (permissionName != internet) {
             throw new GradleException("Privacy check failed: ${source} requests ${permissionName}.")
         }
     }
     def application = manifest.application[0]
+    def processes = application.processes.process
+    def main = processes.find { !it.'@android:process'.text() }
+    def network = application.children().findAll { it.'@android:process'.text() }
+    if (manifest.'uses-permission'.'@android:name'.text() != internet ||
+            application.'@android:usesCleartextTraffic'.text() != "false" ||
+            application.'@android:process'.text() || processes.size() != 2 ||
+            main.'deny-permission'.'@android:name'.text() != internet ||
+            application.processes.depthFirst().any { it.name() == "allow-permission" } ||
+            !processes.any { it.'@android:process'.text() == ":download" } ||
+            network.size() != 1 || network[0].name() != "provider" ||
+            network[0].'@android:process'.text() != ":download" ||
+            network[0].'@android:exported'.text() != "false" ||
+            network[0].'@android:grantUriPermissions'.text() == "true" ||
+            !(network[0].'@android:name'.text() in [".download.DictionaryDownloadProvider", "${appPackage}.download.DictionaryDownloadProvider".toString()])) {
+        throw new GradleException("Privacy check failed: only the private dictionary downloader may access the network.")
+    }
     if (application.'@android:allowBackup'.text() != "false") {
         throw new GradleException("Privacy check failed: ${source} must disable backup.")
     }
@@ -37,8 +54,12 @@ def checkManifestPrivacy = { File source ->
 }
 
 tasks.register("verifyPrivacy") {
-    inputs.files(privacySourceFiles, "src/main/AndroidManifest.xml", "src/main/res/xml/data_extraction_rules.xml")
+    inputs.files(privacySourceFiles, "src/main/AndroidManifest.xml", "src/main/res/xml/data_extraction_rules.xml", fileTree("src/main/assets"))
     doLast {
+        def assets = fileTree("src/main/assets").files
+        if (assets != ([file("src/main/assets/base.yaml")] as Set)) {
+            throw new GradleException("Only the offline base.yaml dictionary may be bundled in assets.")
+        }
         checkManifestPrivacy(file("src/main/AndroidManifest.xml"))
         def extraction = new XmlSlurper(false, false).parse(file("src/main/res/xml/data_extraction_rules.xml"))
         ["cloud-backup", "device-transfer"].each { domain ->
@@ -52,6 +73,12 @@ tasks.register("verifyPrivacy") {
 
         privacySourceFiles.each { source ->
             source.eachLine { line, number ->
+                if (source != downloader && (line =~ /\b(?:HttpsURLConnection|URL|openConnection|openStream)\b/)) {
+                    throw new GradleException("Network access outside the dictionary downloader in ${source}:${number}.")
+                }
+                if (source == downloader && (line =~ /\b(?:SharedPreferences|JianYinPreferences|InputConnection|SQLiteDatabase|setDoOutput|getOutputStream|setRequestProperty)\b/)) {
+                    throw new GradleException("Unexpected data access in the dictionary downloader at line ${number}.")
+                }
                 if (source != clipboardPreview && (line =~ clipboardReads)) {
                     throw new GradleException("Privacy check failed: clipboard access outside ClipboardPreview in $source at line $number.")
                 }
@@ -89,8 +116,8 @@ android {
         applicationId appPackage
         minSdk 33
         targetSdk 34
-        versionCode providers.gradleProperty("releaseVersionCode").getOrElse("102").toInteger()
-        versionName providers.gradleProperty("releaseVersion").getOrElse("0.1.2")
+        versionCode providers.gradleProperty("releaseVersionCode").getOrElse("104").toInteger()
+        versionName providers.gradleProperty("releaseVersion").getOrElse("0.1.4")
         resValue "string", "app_version", "v${versionName}"
     }
 
@@ -104,7 +131,7 @@ base {
     archivesName = "${rootProject.name}-v${android.defaultConfig.versionName}"
 }
 
-def dictionaryChecks = ["Pinyin", "Wubi"].collect { dictionary ->
+def dictionaryChecks = ["Pinyin", "Wubi", "Rime"].collect { dictionary ->
     tasks.register("verify" + dictionary + "Dictionary", JavaExec) {
         group = "verification"
         workingDir = rootProject.projectDir

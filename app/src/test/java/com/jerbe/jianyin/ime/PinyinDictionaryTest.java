@@ -16,13 +16,24 @@ public final class PinyinDictionaryTest {
     }
 
     private void run() throws IOException {
-        stage = "starter";
+        stage = "base";
+        String file = "app/src/main/assets/" + BaseDictionary.FILE;
+        BaseDictionary base = BaseDictionary.read(new FileInputStream(file));
+        PinyinDictionary.load(base);
+        for (BaseDictionary.Entry row : base.pinyin()) {
+            String[] syllables = row.code().split(" ");
+            if (row.word().length() != syllables.length) throw new AssertionError(row);
+            for (int i = 0; i < syllables.length; i++) {
+                String character = row.word().substring(i, i + 1);
+                contains(PinyinDictionary.lookup(syllables[i], false).choices, character, row.word() + " " + syllables[i]);
+            }
+        }
         checkBasics();
-        PinyinDictionary.load(new FileInputStream("app/src/main/assets/pinyin.tsv"));
-        stage = "expanded";
-        checkBasics();
-        // Verify additional vocabulary and context-specific readings from the TSV.
+        first("qu'na'er", false, "去哪儿");
         first("jisuanji", false, "计算机");
+        first("jisuanj", false, "计算机");
+        first("changjiangdaq", false, "长江大桥");
+        contains(PinyinDictionary.lookup("shenm", false).choices, "神秘", "other shenm matches");
         first("yinhang", false, "银行");
         first("chongqing", false, "重庆");
         first("chong'qing", false, "重庆");
@@ -38,11 +49,34 @@ public final class PinyinDictionaryTest {
             throw new AssertionError(failures.size() + " of " + checks + " checks failed\n"
                     + String.join("\n", failures));
         }
-        System.out.println(checks + " PinyinDictionary checks passed (starter and expanded)");
+        System.out.println(checks + " PinyinDictionary checks passed (base.yaml)");
     }
 
     private void checkBasics() {
+        checkContinuousTyping();
         first("nihao", false, "你好");
+        first("shenm", false, "什么");
+        first("SHENM", false, "什么");
+        first("shen'm", false, "什么");
+        first("shenme", false, "什么");
+        first("weishenm", false, "为什么");
+        first("wei'shen'm", false, "为什么");
+        first("woxiangchishenm", false, "我想吃什么");
+        first("shenmeshih", false, "什么时候");
+        first("zenm", false, "怎么");
+        first("niha", false, "你好");
+        first("zhongg", false, "中国");
+        first("zhongguor", false, "中国人");
+        first("jintiantianq", false, "今天天气");
+        first("shen'6", true, "什么");
+        contains(PinyinDictionary.lookup("74366", true).choices, "什么", "partial T9");
+        equals("shen'm", PinyinDictionary.lookup("shenm", false).spelling, "only typed letters in completion");
+        for (String input : List.of("she'nm", "shenm'", "shenz", "shen'9", "74369")) {
+            checks++;
+            if (PinyinDictionary.lookup(input, true).choices.contains("什么")) {
+                failures.add(stage + " unexpected completion for " + input);
+            }
+        }
         first("nh", false, "你好");
         first("64426", true, "你好");
         first("64", true, "你");
@@ -86,6 +120,23 @@ public final class PinyinDictionaryTest {
         equals("jin'tian'tian'qi", PinyinDictionary.lookup("jintiantianqi", false).spelling, "readable pinyin");
         equals("xi'an", PinyinDictionary.lookup("xi'an", false).spelling, "explicit syllable separator");
         contains(PinyinDictionary.lookup("chan", false).choices, "蝉", "corrected chan spelling");
+    }
+
+    private void checkContinuousTyping() {
+        PinyinDictionary.Decoder decoder = new PinyinDictionary.Decoder();
+        for (String phrase : List.of("zhongguo", "woxiangchishenme", "jin'tian'tian'qi'hen'hao",
+                "woaibeijingzhongguoren", "5468426842674436426", "ni'426", "shen'6", "xi'an", "xian")) {
+            boolean nine = phrase.matches(".*[2-9].*");
+            for (int i = 1; i < 2 * phrase.length(); i++) {
+                String input = phrase.substring(0, Math.min(i, 2 * phrase.length() - i));
+                PinyinDictionary.Result expected = PinyinDictionary.lookup(input, nine);
+                PinyinDictionary.Result actual = PinyinDictionary.lookup(input, nine, decoder);
+                checks++;
+                if (!actual.spelling.equals(expected.spelling) || !actual.choices.equals(expected.choices)) {
+                    failures.add(stage + " incremental result changed for " + input);
+                }
+            }
+        }
     }
 
     private void first(String input, boolean nineKey, String expected) {

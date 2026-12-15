@@ -19,7 +19,8 @@
     <string name="no_browser">未找到可打开链接的应用，请长按仓库地址复制。</string>
     <string name="advantages">产品优势</string>
     <string-array name="advantage_list">
-        <item>不申请联网或麦克风权限，不用你的输入数据投放广告。</item>
+        <item>键盘进程禁止联网。仅在你下载或更新词库时，独立下载进程才会联网。</item>
+        <item>不申请麦克风权限，不用你的输入数据投放广告。</item>
         <item>默认开启隐私模式，不保存剪贴板历史。选词记忆由你开启，只存在本机，可随时清空。</item>
         <item>拼音、九键和 86 五笔都能离线输入，支持简繁切换。</item>
         <item>键盘高度、候选字号、皮肤和工具栏都能按习惯调整。</item>
@@ -28,4 +29,6 @@
     <string name="donate_hint">如果简隐输入法对你有帮助，欢迎扫码支持后续开发与维护。</string>
     <string name="donate_alipay">支付宝捐款二维码</string>
     <string name="donate_wechat">微信支付捐款二维码</string>
+    <string name="phrase_add_title">新增常用语 · %1$s</string>
+    <string name="phrase_edit_title">编辑常用语 · %1$s</string>
 </resources>

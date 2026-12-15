@@ -1,21 +1,16 @@
 package com.jerbe.jianyin.ime;
 
-import android.content.res.AssetManager;
 import android.inputmethodservice.InputMethodService;
-import android.os.Process;
 import android.util.Log;
 import android.view.View;
 import android.view.inputmethod.InputMethodSubtype;
 
 import java.io.IOException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 public class JianYinImeService extends InputMethodService {
     private static final String TAG = "JianYinIme";
     private KeyboardView keyboardView;
-    private static boolean started;
-    private static volatile WubiDictionary wubi;
+    private static WubiDictionary wubi;
 
     WubiDictionary wubiDictionary() {
         return wubi;
@@ -24,37 +19,14 @@ public class JianYinImeService extends InputMethodService {
     @Override
     public void onCreate() {
         super.onCreate();
-        if (started) return;
-        started = true;
-        AssetManager assets = getApplicationContext().getAssets();
-        int workers = Math.min(2, Runtime.getRuntime().availableProcessors());
-        ExecutorService loaders = Executors.newFixedThreadPool(workers, task -> new Thread(() -> {
-            Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
-            task.run();
-        }, "jianyin-dictionaries"));
-        loaders.execute(() -> {
-            try {
-                wubi = new WubiDictionary(assets.open("wubi86.tsv"));
-                dictionaryReady(true);
-            } catch (IOException failure) {
-                Log.w(TAG, "Wubi dictionary unavailable", failure);
-            }
-        });
-        loaders.execute(() -> {
-            try {
-                PinyinDictionary.load(assets.open("pinyin.tsv"));
-                dictionaryReady(false);
-            } catch (IOException failure) {
-                Log.w(TAG, "Using the starter dictionary", failure);
-            }
-        });
-        loaders.shutdown();
-    }
-
-    private void dictionaryReady(boolean isWubi) {
-        getMainExecutor().execute(() -> {
-            if (keyboardView != null && isInputViewShown()) keyboardView.dictionaryReady(isWubi);
-        });
+        if (wubi != null) return;
+        try {
+            BaseDictionary base = BaseDictionary.read(getAssets().open(BaseDictionary.FILE));
+            PinyinDictionary.load(base);
+            wubi = new WubiDictionary(base);
+        } catch (IOException failure) {
+            Log.w(TAG, "Base dictionary unavailable", failure);
+        }
     }
 
     @Override
