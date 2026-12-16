@@ -3,8 +3,11 @@ package com.jerbe.jianyin.ime;
 import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /** Standalone checks. Run from the project root with javac and java. */
 public final class PinyinDictionaryTest {
@@ -48,7 +51,10 @@ public final class PinyinDictionaryTest {
             if (!characters.contains(character)) failures.add("Missing GB 2312 level 1 character " + character);
         }
         checkBasics();
-        checkEverydayWords();
+        checkEverydayWords(entries);
+        checkSinglePriority(base);
+        checkCandidateRanking();
+        checkEnglishMultiTap();
         checkSegments();
         EnglishDictionary english = new EnglishDictionary(base);
         equals("hel", english.lookup("hel", false).get(0), "preserve typed English");
@@ -80,7 +86,7 @@ public final class PinyinDictionaryTest {
         System.out.println(checks + " PinyinDictionary checks passed (base.dict.yaml)");
     }
 
-    private void checkEverydayWords() {
+    private void checkEverydayWords(Set<String> entries) {
         contains(PinyinDictionary.lookup("yang", false).choices, "杨", "surname");
         contains(PinyinDictionary.lookup("ji", false).choices, "忌", "long list of homophones");
         contains(PinyinDictionary.lookup("xiang", false).choices, "巷", "polyphonic character");
@@ -95,16 +101,122 @@ public final class PinyinDictionaryTest {
                 {"kuaidigui", "快递柜"}, {"ditiezhan", "地铁站"}, {"mianshi", "面试"},
                 {"yinhangka", "银行卡"}, {"xing le", "行了"}, {"chuchai", "出差"},
                 {"shuibuzhao", "睡不着"}, {"jiazhanghui", "家长会"},
+                {"luosifen", "螺蛳粉"}, {"yimuliaoran", "一目了然"},
+                {"chuchaishijian", "出差时间"}, {"xingchenganpai", "行程安排"},
+                {"kaihuzhihang", "开户支行"}, {"huankuanri", "还款日"},
+                {"zi dong tiao pin", "自动调频"}, {"dayuyanmoxing", "大语言模型"},
                 {"liaojie", "了解"}, {"bianli", "便利"}, {"pianyi", "便宜"},
                 {"chongqi", "重启"}, {"chongdianqi", "充电器"}, {"jianpanbuju", "键盘布局"}}) {
             first(test[0], false, test[1]);
+        }
+        for (String[] test : new String[][]{
+                {"da'dao'mu'di", "达到目的"}, {"di'que", "的确"}, {"jia'zai'bu'liao", "加载不了"},
+                {"ka'shi", "喀什"}, {"ku'er'le", "库尔勒"}, {"liao'bu'qi", "了不起"},
+                {"liao'jie'le", "了解了"}, {"wang'bu'liao", "忘不了"}}) {
+            checks++;
+            if (!entries.contains(test[1] + "\t" + test[0])) failures.add("Missing reading " + test[0]);
+            first(test[0].replace("'", ""), false, test[1]);
         }
         first("nzgsm", false, "你在干什么");
         first("kddh", false, "快递单号");
         first("5334", true, "快递单号");
         first("xblm", false, "下班了吗");
         first("9256", true, "下班了吗");
+        first("mffzmk", false, "麻烦放在门口");
+        first("633965", true, "麻烦放在门口");
+        first("wzmkdn", false, "我在门口等你");
+        first("996536", true, "我在门口等你");
+        first("shenqingtuik", false, "申请退款");
         first("mingtianyouk", false, "明天有空");
+    }
+
+    private void checkSinglePriority(BaseDictionary base) {
+        var syllables = new HashMap<String, List<BaseDictionary.Entry>>();
+        for (var entry : base.pinyin()) {
+            if (entry.word().length() == 1) syllables.computeIfAbsent(entry.code(), key -> new ArrayList<>()).add(entry);
+        }
+        syllables.forEach((input, singles) -> {
+            singles.sort((a, b) -> Integer.compare(b.weight(), a.weight()));
+            var result = PinyinDictionary.lookup(input, false);
+            for (int i = 0; i < Math.min(6, singles.size()); i++) {
+                equals(singles.get(i).word(), result.choices.get(i), input + " default single " + i);
+            }
+            equals(singles.get(0).word(), PinyinDictionary.lookup(input, true).choices.get(0), input + " locked T9");
+        });
+        first("fa", false, "法");
+        first("fa", true, "法");
+        first("faan", false, "法案");
+        first("fa'an", false, "法案");
+        var extras = List.of(new PinyinDictionary.Word("fa'an", "法案", 900),
+                new PinyinDictionary.Word("fa", "砝", 200), new PinyinDictionary.Word("fang'an", "方案", 300));
+        var merged = PinyinDictionary.merge("fa", false, PinyinDictionary.lookup("fa", false), extras);
+        equals("法", merged.choices.get(0), "default before personalization");
+        contains(merged.choices, "法案", "initials remain selectable");
+        if (merged.choices.indexOf("法案") >= 9) failures.add("abbreviations buried under rare characters");
+        String counts = CandidateRanking.increment(null, "法");
+        counts = CandidateRanking.increment(counts, "法案");
+        counts = CandidateRanking.increment(counts, "法案");
+        for (var choices : List.of(PinyinDictionary.lookup("fa", false).choices, merged.choices)) {
+            var ranked = CandidateRanking.rank(choices, null, counts);
+            equals("法案", ranked.get(0), "learned phrase may outrank exact character");
+            equals("法", ranked.get(1), "default character can move down");
+            equals("法", CandidateRanking.rank(choices, null, null).get(0), "frequency disabled");
+        }
+        counts = CandidateRanking.increment(counts, "法");
+        equals("法", CandidateRanking.rank(merged.choices, null, counts).get(0), "character can move up again");
+        equals("法", merged.choices.get(0), "personalization does not mutate defaults");
+    }
+
+    private void checkEnglishMultiTap() {
+        NineKey.MultiTap taps = new NineKey.MultiTap();
+        String draft = taps.type("", 2, true, 100);
+        equals("A", draft, "initial capital");
+        equals("A", taps.replaceable(2, 299), "same letter can cycle in the editor");
+        equals("", taps.replaceable(3, 299), "different key must append");
+        draft = taps.type(draft, 2, false, 300);
+        equals("B", draft, "same key cycles in place");
+        equals("", taps.replaceable(2, 1100), "never replace a letter after the timeout");
+        draft = taps.type(draft, 2, false, 1100);
+        equals("Ba", draft, "timeout keeps the draft");
+        draft = taps.type(draft, 3, false, 1200);
+        equals("Bad", draft, "different key appends");
+        taps.reset();
+        equals("", taps.replaceable(3, 1300), "cursor changes end the previous tap");
+        equals("Badd", taps.type(draft, 3, false, 1300), "new tap after reset");
+        draft = taps.type(draft, 0, false, 1400);
+        equals("Bad00", taps.type(draft, 0, false, 1500), "zero always appends");
+        draft = taps.type(draft, 1, false, 1600);
+        equals("Bad0,", taps.type(draft, 1, false, 1700), "punctuation cycles");
+    }
+
+    private void checkCandidateRanking() {
+        List<String> choices = List.of("是", "十", "时", "事");
+        String counts = null;
+        for (String word : List.of("时", "时", "时", "事", "事", "十")) {
+            counts = CandidateRanking.increment(counts, word);
+        }
+        equals("时事十是", String.join("", CandidateRanking.rank(choices, "十", counts)), "frequency before recent");
+        counts = CandidateRanking.increment(counts, "事");
+        equals("事时十是", String.join("", CandidateRanking.rank(choices, null, counts)), "most recent wins tie");
+        equals("十是时事", String.join("", CandidateRanking.rank(choices, "十", null)), "recent only");
+        equals("是十时事", String.join("", CandidateRanking.rank(choices, null, null)), "default order unchanged");
+        equals("是十时事", String.join("", CandidateRanking.rank(choices, "式", "9:式")), "removed dictionary word");
+        equals("时是十事", String.join("", CandidateRanking.rank(choices, null, "invalid:事\n2:时")), "invalid record");
+        for (int i = 0; i < 20; i++) counts = CandidateRanking.increment(counts, "词" + i);
+        equals("16", Long.toString(counts.lines().count()), "bounded records per code");
+        equals("事时是", String.join("", CandidateRanking.rank(List.of("是", "时", "事"), null, counts)),
+                "frequent words retained");
+        equals("ni", CandidateRanking.leastFrequentCode(Map.of("shi", counts, "ni", "2:你", "wubi86:wqvb", "10:您好")),
+                "keep codes with frequent candidates");
+        var nine = PinyinDictionary.lookup("744", true);
+        equals("shi", nine.spelling, "unranked T9 spelling");
+        var ranked = CandidateRanking.rank(nine.choices, null, "2:热乎乎\n1:拍黄瓜");
+        equals("r'h'h", nine.spellingFor(ranked.get(0)), "promoted T9 initials");
+        equals("p'h'g", nine.spellingFor(ranked.get(1)), "alternate T9 initials");
+        var mixed = PinyinDictionary.lookup("64", true);
+        equals("mi", mixed.spellingFor("米"), "T9 homophones");
+        equals("n'h", mixed.spellingFor("你好"), "initials beside exact syllable");
+        equals("ni", mixed.spelling, "default spelling remains unchanged");
     }
 
     private void checkSegments() {

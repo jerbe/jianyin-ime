@@ -37,20 +37,22 @@ import java.util.function.Consumer;
 
 public final class DictionaryStore {
     public enum Source {
-        WANXIANG("万象词库", "amzxyz/rime-wanxiang-data", "wanxiang/dicts/"),
-        ICE("雾凇拼音", "iDvel/rime-ice", "main/cn_dicts/"),
-        RIME("袖珍拼音", "rime/rime-pinyin-simp", "master/"),
-        WUBI("五笔 86", "rime/rime-wubi", "master/"),
-        LOCAL("本地导入", "", "");
+        WANXIANG("万象词库", "amzxyz/rime-wanxiang-data", "wanxiang", "dicts/"),
+        ICE("雾凇拼音", "iDvel/rime-ice", "main", "cn_dicts/"),
+        RIME("袖珍拼音", "rime/rime-pinyin-simp", "master", ""),
+        WUBI("五笔 86", "rime/rime-wubi", "master", ""),
+        LOCAL("本地导入", "", "", "");
 
         public final String title, repo, path;
-        private final String raw;
+        private final String raw, contents, branch;
 
-        Source(String title, String repo, String path) {
+        Source(String title, String repo, String branch, String directory) {
             this.title = title;
             this.repo = repo.isEmpty() ? "" : "https://github.com/" + repo;
-            this.path = path;
+            this.branch = branch;
+            path = branch.isEmpty() ? "" : branch + "/" + directory;
             raw = "https://raw.githubusercontent.com/" + repo + "/" + path;
+            contents = "https://api.github.com/repos/" + repo + "/contents/" + directory;
         }
     }
 
@@ -98,6 +100,11 @@ public final class DictionaryStore {
         public String downloadUrl() {
             if (source == Source.LOCAL) throw new IllegalStateException();
             return source.raw + filename();
+        }
+
+        public String contentsUrl() {
+            if (source == Source.LOCAL) throw new IllegalStateException();
+            return source.contents + filename() + "?ref=" + source.branch;
         }
     }
 

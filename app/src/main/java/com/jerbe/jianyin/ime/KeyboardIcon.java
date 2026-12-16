@@ -7,8 +7,6 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.view.View;
 
-import com.jerbe.jianyin.R;
-
 /** Keyboard pictograms in a shared 24-unit coordinate space. */
 @SuppressLint("ViewConstructor")
 final class KeyboardIcon extends View {
@@ -39,6 +37,15 @@ final class KeyboardIcon extends View {
         invalidate();
     }
 
+    void showSpaceMode(String mode) {
+        shape.rewind();
+        glyph = mode;
+        setContentDescription("空格，" + mode);
+        announceForAccessibility(mode);
+        invalidate();
+        postDelayed(() -> setIcon("space", stroke.getColor()), 1100);
+    }
+
     @Override
     protected void onMeasure(int widthSpec, int heightSpec) {
         int width = Math.max(getSuggestedMinimumWidth(), size + getPaddingLeft() + getPaddingRight());
@@ -59,7 +66,7 @@ final class KeyboardIcon extends View {
         canvas.drawPath(shape, stroke);
         if (glyph != null) {
             stroke.setStyle(Paint.Style.FILL);
-            stroke.setTextSize(15);
+            stroke.setTextSize(Math.min(15, (width - 2f) * 24 / side / glyph.length()));
             stroke.setTextAlign(Paint.Align.CENTER);
             canvas.drawText(glyph, 12, 12 - (stroke.ascent() + stroke.descent()) / 2, stroke);
             stroke.setStyle(Paint.Style.STROKE);
@@ -76,12 +83,6 @@ final class KeyboardIcon extends View {
                     }
                 }
                 yield "工具箱";
-            }
-            case "about" -> {
-                shape.addCircle(12, 12, 9.5f, Path.Direction.CW);
-                line(12, 6.7f, 12, 13.1f);
-                shape.addCircle(12, 17, 0.45f, Path.Direction.CW);
-                yield getContext().getString(R.string.about);
             }
             case "toolbar" -> {
                 line(2, 5, 6, 5);

@@ -77,7 +77,8 @@ tasks.register("verifyPrivacy") {
                 if (source != downloader && (line =~ /\b(?:HttpsURLConnection|URL|openConnection|openStream)\b/)) {
                     throw new GradleException("Network access outside the dictionary downloader in ${source}:${number}.")
                 }
-                if (source == downloader && (line =~ /\b(?:SharedPreferences|JianYinPreferences|InputConnection|SQLiteDatabase|setDoOutput|getOutputStream|setRequestProperty)\b/)) {
+                if (source == downloader && (line =~ /\b(?:SharedPreferences|JianYinPreferences|InputConnection|SQLiteDatabase|setDoOutput|getOutputStream|setRequestProperty|addRequestProperty)\b/) &&
+                        line.trim() != 'connection.setRequestProperty("Accept", "application/vnd.github.raw+json");') {
                     throw new GradleException("Unexpected data access in the dictionary downloader at line ${number}.")
                 }
                 if (source != clipboardPreview && (line =~ clipboardReads)) {
@@ -117,8 +118,8 @@ android {
         applicationId appPackage
         minSdk 33
         targetSdk 34
-        versionCode providers.gradleProperty("releaseVersionCode").getOrElse("105").toInteger()
-        versionName providers.gradleProperty("releaseVersion").getOrElse("0.1.5")
+        versionCode providers.gradleProperty("releaseVersionCode").getOrElse("106").toInteger()
+        versionName providers.gradleProperty("releaseVersion").getOrElse("0.1.6")
         resValue "string", "app_version", "v${versionName}"
     }
 

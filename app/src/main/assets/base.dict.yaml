@@ -1,6 +1,6 @@
 ---
 name: base
-version: "3"
+version: "4"
 sort: by_weight
 ...
 啊	a	140
@@ -247,7 +247,7 @@ sort: by_weight
 儿	er	122
 耳	er	113
 发	fa	140
-法	fa	131
+法	fa	145
 罚	fa	122
 反	fan	140
 饭	fan	131
@@ -7275,7 +7275,7 @@ sort: by_weight
 大床房	da chuang fang	124
 达到	da dao	130
 大道	da dao	124
-达到目的	da dao mu de	130
+达到目的	da dao mu di	130
 大风	da feng	124
 大概多久	da gai duo jiu	128
 大概是	da gai shi	130
@@ -7357,7 +7357,7 @@ sort: by_weight
 倒序	dao xu	123
 导致	dao zhi	130
 得到	de dao	130
-的确	de que	128
+的确	di que	128
 德阳	de yang	119
 德州	de zhou	119
 登不上	deng bu shang	122
@@ -7988,7 +7988,7 @@ sort: by_weight
 家乡	jia xiang	124
 加一下微信	jia yi xia wei xin	132
 加油站	jia you zhan	119
-加载不了	jia zai bu le	122
+加载不了	jia zai bu liao	122
 加载速度	jia zai su du	123
 家长们	jia zhang men	119
 家长群	jia zhang qun	122
@@ -8153,7 +8153,7 @@ sort: by_weight
 决定了	jue ding le	130
 绝对不会	jue dui bu hui	130
 咖啡豆	ka fei dou	124
-喀什	ka shen	119
+喀什	ka shi	119
 开导航	kai dao hang	124
 开发区	kai fa qu	119
 开放	kai fang	130
@@ -8235,7 +8235,7 @@ sort: by_weight
 空气质量	kong qi zhi liang	124
 控制	kong zhi	128
 口罩	kou zhao	122
-库尔勒	ku er lei	119
+库尔勒	ku er le	119
 裤子	ku zi	124
 跨越	kua yue	130
 快车	kuai che	119
@@ -8280,8 +8280,8 @@ sort: by_weight
 老师辛苦了	lao shi xin ku le	122
 老同学	lao tong xue	119
 姥爷	lao ye	119
-了不起	le bu qi	119
-了解了	le jie le	132
+了不起	liao bu qi	119
+了解了	liao jie le	132
 乐山	le shan	119
 乐意	le yi	128
 类似	lei si	130
@@ -9257,7 +9257,7 @@ sort: by_weight
 万一	wan yi	130
 万一有事	wan yi you shi	123
 完整性	wan zheng xing	130
-忘不了	wang bu le	119
+忘不了	wang bu liao	119
 忘掉	wang diao	128
 忘记了	wang ji le	122
 网课	wang ke	122
@@ -10242,3 +10242,3088 @@ sort: by_weight
 作业本	zuo ye ben	122
 左右吧	zuo you ba	124
 左转	zuo zhuan	124
+鹌	an	85
+鹑	chun	85
+橄	gan	85
+蚝	hao	85
+鲫	ji	85
+伽	jia	85
+榄	lan	85
+喱	li	85
+鲈	lu	85
+霾	mai	85
+焖	men	85
+猕	mi	85
+茉	mo	85
+腩	nan	85
+蛳	si	85
+驿	yi	85
+俑	yong	85
+鱿	you	85
+柚	you	85
+瑜	yu	85
+粽	zong	85
+爱护	ai hu	120
+爱你哟	ai ni yo	122
+爱惜	ai xi	120
+安安静静	an an jing jing	122
+鹌鹑蛋	an chun dan	122
+安顿	an dun	120
+按键音	an jian yin	122
+按键音效	an jian yin xiao	122
+安静	an jing	120
+安居	an ju	120
+安全带	an quan dai	122
+安全感	an quan gan	122
+安全检查	an quan jian cha	122
+按时吃饭	an shi chi fan	122
+按时完成	an shi wan cheng	122
+安慰	an wei	120
+安心	an xin	120
+按需下载	an xu xia zai	122
+安装程序	an zhuang cheng xu	122
+安卓手机	an zhuo shou ji	122
+奥运会	ao yun hui	122
+八达岭长城	ba da ling chang cheng	122
+把地址发我	ba di zhi fa wo	122
+八点半	ba dian ban	122
+八角	ba jiao	120
+八九不离十	ba jiu bu li shi	122
+爸妈	ba ma	120
+把握	ba wo	120
+白班	bai ban	120
+白醋	bai cu	120
+百分之百	bai fen zhi bai	122
+百分之一	bai fen zhi yi	122
+百货商场	bai huo shang chang	122
+白萝卜	bai luo bo	122
+拜年	bai nian	120
+百年好合	bai nian hao he	122
+白砂糖	bai sha tang	122
+百香果	bai xiang guo	122
+白云机场	bai yun ji chang	122
+白粥	bai zhou	120
+版本信息	ban ben xin xi	122
+半个多小时	ban ge duo xiao shi	122
+办公地点	ban gong di dian	122
+办公环境	ban gong huan jing	122
+搬家	ban jia	120
+搬家公司	ban jia gong si	122
+半决赛	ban jue sai	122
+伴郎	ban lang	120
+办理出院	ban li chu yuan	122
+办理入住	ban li ru zhu	122
+办理退房	ban li tui fang	122
+办理值机	ban li zhi ji	122
+斑马线	ban ma xian	122
+拌面	ban mian	120
+办事处	ban shi chu	122
+办事大厅	ban shi da ting	122
+半糖	ban tang	120
+半小时后	ban xiao shi hou	122
+半夜三更	ban ye san geng	122
+帮我带一下	bang wo dai yi xia	122
+帮我开下门	bang wo kai xia men	122
+宝安机场	bao an ji chang	122
+保安室	bao an shi	122
+宝贝晚安	bao bei wan an	122
+报道	bao dao	120
+报告单	bao gao dan	122
+报价单	bao jia dan	122
+保洁	bao jie	120
+宝妈	bao ma	120
+报名表	bao ming biao	122
+报名费	bao ming fei	122
+报名时间	bao ming shi jian	122
+煲汤	bao tang	120
+保险公司	bao xian gong si	122
+保鲜膜	bao xian mo	122
+报销凭证	bao xiao ping zheng	122
+暴雪	bao xue	120
+保养	bao yang	120
+抱怨	bao yuan	120
+煲仔饭	bao zai fan	122
+保质期	bao zhi qi	122
+包装袋	bao zhuang dai	122
+背包	bei bao	120
+背单词	bei dan ci	122
+备份数据	bei fen shu ju	122
+背后	bei hou	120
+北京站	bei jing zhan	122
+备考	bei kao	120
+悲伤	bei shang	120
+北上广深	bei shang guang shen	122
+倍速播放	bei su bo fang	122
+备用机	bei yong ji	122
+本地备份	ben di bei fen	122
+本地部署	ben di bu shu	122
+本机输入	ben ji shu ru	122
+本金	ben jin	120
+本科生	ben ke sheng	122
+本周五	ben zhou wu	122
+比赛时间	bi sai shi jian	122
+鼻塞	bi se	120
+必要性	bi yao xing	122
+毕业典礼	bi ye dian li	122
+毕业季	bi ye ji	122
+毕业证书	bi ye zheng shu	122
+鼻子	bi zi	120
+便当	bian dang	120
+编剧	bian ju	120
+编写	bian xie	120
+表格模板	biao ge mu ban	122
+标记	biao ji	120
+表演	biao yan	120
+表扬	biao yang	120
+标准间	biao zhun jian	122
+标准拼音	biao zhun pin yin	122
+别感冒了	bie gan mao le	122
+别人的	bie ren de	122
+别忘记	bie wang ji	122
+别忘了哦	bie wang le o	122
+别想太多	bie xiang tai duo	122
+病毒	bing du	120
+兵马俑	bing ma yong	122
+冰美式	bing mei shi	122
+冰糖	bing tang	120
+菠菜	bo cai	120
+拨打电话	bo da dian hua	122
+播放列表	bo fang lie biao	122
+播放器	bo fang qi	122
+博士生	bo shi sheng	122
+博物馆	bo wu guan	122
+博物院	bo wu yuan	122
+博主	bo zhu	120
+脖子	bo zi	120
+补差价	bu cha jia	122
+不吃辣	bu chi la	122
+不错不错	bu cuo bu cuo	122
+不得而知	bu de er zhi	122
+不断提高	bu duan ti gao	122
+补发	bu fa	120
+不妨	bu fang	120
+不方便接电话	bu fang bian jie dian hua	119
+不放辣椒	bu fang la jiao	122
+部分	bu fen	120
+不管不顾	bu guan bu gu	122
+不管怎样	bu guan zen yang	122
+不好意思打扰你了	bu hao yi si da rao ni le	119
+不好意思刚看到消息	bu hao yi si gang kan dao xiao xi	119
+不好意思麻烦了	bu hao yi si ma fan le	119
+不好意思让你久等了	bu hao yi si rang ni jiu deng le	119
+不合适	bu he shi	122
+不慌不忙	bu huang bu mang	122
+不会的	bu hui de	122
+不急不慢	bu ji bu man	122
+不仅如此	bu jin ru ci	122
+补卡	bu ka	120
+补课	bu ke	120
+不可避免	bu ke bi mian	122
+不客气啊	bu ke qi a	122
+不可缺少	bu ke que shao	122
+不可思议	bu ke si yi	122
+部门经理	bu men jing li	122
+不能够	bu neng gou	122
+不容易	bu rong yi	122
+不是很	bu shi hen	122
+不是说	bu shi shuo	122
+不说了	bu shuo le	122
+不太舒服	bu tai shu fu	122
+不想说	bu xiang shuo	122
+不想要	bu xiang yao	122
+不行啊	bu xing a	122
+步行街	bu xing jie	122
+不言而喻	bu yan er yu	122
+不要葱	bu yao cong	122
+不要敲门	bu yao qiao men	128
+不要香菜	bu yao xiang cai	122
+不一定要	bu yi ding yao	122
+不用按门铃	bu yong an men ling	122
+不用打电话	bu yong da dian hua	128
+不用担心我	bu yong dan xin wo	122
+不用管我	bu yong guan wo	122
+不用麻烦了	bu yong ma fan le	122
+不用敲门	bu yong qiao men	122
+不用谢啦	bu yong xie la	122
+不由自主	bu you zi zhu	122
+不约而同	bu yue er tong	122
+不粘锅	bu nian guo	122
+不知道了	bu zhi dao le	122
+不知道怎么办	bu zhi dao zen me ban	128
+不知所措	bu zhi suo cuo	122
+不至于	bu zhi yu	122
+布置作业	bu zhi zuo ye	122
+菜包	cai bao	120
+猜测	cai ce	120
+财产	cai chan	120
+菜刀	cai dao	120
+采访	cai fang	120
+采购单	cai gou dan	122
+采购计划	cai gou ji hua	122
+彩虹	cai hong	120
+菜花	cai hua	120
+彩椒	cai jiao	120
+才看到消息	cai kan dao xiao xi	122
+裁判	cai pan	120
+菜谱	cai pu	120
+财务管理	cai wu guan li	122
+参考	can kao	120
+餐饮店	can yin dian	122
+参与者	can yu zhe	122
+草稿箱	cao gao xiang	122
+测试版本	ce shi ban ben	122
+测试用例	ce shi yong li	122
+差点忘了	cha dian wang le	122
+茶几	cha ji	120
+查看	cha kan	120
+查看订单	cha kan ding dan	122
+查看一下	cha kan yi xia	122
+插头	cha tou	120
+茶叶蛋	cha ye dan	122
+叉子	cha zi	120
+插座	cha zuo	120
+差旅费	chai lv fei	122
+产量	chan liang	120
+产品设计	chan pin she ji	122
+铲屎官	chan shi guan	122
+阐述	chan shu	120
+肠粉	chang fen	120
+场合	chang he	120
+厂家	chang jia	120
+常见问题	chang jian wen ti	128
+常见问题解答	chang jian wen ti jie da	119
+长江黄河	chang jiang huang he	122
+长久	chang jiu	120
+长命百岁	chang ming bai sui	122
+长期	chang qi	120
+长三角	chang san jiao	122
+长沙南站	chang sha nan zhan	122
+尝试	chang shi	120
+常识	chang shi	120
+场所	chang suo	120
+长途汽车站	chang tu qi che zhan	122
+常温	chang wen	120
+长袖	chang xiu	120
+常用词组	chang yong ci zu	122
+常用短语	chang yong duan yu	122
+常用字	chang yong zi	122
+炒粉	chao fen	120
+超过	chao guo	120
+超市购物	chao shi gou wu	122
+抄送	chao song	120
+车贷	che dai	120
+撤回消息	che hui xiao xi	122
+车厘子	che li zi	122
+车牌号码	che pai hao ma	122
+车钥匙	che yao shi	122
+车站门口	che zhan men kou	122
+晨会	chen hui	120
+晨跑	chen pao	120
+衬衫	chen shan	120
+衬衣	chen yi	120
+成本价	cheng ben jia	122
+承担	cheng dan	120
+程度	cheng du	120
+成都东站	cheng du dong zhan	122
+成果	cheng guo	120
+成绩查询	cheng ji cha xun	122
+成年人	cheng nian ren	122
+承诺	cheng nuo	120
+成品	cheng pin	120
+成千上万	cheng qian shang wan	122
+成人	cheng ren	120
+诚实	cheng shi	120
+成熟	cheng shu	120
+吃饱了吗	chi bao le ma	122
+吃饱了没	chi bao le mei	122
+吃不完	chi bu wan	122
+吃不下	chi bu xia	122
+吃撑了	chi cheng le	122
+尺寸	chi cun	120
+迟到早退	chi dao zao tui	122
+吃得饱	chi de bao	122
+吃饭了没	chi fan le mei	122
+吃过饭了吗	chi guo fan le ma	122
+吃过了吗	chi guo le ma	122
+吃苦	chi ku	120
+吃了没有	chi le mei you	122
+尺码	chi ma	120
+尺码表	chi ma biao	122
+吃药了	chi yao le	122
+吃药了吗	chi yao le ma	122
+吃早饭了吗	chi zao fan le ma	122
+充电头	chong dian tou	122
+充电线	chong dian xian	122
+充电站	chong dian zhan	122
+充电桩	chong dian zhuang	122
+重庆北站	chong qing bei zhan	122
+重庆大学	chong qing da xue	122
+冲突	chong tu	120
+重阳节	chong yang jie	122
+重做	chong zuo	120
+抽血	chou xue	120
+抽纸	chou zhi	120
+初步方案	chu bu fang an	122
+出差报销	chu chai bao xiao	122
+出差回来	chu chai hui lai	122
+出差时间	chu chai shi jian	128
+处罚	chu fa	120
+处方	chu fang	120
+触感反馈	chu gan fan kui	122
+处理进度	chu li jin du	122
+出门小心	chu men xiao xin	122
+触摸屏	chu mo ping	122
+出去走走	chu qu zou zou	122
+出入口	chu ru kou	122
+出席	chu xi	120
+除夕夜	chu xi ye	122
+出行计划	chu xing ji hua	122
+出游	chu you	120
+初中生	chu zhong sheng	122
+传播	chuan bo	120
+串串香	chuan chuan xiang	122
+传达	chuan da	120
+传递	chuan di	120
+传统	chuan tong	120
+窗口	chuang kou	120
+创始人	chuang shi ren	122
+创业	chuang ye	120
+吹风	chui feng	120
+吹风机	chui feng ji	122
+纯净模式	chun jing mo shi	122
+纯净水	chun jing shui	122
+纯牛奶	chun niu nai	122
+词频调整	ci pin tiao zheng	122
+词频统计	ci pin tong ji	122
+刺身	ci shen	120
+辞退	ci tui	120
+次卧	ci wo	120
+瓷砖	ci zhuan	120
+词组	ci zu	120
+从而	cong er	120
+从今天开始	cong jin tian kai shi	122
+聪明	cong ming	120
+从明天开始	cong ming tian kai shi	122
+从哪里出发	cong na li chu fa	122
+从头到尾	cong tou dao wei	122
+从头开始	cong tou kai shi	122
+从未	cong wei	120
+从现在开始	cong xian zai kai shi	122
+从小到大	cong xiao dao da	122
+凑单	cou dan	120
+存储权限	cun chu quan xian	122
+存钱	cun qian	120
+存取款	cun qu kuan	122
+存在	cun zai	120
+存折	cun zhe	120
+错别字	cuo bie zi	122
+错题	cuo ti	120
+大白菜	da bai cai	122
+打包盒	da bao he	122
+打点滴	da dian di	122
+大多数人	da duo shu ren	122
+大方	da fang	120
+大概几点到	da gai ji dian dao	122
+打个车	da ge che	122
+大吉大利	da ji da li	122
+大家都	da jia dou	122
+大家觉得	da jia jue de	122
+大剧院	da ju yuan	122
+打篮球	da lan qiu	122
+大陆地区	da lu di qu	122
+打麻将	da ma jiang	122
+大门口	da men kou	122
+大模型	da mo xing	122
+大年初一	da nian chu yi	122
+大年三十	da nian san shi	122
+打牌	da pai	120
+大排档	da pai dang	122
+打喷嚏	da pen ti	122
+大气	da qi	120
+大前天	da qian tian	122
+打扫	da sao	120
+打听一下	da ting yi xia	122
+大小合适	da xiao he shi	122
+大兴机场	da xing ji chang	122
+大一号	da yi hao	122
+打疫苗	da yi miao	122
+打羽毛球	da yu mao qiu	122
+大语言模型	da yu yan mo xing	128
+大约几点	da yue ji dian	122
+大闸蟹	da zha xie	122
+打招呼	da zhao hu	122
+打折优惠	da zhe you hui	122
+打针	da zhen	120
+大自然	da zi ran	122
+待发货	dai fa huo	122
+大夫	dai fu	120
+待会聊	dai hui liao	122
+贷款利率	dai kuan li lv	122
+带领	dai ling	120
+代码仓库	dai ma cang ku	122
+代码提交	dai ma ti jiao	122
+待审核	dai shen he	122
+待收货	dai shou huo	122
+代替	dai ti	120
+带走	dai zou	120
+单程	dan cheng	120
+蛋糕店	dan gao dian	122
+蛋糕房	dan gao fang	122
+单击	dan ji	120
+弹幕	dan mu	120
+单曲循环	dan qu xun huan	122
+单人间	dan ren jian	122
+蛋挞	dan ta	120
+单元楼	dan yuan lou	122
+当地	dang di	120
+当年	dang nian	120
+当前版本	dang qian ban ben	122
+当时的	dang shi de	122
+当天	dang tian	120
+当中	dang zhong	120
+导出文件	dao chu wen jian	122
+到底是	dao di shi	122
+到底怎么了	dao di zen me le	122
+到付	dao fu	120
+到公司了	dao gong si le	122
+导航栏	dao hang lan	122
+导航软件	dao hang ruan jian	122
+到货了吗	dao huo le ma	122
+到家给我发个消息	dao jia gei wo fa ge xiao xi	119
+倒垃圾	dao la ji	122
+到了打电话	dao le da dian hua	122
+到了发个消息	dao le fa ge xiao xi	119
+到了给我打电话	dao le gei wo da dian hua	119
+到了跟我说	dao le gen wo shuo	122
+到了叫我	dao le jiao wo	122
+到了联系我	dao le lian xi wo	122
+到了吗	dao le ma	122
+到了请联系我	dao le qing lian xi wo	119
+到了说一声	dao le shuo yi sheng	128
+道理	dao li	120
+到楼下了	dao lou xia le	122
+道路	dao lu	120
+到目前为止	dao mu qian wei zhi	122
+到哪儿了啊	dao na er le a	122
+到期时间	dao qi shi jian	122
+道歉	dao qian	120
+导入文件	dao ru wen jian	122
+到时候见面	dao shi hou jian mian	122
+到时候叫我	dao shi hou jiao wo	122
+到时候联系	dao shi hou lian xi	122
+到时候通知你	dao shi hou tong zhi ni	119
+到时候再看	dao shi hou zai kan	122
+到现在为止	dao xian zai wei zhi	122
+刀削面	dao xiao mian	122
+导演	dao yan	120
+导游	dao you	120
+到站了	dao zhan le	122
+到站时间	dao zhan shi jian	122
+到最后	dao zui hou	122
+等不及	deng bu ji	122
+等车	deng che	120
+等待付款	deng dai fu kuan	122
+等会儿啊	deng hui er a	122
+等会儿再聊	deng hui er zai liao	122
+等级	deng ji	120
+等几分钟	deng ji fen zhong	122
+登机时间	deng ji shi jian	122
+登机手续	deng ji shou xu	122
+登录游戏	deng lu you xi	122
+等你的消息	deng ni de xiao xi	122
+等你回复	deng ni hui fu	122
+等你来	deng ni lai	122
+等你消息	deng ni xiao xi	122
+灯泡	deng pao	120
+登山	deng shan	120
+等通知	deng tong zhi	122
+等我到了	deng wo dao le	122
+等我回来	deng wo hui lai	122
+等我几分钟	deng wo ji fen zhong	122
+等我通知	deng wo tong zhi	122
+等我消息	deng wo xiao xi	122
+等下再说	deng xia zai shuo	122
+等一段时间	deng yi duan shi jian	122
+等着你	deng zhe ni	122
+凳子	deng zi	120
+地板	di ban	120
+底部	di bu	120
+低电量	di dian liang	122
+地面	di mian	120
+地三鲜	di san xian	122
+地铁线路图	di tie xian lu tu	122
+地铁站口	di tie zhan kou	122
+低温	di wen	120
+地下	di xia	120
+地下停车场	di xia ting che chang	122
+地址发我一下	di zhi fa wo yi xia	119
+地址在哪里	di zhi zai na li	122
+电磁炉	dian ci lu	122
+电饭煲	dian fan bao	122
+电饭锅	dian fan guo	122
+淀粉	dian fen	120
+电风扇	dian feng shan	122
+电话多少	dian hua duo shao	122
+电话会议	dian hua hui yi	122
+电话没接到	dian hua mei jie dao	122
+电量不足	dian liang bu zu	122
+电脑系统	dian nao xi tong	122
+电脑游戏	dian nao you xi	122
+电瓶车	dian ping che	122
+电梯口	dian ti kou	122
+电线	dian xian	120
+电影节	dian ying jie	122
+电源键	dian yuan jian	122
+点赞	dian zan	120
+电子表格	dian zi biao ge	122
+电子产品	dian zi chan pin	122
+电子钱包	dian zi qian bao	122
+电子商务	dian zi shang wu	122
+电子支付	dian zi zhi fu	122
+掉头	diao tou	120
+钓鱼	diao yu	120
+顶部	ding bu	120
+订单查询	ding dan cha xun	128
+订单详情	ding dan xiang qing	122
+定个时间	ding ge shi jian	122
+订婚	ding hun	120
+订票	ding piao	128
+定期存款	ding qi cun kuan	122
+订位	ding wei	120
+定位不准	ding wei bu zhun	122
+定制工具栏	ding zhi gong ju lan	122
+订座	ding zuo	120
+东北方向	dong bei fang xiang	122
+动车票	dong che piao	122
+动车组	dong che zu	122
+东方明珠	dong fang ming zhu	122
+冬瓜	dong gua	120
+动画	dong hua	120
+动画片	dong hua pian	122
+动力	dong li	120
+动漫	dong man	120
+东南方向	dong nan fang xiang	122
+东南西北	dong nan xi bei	122
+动态	dong tai	120
+动物园	dong wu yuan	122
+东西南北	dong xi nan bei	122
+豆瓣酱	dou ban jiang	122
+豆腐干	dou fu gan	122
+豆腐脑	dou fu nao	122
+都可以的	dou ke yi de	122
+豆皮	dou pi	120
+豆沙包	dou sha bao	122
+都行啊	dou xing a	122
+豆制品	dou zhi pin	122
+堵车了	du che le	122
+度假村	du jia cun	122
+独立	du li	120
+独一无二	du yi wu er	122
+读者	du zhe	120
+肚子痛	du zi tong	122
+断开连接	duan kai lian jie	122
+短裤	duan ku	120
+锻炼身体	duan lian shen ti	122
+短期	duan qi	120
+短裙	duan qun	120
+短时间	duan shi jian	122
+短时间内	duan shi jian nei	122
+短视频	duan shi pin	122
+短信通知	duan xin tong zhi	122
+短暂	duan zan	120
+对待	dui dai	120
+对话	dui hua	120
+对接	dui jie	120
+对接人	dui jie ren	122
+对哦	dui o	120
+对手	dui shou	120
+队伍	dui wu	120
+对呀	dui ya	120
+队友	dui you	120
+对账单	dui zhang dan	122
+多长时间了	duo chang shi jian le	122
+多穿点衣服	duo chuan dian yi fu	122
+多大了	duo da le	122
+多点触控	duo dian chu kong	122
+多多少少	duo duo shao shao	122
+多放点辣	duo fang dian la	122
+多喝点水	duo he dian shui	122
+多久可以到	duo jiu ke yi dao	122
+多久了	duo jiu le	122
+多少个	duo shao ge	122
+多少公里	duo shao gong li	122
+多数	duo shu	120
+多谢了	duo xie le	122
+多音字	duo yin zi	122
+多余	duo yu	120
+饿死了	e si le	122
+二等座	er deng zuo	122
+耳朵	er duo	120
+二手房	er shou fang	122
+发表	fa biao	120
+发错了	fa cuo le	122
+法定节假日	fa ding jie jia ri	122
+发个链接	fa ge lian jie	122
+发个视频	fa ge shi pin	122
+发给你了	fa gei ni le	122
+发工资	fa gong zi	122
+发红包	fa hong bao	122
+发货时间	fa huo shi jian	128
+发快递	fa kuai di	122
+发明	fa ming	120
+发热	fa re	120
+发烧了	fa shao le	122
+发送消息	fa song xiao xi	122
+发送邮件	fa song you jian	122
+发型	fa xing	120
+发言	fa yan	120
+发一下定位	fa yi xia ding wei	122
+发张照片	fa zhang zhao pian	122
+反常	fan chang	120
+反对	fan dui	120
+饭馆	fan guan	120
+反馈意见	fan kui yi jian	122
+番茄炒蛋	fan qie chao dan	122
+番茄酱	fan qie jiang	122
+繁体输入	fan ti shu ru	122
+方便的时候	fang bian de shi hou	122
+方便面	fang bian mian	122
+放寒假	fang han jia	122
+放几天假	fang ji tian jia	122
+放假通知	fang jia tong zhi	122
+放快递柜	fang kuai di gui	122
+放门口吧	fang men kou ba	122
+放门口就可以	fang men kou jiu ke yi	119
+放门口就行	fang men kou jiu xing	122
+放弃	fang qi	120
+放前台就行	fang qian tai jiu xing	122
+防晒霜	fang shai shuang	122
+放暑假	fang shu jia	122
+房屋	fang wu	120
+放下	fang xia	120
+方向盘	fang xiang pan	122
+放学后	fang xue hou	122
+放在楼下	fang zai lou xia	122
+放在门口	fang zai men kou	122
+放在前台	fang zai qian tai	122
+房租到期	fang zu dao qi	122
+肥皂	fei zao	120
+分工	fen gong	120
+分公司	fen gong si	122
+分配	fen pei	120
+分屏	fen ping	120
+粉丝	fen si	120
+风格	feng ge	120
+凤梨	feng li	120
+风险	feng xian	120
+否则	fou ze	120
+复查	fu cha	120
+辅导班	fu dao ban	122
+辅导员	fu dao yuan	122
+付费	fu fei	120
+夫妇	fu fu	120
+附近的人	fu jin de ren	122
+付款金额	fu kuan jin e	122
+付款人	fu kuan ren	122
+附属医院	fu shu yi yuan	122
+服务电话	fu wu dian hua	122
+服务费	fu wu fei	122
+服务热线	fu wu re xian	122
+服务时间	fu wu shi jian	122
+服务态度	fu wu tai du	122
+复习资料	fu xi zi liao	122
+妇幼保健院	fu you bao jian yuan	122
+复诊	fu zhen	120
+咖喱饭	ga li fan	122
+盖饭	gai fan	120
+改革	gai ge	120
+盖浇饭	gai jiao fan	122
+概率	gai lv	120
+概念	gai nian	120
+改签	gai qian	120
+改天约	gai tian yue	122
+改天再约	gai tian zai yue	122
+该怎么做	gai zen me zuo	122
+赶车	gan che	120
+感到	gan dao	120
+干净	gan jing	120
+感觉怎么样	gan jue zen me yang	122
+感慨	gan kai	120
+橄榄油	gan lan you	122
+感冒了	gan mao le	122
+感冒药	gan mao yao	122
+感染	gan ran	120
+感谢理解	gan xie li jie	122
+港澳通行证	gang ao tong xing zheng	122
+刚才说的	gang cai shuo de	122
+刚才在忙	gang cai zai mang	122
+刚吃完饭	gang chi wan fan	122
+刚到公司	gang dao gong si	122
+刚到家里	gang dao jia li	122
+刚刚没看到	gang gang mei kan dao	122
+钢化膜	gang hua mo	122
+港口	gang kou	120
+钢琴	gang qin	120
+刚睡醒	gang shui xing	122
+岗位要求	gang wei yao qiu	122
+糕点	gao dian	120
+搞定了吗	gao ding le ma	122
+高峰期	gao feng qi	122
+高高兴兴	gao gao xing xing	122
+高跟鞋	gao gen xie	122
+高架桥	gao jia qiao	122
+高考加油	gao kao jia you	122
+高清图片	gao qing tu pian	122
+告诉你一声	gao su ni yi sheng	122
+高铁南站	gao tie nan zhan	122
+高铁票	gao tie piao	122
+高压锅	gao ya guo	122
+隔壁	ge bi	120
+胳膊	ge bo	120
+各不相同	ge bu xiang tong	122
+歌词	ge ci	120
+歌单	ge dan	120
+各付各的	ge fu ge de	122
+个人觉得	ge ren jue de	122
+个人偏好	ge ren pian hao	122
+个人热点	ge ren re dian	122
+个人认为	ge ren ren wei	122
+个人所得税	ge ren suo de shui	128
+个人信息保护	ge ren xin xi bao hu	119
+个人意见	ge ren yi jian	122
+个人主页	ge ren zhu ye	122
+歌手	ge shou	120
+各位家长	ge wei jia zhang	122
+各位老师	ge wei lao shi	122
+各位同事	ge wei tong shi	122
+各有各的	ge you ge de	122
+给我一下	gei wo yi xia	122
+根本	gen ben	120
+根本就	gen ben jiu	122
+跟进	gen jin	120
+根据情况	gen ju qing kuang	122
+更多的	geng duo de	122
+更新成功	geng xin cheng gong	122
+更新失败	geng xin shi bai	122
+更新系统	geng xin xi tong	122
+更重要的是	geng zhong yao de shi	122
+公安局	gong an ju	122
+宫保鸡丁	gong bao ji ding	122
+公告	gong gao	120
+公共场所	gong gong chang suo	122
+公交卡	gong jiao ka	122
+公交站台	gong jiao zhan tai	122
+公开	gong kai	120
+功能测试	gong neng ce shi	122
+功能建议	gong neng jian yi	122
+工牌	gong pai	120
+工商银行	gong shang yin hang	122
+公司附近	gong si fu jin	122
+公司简介	gong si jian jie	122
+工位	gong wei	120
+恭喜你	gong xi ni	122
+共享单车	gong xiang dan che	122
+共享屏幕	gong xiang ping mu	122
+共享位置	gong xiang wei zhi	122
+共享文件	gong xiang wen jian	122
+公益	gong yi	120
+供应	gong ying	120
+供应商	gong ying shang	122
+公寓楼	gong yu lou	122
+公章	gong zhang	120
+工资卡	gong zi ka	122
+工资条	gong zi tiao	122
+工作报告	gong zuo bao gao	122
+工作单位	gong zuo dan wei	122
+工作岗位	gong zuo gang wei	122
+工作环境	gong zuo huan jing	122
+工作进度	gong zuo jin du	122
+工作经历	gong zuo jing li	122
+工作流程	gong zuo liu cheng	122
+工作情况	gong zuo qing kuang	122
+工作任务	gong zuo ren wu	122
+工作效率	gong zuo xiao lv	128
+工作中	gong zuo zhong	122
+狗粮	gou liang	120
+购买记录	gou mai ji lu	122
+购买时间	gou mai shi jian	122
+购物广场	gou wu guang chang	122
+购物清单	gou wu qing dan	122
+购物小票	gou wu xiao piao	122
+购物中心	gou wu zhong xin	122
+孤独	gu du	120
+股份有限公司	gu fen you xian gong si	119
+估计	gu ji	120
+估计是	gu ji shi	122
+鼓励	gu li	120
+古诗词	gu shi ci	122
+挂断电话	gua duan dian hua	122
+刮风了	gua feng le	122
+挂号费	gua hao fei	122
+瓜子	gua zi	120
+怪不得	guai bu de	122
+拐弯	guai wan	120
+关爱	guan ai	120
+关闭隐私模式	guan bi yin si mo shi	119
+观点	guan dian	120
+关东煮	guan dong zhu	122
+冠军	guan jun	120
+观看	guan kan	120
+关门时间	guan men shi jian	122
+观众	guan zhong	120
+关注一下	guan zhu yi xia	122
+广场舞	guang chang wu	122
+规格	gui ge	120
+规律	gui lv	120
+规模	gui mo	120
+桂皮	gui pi	120
+桂圆	gui yuan	120
+贵重	gui zhong	120
+柜子	gui zi	120
+过程中	guo cheng zhong	122
+过春节	guo chun jie	122
+过道	guo dao	120
+国道	guo dao	120
+过得怎么样	guo de zen me yang	122
+果冻	guo dong	120
+过段时间	guo duan shi jian	122
+国际	guo ji	120
+过几天	guo ji tian	122
+过来吧	guo lai ba	122
+过来一下	guo lai yi xia	122
+过敏	guo min	120
+国民	guo min	120
+过年好	guo nian hao	122
+过桥米线	guo qiao mi xian	122
+国庆节快乐	guo qing jie kuai le	122
+锅贴	guo tie	120
+国语	guo yu	120
+过于	guo yu	120
+哈哈哈哈哈哈	ha ha ha ha ha ha	119
+还不知道	hai bu zhi dao	122
+还好吧	hai hao ba	122
+还好还好	hai hao hai hao	122
+还可以吗	hai ke yi ma	122
+还没到	hai mei dao	122
+还没到吗	hai mei dao ma	122
+还没弄好	hai mei nong hao	122
+还没收到	hai mei shou dao	122
+还没下班	hai mei xia ban	122
+还挺好	hai ting hao	122
+还想吃	hai xiang chi	122
+害羞	hai xiu	120
+海洋馆	hai yang guan	122
+还有多长时间	hai you duo chang shi jian	128
+还有多久啊	hai you duo jiu a	122
+还有多少	hai you duo shao	122
+还有货吗	hai you huo ma	122
+还有几分钟	hai you ji fen zhong	128
+还有几站	hai you ji zhan	122
+还有谁	hai you shei	122
+还有什么问题	hai you shen me wen ti	119
+还有十分钟	hai you shi fen zhong	122
+还有时间吗	hai you shi jian ma	122
+还有问题吗	hai you wen ti ma	122
+还在吗	hai zai ma	122
+还真是	hai zhen shi	122
+寒暑假	han shu jia	122
+航班号	hang ban hao	122
+航班延误	hang ban yan wu	122
+航空港	hang kong gang	122
+航空公司	hang kong gong si	122
+航站楼	hang zhan lou	122
+好长时间	hao chang shi jian	122
+好处	hao chu	120
+好滴	hao di	120
+好多次	hao duo ci	122
+好饿啊	hao e a	122
+好闺蜜	hao gui mi	122
+好好养病	hao hao yang bing	122
+好几次	hao ji ci	122
+好几个小时	hao ji ge xiao shi	122
+好家伙	hao jia huo	122
+好姐妹	hao jie mei	122
+好久不见啦	hao jiu bu jian la	122
+好久没见	hao jiu mei jian	122
+好久没联系	hao jiu mei lian xi	122
+好久没有	hao jiu mei you	122
+好可爱	hao ke ai	122
+好了没有	hao le mei you	122
+好累啊	hao lei a	122
+好梦	hao meng	120
+好哦	hao o	120
+好漂亮	hao piao liang	122
+好帅啊	hao shuai a	122
+好听	hao ting	120
+好听的歌	hao ting de ge	122
+毫无关系	hao wu guan xi	122
+好像不是	hao xiang bu shi	122
+好像没有	hao xiang mei you	122
+好像是的	hao xiang shi de	122
+好像是这样	hao xiang shi zhe yang	122
+好像有	hao xiang you	122
+蚝油	hao you	120
+荷包蛋	he bao dan	122
+盒饭	he fan	120
+河粉	he fen	120
+何况	he kuang	120
+核酸检测	he suan jian ce	122
+合租	he zu	120
+黑豆	hei dou	120
+嘿嘿嘿	hei hei hei	122
+黑木耳	hei mu er	122
+黑屏	hei ping	120
+很多事情	hen duo shi qing	122
+很好的	hen hao de	122
+很简单	hen jian dan	122
+很快	hen kuai	120
+很早	hen zao	120
+红包拿来	hong bao na lai	122
+红灯	hong deng	120
+红豆	hong dou	120
+红绿灯路口	hong lv deng lu kou	122
+虹桥机场	hong qiao ji chang	122
+红烧排骨	hong shao pai gu	122
+红薯	hong shu	120
+红糖	hong tang	120
+红枣	hong zao	120
+后备箱	hou bei xiang	122
+后边	hou bian	120
+候补	hou bu	120
+候车大厅	hou che da ting	122
+候车区	hou che qu	122
+候车室	hou che shi	122
+后果	hou guo	120
+后面的	hou mian de	122
+后视镜	hou shi jing	122
+后天上午	hou tian shang wu	122
+后天晚上	hou tian wan shang	122
+后天下午	hou tian xia wu	122
+候选排序	hou xuan pai xu	122
+候选字号	hou xuan zi hao	122
+护发素	hu fa su	122
+护肤品	hu fu pin	122
+胡椒粉	hu jiao fen	122
+户口本	hu kou ben	122
+互联网公司	hu lian wang gong si	122
+互相认识	hu xiang ren shi	122
+话不多说	hua bu duo shuo	122
+花费	hua fei	120
+话费充值	hua fei chong zhi	122
+话费余额	hua fei yu e	122
+花椒	hua jiao	120
+话剧	hua ju	120
+花卷	hua juan	120
+花洒	hua sa	120
+花生油	hua sheng you	122
+话说回来	hua shuo hui lai	122
+话题	hua ti	120
+华中科技大学	hua zhong ke ji da xue	119
+化妆	hua zhuang	120
+化妆品	hua zhuang pin	122
+怀疑	huai yi	120
+怀孕	huai yun	120
+环城路	huan cheng lu	122
+换乘站	huan cheng zhan	122
+缓存数据	huan cun shu ju	122
+缓存文件	huan cun wen jian	122
+幻灯片	huan deng pian	122
+换个角度	huan ge jiao du	122
+换货	huan huo	120
+环境保护	huan jing bao hu	122
+还款金额	huan kuan jin e	122
+还款日	huan kuan ri	122
+患者	huan zhe	120
+黄焖鸡	huang men ji	122
+黄浦江	huang pu jiang	122
+恍然大悟	huang ran da wu	122
+黄油	huang you	120
+汇报	hui bao	120
+回车键	hui che jian	122
+恢复健康	hui fu jian kang	122
+恢复默认设置	hui fu mo ren she zhi	119
+回锅肉	hui guo rou	122
+会好起来的	hui hao qi lai de	122
+绘画	hui hua	120
+回家吃饭	hui jia chi fan	122
+汇款	hui kuan	120
+回来吃饭吗	hui lai chi fan ma	122
+回来再说	hui lai zai shuo	122
+回去再说	hui qu zai shuo	122
+回头看看	hui tou kan kan	122
+回头联系	hui tou lian xi	122
+回忆	hui yi	120
+会议安排	hui yi an pai	122
+会议地点	hui yi di dian	122
+会议结束	hui yi jie shu	122
+会议链接	hui yi lian jie	122
+会议室预订	hui yi shi yu ding	122
+会议主题	hui yi zhu ti	122
+会员价	hui yuan jia	122
+会员卡	hui yuan ka	122
+会展中心	hui zhan zhong xin	122
+惠州市	hui zhou shi	122
+婚纱照	hun sha zhao	122
+婚宴	hun yan	120
+伙伴	huo ban	120
+火车站附近	huo che zhan fu jin	122
+活动价	huo dong jia	122
+火锅店	huo guo dian	122
+活力	huo li	120
+活期存款	huo qi cun kuan	122
+获取验证码	huo qu yan zheng ma	122
+火腿肠	huo tui chang	122
+基本情况	ji ben qing kuang	122
+寄出	ji chu	120
+记得报平安	ji de bao ping an	122
+记得吃饭	ji de chi fan	122
+记得吃药	ji de chi yao	122
+记得带伞	ji de dai san	122
+记得联系我	ji de lian xi wo	122
+记得哦	ji de o	122
+记得提醒我	ji de ti xing wo	122
+几点到家	ji dian dao jia	122
+几点方便	ji dian fang bian	122
+几点回家	ji dian hui jia	122
+几点结束	ji dian jie shu	122
+几点起床	ji dian qi chuang	122
+几点睡觉	ji dian shui jiao	122
+激动	ji dong	120
+积分兑换	ji fen dui huan	122
+几分钟后	ji fen zhong hou	122
+机构	ji gou	120
+寄过来	ji guo lai	122
+寄回	ji hui	120
+急急忙忙	ji ji mang mang	122
+寄件地址	ji jian di zhi	122
+寄件人	ji jian ren	122
+鸡精	ji jing	120
+忌口	ji kou	120
+纪录片	ji lu pian	122
+鸡排	ji pai	120
+机器	ji qi	120
+机器学习	ji qi xue xi	122
+及时性	ji shi xing	122
+吉他	ji ta	120
+集团公司	ji tuan gong si	122
+鸡腿饭	ji tui fan	122
+鸡尾酒	ji wei jiu	122
+绩效	ji xiao	120
+绩效考核	ji xiao kao he	122
+鲫鱼	ji yu	120
+记者	ji zhe	120
+急诊科	ji zhen ke	122
+加班到几点	jia ban dao ji dian	122
+加班申请	jia ban shen qing	122
+加冰	jia bing	120
+加餐	jia can	120
+家常菜	jia chang cai	122
+加个好友	jia ge hao you	122
+价格便宜	jia ge pian yi	122
+加好友	jia hao you	122
+家门口	jia men kou	122
+家人们	jia ren men	122
+驾驶员	jia shi yuan	122
+家庭成员	jia ting cheng yuan	122
+家庭地址	jia ting di zhi	122
+家庭房	jia ting fang	122
+家庭作业	jia ting zuo ye	128
+驾校	jia xiao	120
+嘉兴市	jia xing shi	122
+加一份米饭	jia yi fen mi fan	122
+家用电器	jia yong dian qi	122
+加油加油	jia you jia you	122
+加油卡	jia you ka	122
+加油呀	jia you ya	122
+家长您好	jia zhang nin hao	122
+肩膀	jian bang	120
+煎饼	jian bing	120
+煎饼果子	jian bing guo zi	122
+简餐	jian can	120
+检查结果	jian cha jie guo	122
+简单点	jian dan dian	122
+简而言之	jian er yan zhi	122
+见个面	jian ge mian	122
+煎饺	jian jiao	120
+健康管理	jian kang guan li	122
+健康饮食	jian kang yin shi	122
+检票口	jian piao kou	122
+建设路	jian she lu	122
+建设银行	jian she yin hang	122
+剪贴板历史	jian tie ban li shi	122
+剪头发	jian tou fa	122
+建筑	jian zhu	120
+江北	jiang bei	120
+降价	jiang jia	120
+姜片	jiang pian	120
+讲清楚	jiang qing chu	122
+降温了	jiang wen le	122
+奖学金	jiang xue jin	122
+降雨	jiang yu	120
+江浙沪	jiang zhe hu	122
+叫车	jiao che	120
+交代	jiao dai	120
+角度	jiao du	120
+交付	jiao fu	120
+交付时间	jiao fu shi jian	122
+叫个车	jiao ge che	122
+交给你了	jiao gei ni le	122
+交给我吧	jiao gei wo ba	122
+交接	jiao jie	120
+交警	jiao jing	120
+教科书	jiao ke shu	122
+教练	jiao lian	120
+叫辆车	jiao liang che	122
+焦虑	jiao lv	120
+酵母	jiao mu	120
+郊区	jiao qu	120
+叫什么名字	jiao shen me ming zi	122
+交通卡	jiao tong ka	122
+交通事故	jiao tong shi gu	122
+交通银行	jiao tong yin hang	122
+椒盐	jiao yan	120
+交易成功	jiao yi cheng gong	122
+交易记录	jiao yi ji lu	122
+教育局	jiao yu ju	122
+交作业	jiao zuo ye	122
+截长图	jie chang tu	122
+街道办	jie dao ban	122
+街道办事处	jie dao ban shi chu	122
+解放路	jie fang lu	122
+结构	jie gou	120
+结婚证	jie hun zheng	122
+接机	jie ji	120
+借记卡	jie ji ka	122
+节假日	jie jia ri	122
+姐妹们	jie mei men	122
+界面设计	jie mian she ji	122
+节目	jie mu	120
+结算	jie suan	120
+解锁屏幕	jie suo ping mu	122
+截图发我	jie tu fa wo	122
+解压缩	jie ya suo	122
+节约	jie yue	120
+接站	jie zhan	120
+截至目前	jie zhi mu qian	122
+截止日期	jie zhi ri qi	122
+截止时间	jie zhi shi jian	122
+进度安排	jin du an pai	122
+进度条	jin du tiao	122
+进而	jin er	120
+仅供参考	jin gong can kao	122
+尽力而为	jin li er wei	122
+今年上半年	jin nian shang ban nian	122
+今年下半年	jin nian xia ban nian	122
+近视眼	jin shi yan	122
+今天不行	jin tian bu xing	128
+今天吃啥	jin tian chi sha	122
+今天的天气	jin tian de tian qi	122
+今天几点下班	jin tian ji dian xia ban	119
+今天几号了	jin tian ji hao le	122
+今天几月几号	jin tian ji yue ji hao	128
+今天没空	jin tian mei kong	122
+今天能发货吗	jin tian neng fa huo ma	119
+今天休息	jin tian xiu xi	122
+仅退款	jin tui kuan	122
+今晚吃什么	jin wan chi shen me	122
+今晚加班	jin wan jia ban	122
+今晚有空吗	jin wan you kong ma	122
+进行中	jin xing zhong	122
+进站口	jin zhan kou	122
+进展如何	jin zhan ru he	122
+金针菇	jin zhen gu	122
+禁止访问	jin zhi fang wen	122
+经办人	jing ban ren	122
+精彩	jing cai	120
+景点门票	jing dian men piao	122
+经济舱	jing ji cang	122
+精神	jing shen	120
+净水器	jing shui qi	122
+静音模式	jing yin mo shi	122
+经营	jing ying	120
+竞争	jing zheng	120
+韭菜	jiu cai	120
+九点半	jiu dian ban	122
+酒店预订	jiu dian yu ding	122
+酒精	jiu jing	120
+究竟是	jiu jing shi	122
+旧手机	jiu shou ji	122
+就算	jiu suan	120
+就这么办	jiu zhe me ban	122
+就这么说定了	jiu zhe me shuo ding le	119
+就这样了	jiu zhe yang le	122
+举办	ju ban	120
+聚餐	ju can	120
+举个例子	ju ge li zi	122
+菊花茶	ju hua cha	122
+居家办公	ju jia ban gong	122
+居民区	ju min qu	122
+剧情	ju qing	120
+举手之劳	ju shou zhi lao	122
+具体地址	ju ti di zhi	122
+具体内容	ju ti nei rong	122
+具体问题	ju ti wen ti	122
+具体怎么操作	ju ti zen me cao zuo	119
+具有	ju you	120
+居住证	ju zhu zheng	122
+觉得怎么样	jue de zen me yang	122
+决赛	jue sai	120
+绝望	jue wang	120
+咖啡店	ka fei dian	128
+开车小心	kai che xiao xin	122
+开发工具	kai fa gong ju	122
+开发票	kai fa piao	122
+开发人员	kai fa ren yuan	122
+开放源代码	kai fang yuan dai ma	122
+开黑	kai hei	120
+开户名	kai hu ming	122
+开户银行	kai hu yin hang	122
+开户支行	kai hu zhi hang	122
+开会呢	kai hui ne	122
+开会中	kai hui zhong	122
+开门时间	kai men shi jian	122
+开门一下	kai men yi xia	122
+开启隐私模式	kai qi yin si mo shi	119
+开完会	kai wan hui	122
+开一下门	kai yi xia men	122
+看不出来	kan bu chu lai	122
+看不到了	kan bu dao le	122
+看得到吗	kan de dao ma	122
+看房	kan fang	120
+看见了吗	kan jian le ma	122
+看见了没	kan jian le mei	122
+看看再说	kan kan zai shuo	122
+看起来像	kan qi lai xiang	122
+看清楚	kan qing chu	122
+看情况吧	kan qing kuang ba	122
+看书	kan shu	120
+看小说	kan xiao shuo	122
+看新闻	kan xin wen	122
+看样子	kan yang zi	122
+看一看	kan yi kan	122
+看一眼	kan yi yan	122
+看直播	kan zhi bo	122
+靠窗	kao chuang	120
+考驾照	kao jia zhao	122
+靠近	kao jin	120
+考虑一下	kao lv yi xia	122
+考勤	kao qin	120
+考勤记录	kao qin ji lu	122
+考试科目	kao shi ke mu	122
+烤箱	kao xiang	120
+课程安排	ke cheng an pai	122
+课程内容	ke cheng nei rong	122
+客服中心	ke fu zhong xin	122
+课后作业	ke hou zuo ye	122
+客户端下载	ke hu duan xia zai	122
+科技馆	ke ji guan	122
+可可	ke ke	120
+可口	ke kou	120
+渴了	ke le	120
+科目	ke mu	120
+客气啥	ke qi sha	122
+课堂笔记	ke tang bi ji	122
+可以不	ke yi bu	122
+可以打包吗	ke yi da bao ma	122
+可以的呀	ke yi de ya	122
+可以改地址吗	ke yi gai di zhi ma	119
+可以了吧	ke yi le ba	122
+可以了吗	ke yi le ma	122
+可以扫码吗	ke yi sao ma ma	122
+可以送货上门吗	ke yi song huo shang men ma	128
+客运站	ke yun zhan	122
+空气炸锅	kong qi zha guo	122
+空调遥控器	kong tiao yao kong qi	122
+口腔	kou qiang	120
+口味	kou wei	120
+口语	kou yu	120
+苦瓜	ku gua	120
+苦味	ku wei	120
+哭笑不得	ku xiao bu de	122
+快餐	kuai can	120
+快到家啦	kuai dao jia la	122
+快到了吗	kuai dao le ma	122
+快到站了	kuai dao zhan le	122
+快递到了没	kuai di dao le mei	122
+快递地址	kuai di di zhi	122
+快递点	kuai di dian	122
+快递放门口	kuai di fang men kou	122
+快递服务	kuai di fu wu	122
+快递公司	kuai di gong si	122
+快递盒	kuai di he	122
+快递网点	kuai di wang dian	122
+快递信息	kuai di xin xi	122
+快递驿站	kuai di yi zhan	122
+快递站	kuai di zhan	122
+快点来	kuai dian lai	122
+快回家	kuai hui jia	122
+快回来	kuai hui lai	122
+快回来了	kuai hui lai le	122
+快快乐乐	kuai kuai le le	122
+快乐的	kuai le de	122
+快速充电	kuai su chong dian	122
+快下班了	kuai xia ban le	122
+快一点	kuai yi dian	122
+宽带费	kuan dai fei	122
+宽带账号	kuan dai zhang hao	122
+款式	kuan shi	120
+困难	kun nan	120
+困死了	kun si le	122
+拉肚子	la du zi	122
+垃圾袋	la ji dai	122
+垃圾分类	la ji fen lei	122
+垃圾邮件	la ji you jian	122
+辣椒酱	la jiao jiang	122
+腊肉	la rou	120
+辣味	la wei	120
+来不来	lai bu lai	122
+来电显示	lai dian xian shi	122
+来接我	lai jie wo	122
+来了就好	lai le jiu hao	122
+来之不易	lai zhi bu yi	122
+蓝牙连接	lan ya lian jie	122
+老抽	lao chou	120
+劳动合同	lao dong he tong	122
+老年人	lao nian ren	122
+老人家	lao ren jia	122
+老同事	lao tong shi	122
+老爷子	lao ye zi	122
+累死我了	lei si wo le	122
+类型	lei xing	120
+雷阵雨	lei zhen yu	122
+冷静	leng jing	120
+冷饮	leng yin	120
+里边	li bian	120
+理发	li fa	120
+理发店	li fa dian	122
+例会	li hui	120
+丽江古城	li jiang gu cheng	122
+立刻	li ke	120
+力量	li liang	120
+利率	li lv	120
+礼貌	li mao	120
+历史版本	li shi ban ben	122
+力所能及	li suo neng ji	122
+离线词库	li xian ci ku	122
+离线模式	li xian mo shi	122
+立项	li xiang	120
+离职手续	li zhi shou xu	122
+链接地址	lian jie di zhi	122
+莲藕	lian ou	120
+联赛	lian sai	120
+联系不上	lian xi bu shang	122
+联系我们	lian xi wo men	122
+联想词	lian xiang ci	122
+连衣裙	lian yi qun	122
+凉白开	liang bai kai	122
+两边	liang bian	120
+两点半	liang dian ban	122
+亮度	liang du	120
+凉粉	liang fen	120
+晾干	liang gan	120
+凉快	liang kuai	120
+凉面	liang mian	120
+两年多	liang nian duo	122
+量体温	liang ti wen	122
+凉席	liang xi	120
+两小时	liang xiao shi	122
+晾衣服	liang yi fu	122
+晾衣架	liang yi jia	122
+料酒	liao jiu	120
+聊一聊	liao yi liao	122
+列车	lie che	120
+临时停车	lin shi ting che	122
+淋浴	lin yu	120
+另一半	ling yi ban	122
+领域	ling yu	120
+流鼻涕	liu bi ti	122
+六点半	liu dian ban	122
+流量套餐	liu liang tao can	122
+六六大顺	liu liu da shun	122
+留下	liu xia	120
+楼道	lou dao	120
+漏发了	lou fa le	122
+楼下见	lou xia jian	122
+路边停车	lu bian ting che	122
+路况	lu kuang	120
+录屏	lu ping	120
+录取通知书	lu qu tong zhi shu	122
+路上有点堵	lu shang you dian du	122
+路上有点堵车	lu shang you dian du che	119
+路线图	lu xian tu	122
+录音权限	lu yin quan xian	122
+露营	lu ying	120
+录用	lu yong	120
+鲈鱼	lu yu	120
+轮班	lun ban	120
+落地了	luo di le	122
+螺蛳粉	luo si fen	122
+绿灯	lv deng	120
+绿豆	lv dou	120
+旅客	lv ke	120
+旅行计划	lv xing ji hua	122
+旅游攻略	lv you gong lve	122
+麻烦大家	ma fan da jia	122
+麻烦发我一下	ma fan fa wo yi xia	119
+麻烦放门口	ma fan fang men kou	122
+麻烦放在门口	ma fan fang zai men kou	128
+麻烦结账	ma fan jie zhang	122
+麻烦看一下	ma fan kan yi xia	122
+麻烦你啦	ma fan ni la	122
+麻烦您看一下	ma fan nin kan yi xia	119
+麻烦确认一下	ma fan que ren yi xia	119
+麻烦一下	ma fan yi xia	122
+麻将	ma jiang	120
+马拉松	ma la song	122
+麻辣香锅	ma la xiang guo	122
+麻婆豆腐	ma po dou fu	122
+马上安排	ma shang an pai	122
+马上出发	ma shang chu fa	122
+马上过去	ma shang guo qu	122
+马上回去	ma shang hui qu	122
+马上来	ma shang lai	122
+马桶	ma tong	120
+码头	ma tou	120
+买房	mai fang	120
+卖房	mai fang	120
+买卖	mai mai	120
+买衣服	mai yi fu	122
+慢点来	man dian lai	122
+漫画	man hua	120
+满减	man jian	120
+满减券	man jian quan	122
+忙不忙呢	mang bu mang ne	122
+忙完了没	mang wan le mei	122
+忙完找你	mang wan zhao ni	122
+毛豆	mao dou	120
+猫粮	mao liang	120
+毛衣	mao yi	120
+贸易	mao yi	120
+没办法呀	mei ban fa ya	122
+没必要	mei bi yao	122
+没错没错	mei cuo mei cuo	122
+每个月	mei ge yue	122
+没关系啦	mei guan xi la	122
+美好的一天	mei hao de yi tian	122
+每件事	mei jian shi	122
+没精神	mei jing shen	122
+没看懂	mei kan dong	122
+没看手机	mei kan shou ji	122
+美妙	mei miao	120
+没那么多	mei na me duo	122
+没什么的	mei shen me de	122
+美式咖啡	mei shi ka fei	122
+没收到呢	mei shou dao ne	122
+美术馆	mei shu guan	122
+美术课	mei shu ke	122
+媒体	mei ti	120
+每天开心	mei tian kai xin	122
+没听明白	mei ting ming bai	122
+没问题啦	mei wen ti la	122
+没问题了	mei wen ti le	122
+没想到啊	mei xiang dao a	122
+每星期	mei xing qi	122
+美颜	mei yan	120
+每一次	mei yi ci	122
+没有吧	mei you ba	122
+没有关系	mei you guan xi	122
+没有人	mei you ren	122
+没有网络	mei you wang luo	122
+没有问题的	mei you wen ti de	122
+没有意见	mei you yi jian	122
+没找到啊	mei zhao dao a	122
+每周末	mei zhou mo	122
+门禁卡	men jin ka	122
+门票	men piao	120
+闷热	men re	120
+门卫	men wei	120
+门卫室	men wei shi	122
+门诊部	men zhen bu	122
+梦想	meng xiang	120
+米醋	mi cu	120
+猕猴桃	mi hou tao	122
+迷路了	mi lu le	122
+面包片	mian bao pian	122
+面粉	mian fen	120
+面前	mian qian	120
+面试官	mian shi guan	122
+免息	mian xi	120
+免邮	mian you	120
+秒杀	miao sha	120
+民宿	min su	120
+明白了吗	ming bai le ma	122
+明儿	ming er	120
+名副其实	ming fu qi shi	122
+明明白白	ming ming bai bai	122
+明年年初	ming nian nian chu	122
+明天放假吗	ming tian fang jia ma	122
+明天会更好	ming tian hui geng hao	122
+明天见啦	ming tian jian la	122
+明天可以	ming tian ke yi	128
+明天上班吗	ming tian shang ban ma	122
+明天天气	ming tian tian qi	122
+明天星期几	ming tian xing qi ji	122
+明天休息	ming tian xiu xi	122
+明天再来	ming tian zai lai	122
+明天再联系吧	ming tian zai lian xi ba	119
+明天再聊吧	ming tian zai liao ba	122
+明天再说吧	ming tian zai shuo ba	122
+命运	ming yun	120
+末班车	mo ban che	122
+茉莉花茶	mo li hua cha	122
+模拟考试	mo ni kao shi	122
+那段时间	na duan shi jian	122
+哪方面	na fang mian	122
+那个时候	na ge shi hou	122
+那好啊	na hao a	122
+那几个	na ji ge	122
+那就行	na jiu xing	122
+那就这样	na jiu zhe yang	122
+那就这样了	na jiu zhe yang le	122
+拿快递	na kuai di	122
+哪里的	na li de	122
+纳税	na shui	120
+纳税人识别号	na shui ren shi bie hao	119
+那行吧	na xing ba	122
+那样子	na yang zi	122
+那也行	na ye xing	122
+拿一下	na yi xia	122
+奶茶店	nai cha dian	122
+奶粉	nai fen	120
+奶盖	nai gai	120
+奶酪	nai lao	120
+奶瓶	nai ping	120
+奶油	nai you	120
+难道是	nan dao shi	122
+南京路	nan jing lu	122
+南京南站	nan jing nan zhan	122
+难忘	nan wang	120
+男友	nan you	120
+脑海	nao hai	120
+脑子	nao zi	120
+内心	nei xin	120
+内衣	nei yi	120
+能帮我	neng bang wo	122
+能来吗	neng lai ma	122
+能便宜点吗	neng pian yi dian ma	122
+你帮我	ni bang wo	122
+你帮我看看	ni bang wo kan kan	122
+你别说	ni bie shuo	122
+你猜猜	ni cai cai	122
+你吃什么	ni chi shen me	122
+你出来吧	ni chu lai ba	122
+你到哪儿了	ni dao na er le	122
+你到哪啦	ni dao na la	122
+你到哪了	ni dao na le	122
+你到哪里了	ni dao na li le	122
+你多大了	ni duo da le	122
+你放心吧	ni fang xin ba	122
+你给我发一下	ni gei wo fa yi xia	119
+你过来吗	ni guo lai ma	122
+你还有多久到	ni hai you duo jiu dao	119
+你家里	ni jia li	122
+你决定吧	ni jue ding ba	122
+你看看呢	ni kan kan ne	122
+你看着办	ni kan zhe ban	122
+你来吗	ni lai ma	122
+你忙完了吗	ni mang wan le ma	122
+你们的	ni men de	122
+你们两个	ni men liang ge	122
+你们去哪	ni men qu na	122
+你能不能	ni neng bu neng	122
+你去不去	ni qu bu qu	122
+你认识吗	ni ren shi ma	122
+你什么时候到家	ni shen me shi hou dao jia	119
+你什么时候有空	ni shen me shi hou you kong	119
+你什么时候走	ni shen me shi hou zou	119
+你试一下	ni shi yi xia	122
+你是做什么的	ni shi zuo shen me de	119
+你睡了没	ni shui le mei	122
+你说得没错	ni shuo de mei cuo	122
+你先吃	ni xian chi	122
+你先回去吧	ni xian hui qu ba	122
+你先去吧	ni xian qu ba	122
+你先走	ni xian zou	122
+你想吃什么	ni xiang chi shen me	122
+你要去哪里	ni yao qu na li	122
+你也辛苦了	ni ye xin ku le	122
+你也早点休息	ni ye zao dian xiu xi	119
+你在干嘛呢	ni zai gan ma ne	122
+你在干啥呢	ni zai gan sha ne	122
+你在哪里呢	ni zai na li ne	122
+你在哪呢	ni zai na ne	122
+你在哪上班	ni zai na shang ban	122
+你在说什么	ni zai shuo shen me	122
+你怎么看	ni zen me kan	122
+你住在哪里	ni zhu zai na li	122
+年费	nian fei	120
+年会	nian hui	120
+年夜饭	nian ye fan	122
+尿不湿	niao bu shi	122
+柠檬茶	ning meng cha	122
+牛腩	niu nan	120
+牛油果	niu you guo	122
+牛仔裤	niu zai ku	122
+农贸市场	nong mao shi chang	122
+弄明白	nong ming bai	122
+农业银行	nong ye yin hang	122
+暖和	nuan huo	120
+暖气费	nuan qi fei	122
+女友	nv you	120
+偶然	ou ran	120
+爬楼梯	pa lou ti	122
+爬山	pa shan	120
+排班	pai ban	120
+拍个视频	pai ge shi pin	122
+拍个照片	pai ge zhao pian	122
+排骨饭	pai gu fan	122
+排骨汤	pai gu tang	122
+拍黄瓜	pai huang gua	122
+排球	pai qiu	120
+派送员	pai song yuan	122
+派送中	pai song zhong	122
+拍照打卡	pai zhao da ka	122
+泡面	pao mian	120
+配合	pei he	120
+配送员	pei song yuan	122
+配送中	pei song zhong	122
+朋友圈里	peng you quan li	122
+皮蛋	pi dan	120
+皮蛋瘦肉粥	pi dan shou rou zhou	122
+疲劳	pi lao	120
+批量下载	pi liang xia zai	122
+皮鞋	pi xie	120
+拼车	pin che	120
+拼单	pin dan	120
+品牌	pin pai	120
+拼团	pin tuan	120
+拼音输入	pin yin shu ru	122
+品质	pin zhi	120
+平底锅	ping di guo	122
+评估	ping gu	120
+苹果手机	ping guo shou ji	122
+苹果汁	ping guo zhi	122
+平静	ping jing	120
+评论	ping lun	120
+评论区	ping lun qu	122
+屏幕共享	ping mu gong xiang	122
+屏幕录制	ping mu lu zhi	122
+屏幕旋转	ping mu xuan zhuan	122
+乒乓	ping pang	120
+平平淡淡	ping ping dan dan	122
+评审	ping shen	120
+迫不及待	po bu ji dai	122
+破损	po sun	120
+浦东机场	pu dong ji chang	122
+普洱茶	pu er cha	122
+扑克	pu ke	120
+葡萄干	pu tao gan	122
+葡萄酒	pu tao jiu	122
+普通话	pu tong hua	122
+普通人	pu tong ren	122
+骑车	qi che	120
+汽车站	qi che zhan	122
+其次	qi ci	120
+期待回复	qi dai hui fu	122
+七点半	qi dian ban	122
+骑电动车	qi dian dong che	122
+起飞了	qi fei le	122
+起了没	qi le mei	122
+棋牌	qi pai	120
+气泡水	qi pao shui	122
+七上八下	qi shang ba xia	122
+其实我觉得	qi shi wo jue de	122
+骑手	qi shou	120
+其他问题	qi ta wen ti	122
+七天无理由退货	qi tian wu li you tui huo	119
+七夕节	qi xi jie	122
+七夕快乐	qi xi kuai le	122
+气象	qi xiang	120
+骑行	qi xing	120
+企业管理	qi ye guan li	122
+其中一个	qi zhong yi ge	122
+骑自行车	qi zi xing che	122
+恰到好处	qia dao hao chu	122
+恰好	qia hao	120
+铅笔	qian bi	120
+签订合同	qian ding he tong	122
+前段时间	qian duan shi jian	122
+前方	qian fang	120
+千方百计	qian fang bai ji	122
+前两天	qian liang tian	122
+前面的	qian mian de	122
+前男友	qian nan you	122
+前女友	qian nv you	122
+千千万万	qian qian wan wan	122
+浅色模式	qian se mo shi	122
+前所未有	qian suo wei you	122
+前天上午	qian tian shang wu	122
+前天下午	qian tian xia wu	122
+前天早上	qian tian zao shang	122
+千万记得	qian wan ji de	122
+千言万语	qian yan wan yu	122
+前置摄像头	qian zhi she xiang tou	122
+墙壁	qiang bi	120
+强大	qiang da	120
+强调	qiang diao	120
+抢红包	qiang hong bao	122
+强烈推荐	qiang lie tui jian	122
+抢票	qiang piao	120
+桥梁	qiao liang	120
+亲爱的老公	qin ai de lao gong	122
+亲爱的老婆	qin ai de lao po	122
+芹菜	qin cai	120
+亲情	qin qing	120
+情不自禁	qing bu zi jin	122
+请查阅	qing cha yue	122
+轻触	qing chu	120
+清除记录	qing chu ji lu	122
+青春	qing chun	120
+清淡	qing dan	120
+请放在门口	qing fang zai men kou	128
+情感	qing gan	120
+请假申请	qing jia shen qing	122
+青椒	qing jiao	120
+青椒肉丝	qing jiao rou si	122
+请教一下	qing jiao yi xia	122
+清洁	qing jie	120
+清洁工	qing jie gong	122
+请尽快	qing jin kuai	122
+清空数据	qing kong shu ju	122
+清理缓存	qing li huan cun	122
+清清楚楚	qing qing chu chu	122
+轻轻松松	qing qing song song	122
+请确认一下	qing que ren yi xia	122
+清爽	qing shuang	120
+请帖	qing tie	120
+请问多少钱	qing wen duo shao qian	128
+请问有人吗	qing wen you ren ma	122
+请问怎么走	qing wen zen me zou	122
+清晰	qing xi	120
+清醒	qing xing	120
+轻易	qing yi	120
+球队	qiu dui	120
+求婚	qiu hun	120
+球赛	qiu sai	120
+球员	qiu yuan	120
+求职	qiu zhi	120
+去冰	qu bing	120
+取餐码	qu can ma	122
+取款机	qu kuan ji	122
+去哪儿玩	qu na er wan	122
+去哪里啊	qu na li a	122
+去哪里吃	qu na li chi	122
+去哪里玩	qu na li wan	122
+去年年底	qu nian nian di	122
+取票码	qu piao ma	122
+取钱	qu qian	120
+取消关注	qu xiao guan zhu	122
+取消会议	qu xiao hui yi	122
+取行李	qu xing li	122
+去医院	qu yi yuan	122
+全国各地	quan guo ge di	122
+全力以赴	quan li yi fu	122
+全面	quan mian	120
+全屏模式	quan ping mo shi	122
+全糖	quan tang	120
+缺货	que huo	120
+确认订单	que ren ding dan	122
+确认收货	que ren shou huo	128
+确认无误	que ren wu wu	122
+群二维码	qun er wei ma	122
+群公告	qun gong gao	122
+群通知	qun tong zhi	122
+群主	qun zhu	120
+燃气灶	ran qi zao	122
+热情	re qing	120
+热饮	re yin	120
+人工客服	ren gong ke fu	122
+任何人	ren he ren	122
+任何时候	ren he shi hou	122
+任何事情	ren he shi qing	122
+人口	ren kou	120
+人类	ren lei	120
+人脸识别	ren lian shi bie	122
+人民广场	ren min guang chang	122
+人民路	ren min lu	122
+人民医院	ren min yi yuan	122
+认认真真	ren ren zhen zhen	122
+认识你很高兴	ren shi ni hen gao xing	119
+认识一下	ren shi yi xia	122
+任务栏	ren wu lan	122
+人行道	ren xing dao	122
+日光灯	ri guang deng	122
+肉包	rou bao	120
+肉丸	rou wan	120
+如此	ru ci	120
+如今	ru jin	120
+入职手续	ru zhi shou xu	122
+入住时间	ru zhu shi jian	122
+软件商店	ruan jian shang dian	122
+三点半	san dian ban	122
+三番五次	san fan wu ci	122
+三分糖	san fen tang	122
+三年前	san nian qian	122
+三十分钟	san shi fen zhong	122
+三思而后行	san si er hou xing	122
+三文鱼	san wen yu	122
+三小时	san xiao shi	122
+三心二意	san xin er yi	122
+三亚湾	san ya wan	122
+三言两语	san yan liang yu	122
+嗓子痛	sang zi tong	122
+扫把	sao ba	120
+扫地机器人	sao di ji qi ren	122
+扫二维码	sao er wei ma	122
+扫码乘车	sao ma cheng che	122
+扫码登录	sao ma deng lu	122
+扫码点餐	sao ma dian can	122
+扫码付款	sao ma fu kuan	122
+扫码支付	sao ma zhi fu	122
+扫描件	sao miao jian	122
+纱窗	sha chuang	120
+沙拉	sha la	120
+晒衣服	shai yi fu	122
+删除键	shan chu jian	122
+山东大学	shan dong da xue	122
+善良	shan liang	120
+闪退	shan tui	120
+山药	shan yao	120
+山竹	shan zhu	120
+上班打卡	shang ban da ka	122
+上班了吗	shang ban le ma	122
+上半年	shang ban nian	122
+上车点	shang che dian	122
+上传成功	shang chuan cheng gong	122
+上传失败	shang chuan shi bai	122
+上海大学	shang hai da xue	122
+上海站	shang hai zhan	122
+上滑	shang hua	120
+商量	shang liang	120
+商量一下	shang liang yi xia	122
+上门取件	shang men qu jian	122
+商品详情	shang pin xiang qing	122
+商品信息	shang pin xin xi	122
+上网课	shang wang ke	122
+商务舱	shang wu cang	122
+商务楼	shang wu lou	122
+上午十点	shang wu shi dian	122
+商务座	shang wu zuo	122
+上星期	shang xing qi	122
+上星期五	shang xing qi wu	122
+上星期一	shang xing qi yi	122
+上学路上	shang xue lu shang	122
+商业街	shang ye jie	122
+少熬夜	shao ao ye	122
+少冰	shao bing	120
+少部分	shao bu fen	122
+稍等片刻	shao deng pian ke	122
+稍等一会儿	shao deng yi hui er	122
+稍等一下哈	shao deng yi xia ha	122
+少放点盐	shao fang dian yan	122
+少喝点	shao he dian	122
+少辣	shao la	120
+烧卖	shao mai	120
+稍微等一下	shao wei deng yi xia	122
+勺子	shao zi	120
+社保局	she bao ju	122
+社保卡	she bao ka	122
+社会保险	she hui bao xian	122
+社区服务中心	she qu fu wu zhong xin	119
+摄像机	she xiang ji	122
+谁都	shei dou	120
+谁知道呢	shei zhi dao ne	122
+深度学习	shen du xue xi	122
+身份证复印件	shen fen zheng fu yin jian	119
+审核中	shen he zhong	122
+身后	shen hou	120
+神经网络	shen jing wang luo	122
+什么事啊	shen me shi a	122
+什么时候到货	shen me shi hou dao huo	119
+什么时候发货	shen me shi hou fa huo	128
+什么时候回家呀	shen me shi hou hui jia ya	119
+什么时候回去	shen me shi hou hui qu	119
+什么时候见面	shen me shi hou jian mian	119
+什么时候结束	shen me shi hou jie shu	128
+什么时候能到	shen me shi hou neng dao	128
+什么时候下班呀	shen me shi hou xia ban ya	119
+身旁	shen pang	120
+审批流程	shen pi liu cheng	122
+审批通过	shen pi tong guo	122
+审批意见	shen pi yi jian	122
+神奇	shen qi	120
+申请材料	shen qing cai liao	122
+申请请假	shen qing qing jia	122
+申请人	shen qing ren	122
+申请售后	shen qing shou hou	128
+申请退货	shen qing tui huo	128
+申请退款	shen qing tui kuan	128
+深色模式	shen se mo shi	122
+身上	shen shang	120
+生菜	sheng cai	120
+生产厂家	sheng chan chang jia	122
+生产企业	sheng chan qi ye	122
+生产日期	sheng chan ri qi	122
+生抽	sheng chou	120
+省电模式	sheng dian mo shi	122
+生蚝	sheng hao	120
+生活习惯	sheng huo xi guan	122
+生活用品	sheng huo yong pin	122
+生活质量	sheng huo zhi liang	122
+生煎包	sheng jian bao	122
+省内	sheng nei	120
+圣女果	sheng nv guo	122
+生僻字	sheng pi zi	122
+生日当天	sheng ri dang tian	122
+生日快乐哦	sheng ri kuai le o	122
+生日快乐呀	sheng ri kuai le ya	122
+省外	sheng wai	120
+生物	sheng wu	120
+生鲜超市	sheng xian chao shi	122
+识别二维码	shi bie er wei ma	122
+是不是很忙	shi bu shi hen mang	122
+是不是要	shi bu shi yao	122
+是不是这样	shi bu shi zhe yang	122
+是不是真的	shi bu shi zhen de	122
+试穿	shi chuan	120
+十点半	shi dian ban	122
+湿度	shi du	120
+十二点半	shi er dian ban	122
+十分	shi fen	120
+十分钟后	shi fen zhong hou	128
+时光	shi guang	120
+事件	shi jian	120
+时间长了	shi jian chang le	122
+时间到了	shi jian dao le	122
+世界杯	shi jie bei	122
+湿巾	shi jin	120
+失落	shi luo	120
+失眠	shi mian	120
+市民中心	shi min zhong xin	122
+市内	shi nei	120
+食品安全	shi pin an quan	122
+视频博主	shi pin bo zhu	122
+视频剪辑	shi pin jian ji	122
+食谱	shi pu	120
+失去	shi qu	120
+十全十美	shi quan shi mei	122
+市人民医院	shi ren min yi yuan	122
+实事求是	shi shi qiu shi	122
+实体店	shi ti dian	122
+实体键盘	shi ti jian pan	122
+失望	shi wang	120
+实习生	shi xi sheng	122
+食盐	shi yan	120
+十一点半	shi yi dian ban	122
+试一下吧	shi yi xia ba	122
+使用次数	shi yong ci shu	122
+使用频率	shi yong pin lv	122
+试用期	shi yong qi	122
+食用油	shi yong you	122
+使用者	shi yong zhe	122
+十有八九	shi you ba jiu	122
+是真的	shi zhen de	122
+始终	shi zhong	120
+首班车	shou ban che	122
+收到货了	shou dao huo le	122
+收到了谢谢	shou dao le xie xie	122
+收到没有	shou dao mei you	122
+收到请确认	shou dao qing que ren	122
+手动下载	shou dong xia zai	122
+首都机场	shou du ji chang	122
+收费站	shou fei zhan	122
+收货人	shou huo ren	122
+收货时间	shou huo shi jian	122
+手机流量	shou ji liu liang	122
+手机屏幕	shou ji ping mu	122
+手机热点	shou ji re dian	122
+手机游戏	shou ji you xi	122
+收件人姓名	shou jian ren xing ming	122
+收件箱	shou jian xiang	122
+收快递	shou kuai di	122
+收款成功	shou kuan cheng gong	122
+收款人	shou kuan ren	122
+收款账号	shou kuan zhang hao	122
+收款账户	shou kuan zhang hu	122
+手里	shou li	120
+收纳	shou na	120
+售票处	shou piao chu	122
+瘦肉	shou rou	120
+收入来源	shou ru lai yuan	122
+手上	shou shang	120
+收拾东西	shou shi dong xi	122
+寿司	shou si	120
+手套	shou tao	120
+手提包	shou ti bao	122
+手腕	shou wan	120
+手续费	shou xu fei	122
+收衣服	shou yi fu	122
+收银台	shou yin tai	122
+手指	shou zhi	120
+收支	shou zhi	120
+数不胜数	shu bu sheng shu	122
+书城	shu cheng	120
+书法	shu fa	120
+书房	shu fang	120
+书柜	shu gui	120
+书籍	shu ji	120
+输了	shu le	120
+输入习惯	shu ru xi guan	122
+舒适	shu shi	120
+数学课	shu xue ke	122
+输液	shu ye	120
+刷新页面	shua xin ye mian	122
+帅气	shuai qi	120
+双床房	shuang chuang fang	122
+双肩包	shuang jian bao	122
+双休日	shuang xiu ri	122
+睡了没	shui le mei	122
+水龙头	shui long tou	122
+水蜜桃	shui mi tao	122
+睡眠时间	shui mian shi jian	122
+睡眠质量	shui mian zhi liang	122
+税务局	shui wu ju	122
+睡醒了吗	shui xing le ma	122
+睡衣	shui yi	120
+水煮蛋	shui zhu dan	122
+水煮牛肉	shui zhu niu rou	122
+顺风车	shun feng che	122
+顺其自然	shun qi zi ran	122
+顺顺利利	shun shun li li	122
+说白了	shuo bai le	122
+说到底	shuo dao di	122
+说到这里	shuo dao zhe li	122
+说定了	shuo ding le	122
+说来话长	shuo lai hua chang	122
+说了算	shuo le suan	122
+说起来	shuo qi lai	122
+说一说	shuo yi shuo	122
+四点半	si dian ban	122
+私房菜	si fang cai	122
+丝瓜	si gua	120
+死机	si ji	120
+四季豆	si ji dou	122
+四季如春	si ji ru chun	122
+四面八方	si mian ba fang	122
+四十分钟	si shi fen zhong	122
+思想	si xiang	120
+私信	si xin	120
+送达时间	song da shi jian	122
+送孩子	song hai zi	122
+送货地址	song huo di zhi	122
+送货上门	song huo shang men	122
+送货时间	song huo shi jian	122
+送机	song ji	120
+搜索历史	sou suo li shi	122
+苏打水	su da shui	122
+宿舍楼	su she lou	122
+酸菜鱼	suan cai yu	122
+酸辣	suan la	120
+酸辣粉	suan la fen	122
+蒜末	suan mo	120
+酸甜	suan tian	120
+随便问问	sui bian wen wen	122
+隧道	sui dao	120
+随后	sui hou	120
+随你吧	sui ni ba	122
+随时沟通	sui shi gou tong	122
+岁月	sui yue	120
+锁屏壁纸	suo ping bi zhi	122
+锁屏密码	suo ping mi ma	122
+所有的	suo you de	122
+他说	ta shuo	120
+她说	ta shuo	120
+他说的	ta shuo de	122
+台北市	tai bei shi	122
+台灯	tai deng	120
+太搞笑了	tai gao xiao le	122
+太贵了	tai gui le	122
+太好吃了	tai hao chi le	122
+太好看了	tai hao kan le	122
+太牛了	tai niu le	122
+台球	tai qiu	120
+太阳镜	tai yang jing	122
+太远了	tai yuan le	122
+太早了	tai zao le	122
+糖醋排骨	tang cu pai gu	122
+汤面	tang mian	120
+堂食	tang shi	120
+汤圆	tang yuan	120
+淘宝店	tao bao dian	122
+讨厌	tao yan	120
+特别好吃	te bie hao chi	122
+特别想	te bie xiang	122
+特辣	te la	120
+特殊符号	te shu fu hao	122
+提货码	ti huo ma	122
+提交审核	ti jiao shen he	122
+提交时间	ti jiao shi jian	122
+提前还款	ti qian huan kuan	128
+提前说一声	ti qian shuo yi sheng	122
+提前通知	ti qian tong zhi	122
+提前完成	ti qian wan cheng	122
+提取码	ti qu ma	122
+体温计	ti wen ji	122
+体验版	ti yan ban	122
+体育中心	ti yu zhong xin	122
+踢足球	ti zu qiu	122
+甜点	tian dian	120
+天府机场	tian fu ji chang	122
+填空题	tian kong ti	122
+天冷了	tian leng le	122
+天气好冷	tian qi hao leng	122
+天气好热	tian qi hao re	122
+天气冷了	tian qi leng le	122
+天气情况	tian qi qing kuang	122
+天气预警	tian qi yu jing	122
+天然气	tian ran qi	122
+甜味	tian wei	120
+调班	tiao ban	120
+调料	tiao liao	120
+调整大小	tiao zheng da xiao	122
+挺不错的	ting bu cuo de	122
+听不清	ting bu qing	122
+听不清楚	ting bu qing chu	122
+停车场入口	ting che chang ru kou	122
+停车缴费	ting che jiao fei	122
+停车库	ting che ku	122
+听得见吗	ting de jian ma	122
+挺好看的	ting hao kan de	122
+听力	ting li	120
+听你的	ting ni de	122
+听你的安排	ting ni de an pai	122
+听你的吧	ting ni de ba	122
+同班同学	tong ban tong xue	122
+统筹	tong chou	120
+同济大学	tong ji da xue	122
+统计数据	tong ji shu ju	122
+痛苦	tong ku	120
+童年	tong nian	120
+统一	tong yi	120
+同音字	tong yin zi	122
+通知权限	tong zhi quan xian	122
+投递简历	tou di jian li	122
+头盔	tou kui	120
+投诉建议	tou su jian yi	122
+徒步	tu bu	120
+土豆丝	tu dou si	122
+图片质量	tu pian zhi liang	122
+吐司	tu si	120
+图像识别	tu xiang shi bie	122
+团队成员	tuan dui cheng yuan	122
+团购	tuan gou	120
+团团圆圆	tuan tuan yuan yuan	122
+推迟	tui chi	120
+推迟会议	tui chi hui yi	122
+退房时间	tui fang shi jian	122
+退货地址	tui huo di zhi	122
+退货退款	tui huo tui kuan	128
+推荐一下	tui jian yi xia	122
+退款成功	tui kuan cheng gong	122
+退烧	tui shao	120
+退烧药	tui shao yao	122
+退休金	tui xiu jin	122
+退租	tui zu	120
+拖动	tuo dong	120
+托运行李	tuo yun xing li	122
+娃娃菜	wa wa cai	122
+外边	wai bian	120
+外出办公	wai chu ban gong	122
+外带	wai dai	120
+外地人	wai di ren	122
+外卖到了没	wai mai dao le mei	122
+外卖放门口	wai mai fang men kou	122
+外卖员	wai mai yuan	122
+外面下雨了	wai mian xia yu le	122
+外滩	wai tan	120
+晚安安	wan an an	122
+晚安宝贝	wan an bao bei	122
+晚班	wan ban	120
+晚点回复	wan dian hui fu	122
+晚点回你	wan dian hui ni	122
+晚点了	wan dian le	122
+晚点再看	wan dian zai kan	122
+晚点再聊	wan dian zai liao	122
+豌豆	wan dou	120
+晚高峰	wan gao feng	122
+玩家	wan jia	120
+万里长城	wan li chang cheng	122
+完美	wan mei	120
+晚上见	wan shang jian	122
+晚上下班	wan shang xia ban	122
+玩手机	wan shou ji	122
+玩游戏	wan you xi	122
+丸子	wan zi	120
+晚自习	wan zi xi	122
+忘带钥匙了	wang dai yao shi le	122
+往返	wang fan	120
+往返机票	wang fan ji piao	122
+网购	wang gou	120
+忘了跟你说	wang le gen ni shuo	122
+网络设置	wang luo she zhi	122
+网络信号	wang luo xin hao	122
+往前走	wang qian zou	122
+网球	wang qiu	120
+网上购物	wang shang gou wu	128
+网上挂号	wang shang gua hao	122
+往右走	wang you zou	122
+网站地址	wang zhan di zhi	122
+往左走	wang zuo zou	122
+微波炉	wei bo lu	122
+未成年人	wei cheng nian ren	122
+味精	wei jing	120
+微辣	wei la	120
+围棋	wei qi	120
+为什么会	wei shen me hui	122
+维生素	wei sheng su	122
+胃疼	wei teng	120
+胃痛	wei tong	120
+危险	wei xian	120
+微信好友	wei xin hao you	122
+卫衣	wei yi	120
+位置共享	wei zhi gong xiang	122
+文本框	wen ben kuang	122
+文档链接	wen dang lian jie	122
+温的	wen de	120
+问个问题	wen ge wen ti	122
+文化广场	wen hua guang chang	122
+文件传输	wen jian chuan shu	122
+文件共享	wen jian gong xiang	122
+文具	wen ju	120
+温开水	wen kai shui	122
+温柔	wen rou	120
+问题反馈	wen ti fan kui	122
+文字消息	wen zi xiao xi	122
+我爱你呀	wo ai ni ya	122
+我帮你问问	wo bang ni wen wen	122
+我不想去	wo bu xiang qu	122
+我不行	wo bu xing	122
+我差点忘了	wo cha dian wang le	122
+我查一下	wo cha yi xia	122
+我吃过了	wo chi guo le	122
+我吃完了	wo chi wan le	122
+我处理一下	wo chu li yi xia	122
+我打给你	wo da gei ni	122
+我到门口了	wo dao men kou le	122
+我等会儿	wo deng hui er	122
+我等着你	wo deng zhe ni	128
+我都行	wo dou xing	122
+我发给你了	wo fa gei ni le	128
+我刚出门	wo gang chu men	122
+我刚到家	wo gang dao jia	122
+我刚回来	wo gang hui lai	122
+我刚下班	wo gang xia ban	128
+我刚想起来	wo gang xiang qi lai	122
+我给你发	wo gei ni fa	122
+我给你看看	wo gei ni kan kan	122
+我给你说	wo gei ni shuo	122
+我跟你讲	wo gen ni jiang	122
+我国	wo guo	120
+我过去找你	wo guo qu zhao ni	122
+我还在路上	wo hai zai lu shang	122
+我好想你	wo hao xiang ni	122
+我回家了	wo hui jia le	122
+我记不清了	wo ji bu qing le	122
+我记错了	wo ji cuo le	122
+我记得	wo ji de	122
+我记住了	wo ji zhu le	122
+我家里	wo jia li	122
+我就在附近	wo jiu zai fu jin	122
+我觉得还行	wo jue de hai xing	122
+我看看啊	wo kan kan a	122
+我可以的	wo ke yi de	122
+我快到了	wo kuai dao le	122
+我来安排	wo lai an pai	122
+我来接	wo lai jie	122
+我来了啊	wo lai le a	122
+我俩	wo lia	120
+我马上下来	wo ma shang xia lai	122
+我没说	wo mei shuo	122
+我没听到	wo mei ting dao	122
+我们两个	wo men liang ge	122
+卧铺	wo pu	120
+我请客	wo qing ke	122
+我去睡了	wo qu shui le	122
+我确认一下	wo que ren yi xia	122
+我认为	wo ren wei	122
+我睡觉了	wo shui jiao le	122
+我说的	wo shuo de	122
+我太难了	wo tai nan le	122
+我晚点回你	wo wan dian hui ni	122
+我忘了	wo wang le	122
+我问问看	wo wen wen kan	122
+我希望	wo xi wang	122
+我下来拿	wo xia lai na	122
+我下楼了	wo xia lou le	128
+我下去拿	wo xia qu na	122
+我先忙了	wo xian mang le	122
+我先去吃饭	wo xian qu chi fan	122
+我现在不方便	wo xian zai bu fang bian	119
+我现在过去	wo xian zai guo qu	122
+我想办法	wo xiang ban fa	122
+我想想看	wo xiang xiang kan	122
+我相信你	wo xiang xin ni	122
+我想一下	wo xiang yi xia	122
+我想咨询一下	wo xiang zi xun yi xia	128
+我要睡了	wo yao shui le	122
+我也爱你	wo ye ai ni	122
+我也不懂	wo ye bu dong	122
+我也没办法	wo ye mei ban fa	122
+我也喜欢你	wo ye xi huan ni	122
+我也想你	wo ye xiang ni	122
+我也想知道	wo ye xiang zhi dao	128
+我也要去	wo ye yao qu	122
+我也一样	wo ye yi yang	122
+我一会儿到	wo yi hui er dao	122
+我一会儿回来	wo yi hui er hui lai	119
+我已经到了	wo yi jing dao le	122
+我已经收到了	wo yi jing shou dao le	128
+我有时间	wo you shi jian	122
+我在家呢	wo zai jia ne	122
+我在开会	wo zai kai hui	122
+我再看看	wo zai kan kan	122
+我在楼下等你	wo zai lou xia deng ni	128
+我在门口等你	wo zai men kou deng ni	128
+我在外面	wo zai wai mian	122
+我再想想	wo zai xiang xiang	122
+我找找	wo zhao zhao	122
+我知道了呀	wo zhi dao le ya	122
+我准备	wo zhun bei	122
+午安	wu an	120
+误触	wu chu	120
+舞蹈	wu dao	120
+五点半	wu dian ban	122
+无法安装	wu fa an zhuang	122
+无法打开	wu fa da kai	122
+无法连接网络	wu fa lian jie wang luo	119
+武汉站	wu han zhan	122
+五湖四海	wu hu si hai	122
+五花八门	wu hua ba men	122
+物流单号	wu liu dan hao	122
+物流公司	wu liu gong si	122
+物流信息	wu liu xin xi	122
+乌龙茶	wu long cha	122
+无论何时	wu lun he shi	122
+无论如何	wu lun ru he	122
+无论怎样	wu lun zen yang	122
+雾霾	wu mai	120
+无人接听	wu ren jie ting	122
+无数次	wu shu ci	122
+舞台	wu tai	120
+无糖	wu tang	120
+无限	wu xian	120
+无线充电	wu xian chong dian	122
+无线密码	wu xian mi ma	122
+无线网密码	wu xian wang mi ma	122
+五险一金	wu xian yi jin	122
+无效	wu xiao	120
+五颜六色	wu yan liu se	122
+物业公司	wu ye gong si	122
+五一快乐	wu yi kuai le	122
+西北	xi bei	120
+西北方向	xi bei fang xiang	122
+洗车	xi che	120
+吸尘器	xi chen qi	122
+媳妇	xi fu	120
+膝盖	xi gai	120
+吸管	xi guan	120
+西葫芦	xi hu lu	122
+喜欢看	xi huan kan	122
+喜欢听	xi huan ting	122
+洗洁精	xi jie jing	122
+西兰花	xi lan hua	122
+洗面奶	xi mian nai	122
+西南	xi nan	120
+西南方向	xi nan fang xiang	122
+洗手	xi shou	120
+系统内存	xi tong nei cun	122
+系统升级	xi tong sheng ji	122
+洗头发	xi tou fa	122
+洗碗	xi wan	120
+洗碗机	xi wan ji	122
+细心	xi xin	120
+洗衣液	xi yi ye	122
+西装	xi zhuang	120
+下班打卡	xia ban da ka	122
+下班了没	xia ban le mei	122
+下班了没有	xia ban le mei you	122
+下班没	xia ban mei	122
+下半年	xia ban nian	122
+下冰雹	xia bing bao	122
+下车点	xia che dian	122
+下厨	xia chu	120
+下次吧	xia ci ba	122
+下次见	xia ci jian	122
+下次一定	xia ci yi ding	122
+下次一定要	xia ci yi ding yao	122
+下次再约吧	xia ci zai yue ba	122
+下饭菜	xia fan cai	122
+下个月初	xia ge yue chu	122
+下个周末	xia ge zhou mo	122
+下滑	xia hua	120
+厦门大学	xia men da xue	122
+下棋	xia qi	120
+下水道	xia shui dao	122
+吓我一跳	xia wo yi tiao	122
+下午上班	xia wu shang ban	122
+下星期五	xia xing qi wu	122
+下雪了	xia xue le	122
+下一站	xia yi zhan	122
+下载成功	xia zai cheng gong	122
+下载词库	xia zai ci ku	122
+下载文件	xia zai wen jian	122
+下周见	xia zhou jian	122
+下周再说	xia zhou zai shuo	122
+先不说了	xian bu shuo le	122
+现货	xian huo	120
+现金红包	xian jin hong bao	122
+鲜美	xian mei	120
+鲜牛奶	xian niu nai	122
+线上沟通	xian shang gou tong	122
+先是	xian shi	120
+现实生活	xian shi sheng huo	122
+咸味	xian wei	120
+现在的	xian zai de	122
+鲜榨果汁	xian zha guo zhi	122
+香菜	xiang cai	120
+香肠	xiang chang	120
+香醋	xiang cu	120
+乡村	xiang cun	120
+相对而言	xiang dui er yan	122
+想法	xiang fa	120
+相反	xiang fan	120
+想方设法	xiang fang she fa	122
+相关文件	xiang guan wen jian	122
+相关资料	xiang guan zi liao	122
+项目计划	xiang mu ji hua	122
+想你啦	xiang ni la	122
+想你了呀	xiang ni le ya	122
+橡皮	xiang pi	120
+象棋	xiang qi	120
+想清楚	xiang qing chu	122
+享受	xiang shou	120
+相似	xiang si	120
+香味	xiang wei	120
+想一下	xiang yi xia	122
+想一想	xiang yi xiang	122
+香皂	xiang zao	120
+小白菜	xiao bai cai	122
+小长假	xiao chang jia	122
+小城市	xiao cheng shi	122
+小吃店	xiao chi dian	122
+小吃街	xiao chi jie	122
+消费	xiao fei	120
+消费记录	xiao fei ji lu	122
+消费水平	xiao fei shui ping	122
+消费者	xiao fei zhe	122
+消费者权益	xiao fei zhe quan yi	122
+小伙子	xiao huo zi	122
+小笼包	xiao long bao	122
+小龙虾	xiao long xia	122
+小卖部	xiao mai bu	122
+小米粥	xiao mi zhou	122
+小区名称	xiao qu ming cheng	122
+小商店	xiao shang dian	122
+小事一桩	xiao shi yi zhuang	122
+笑死了	xiao si le	122
+小提琴	xiao ti qin	122
+消息免打扰	xiao xi mian da rao	122
+消息提醒	xiao xi ti xing	122
+小心翼翼	xiao xin yi yi	122
+小学一年级	xiao xue yi nian ji	122
+宵夜	xiao ye	120
+小一号	xiao yi hao	122
+校园生活	xiao yuan sheng huo	122
+小组	xiao zu	120
+小组件	xiao zu jian	122
+鞋柜	xie gui	120
+协调	xie tiao	120
+卸载软件	xie zai ruan jian	122
+卸妆	xie zhuang	120
+写字楼	xie zi lou	122
+写作	xie zuo	120
+新的一年	xin de yi nian	122
+新的一周	xin de yi zhou	122
+新房	xin fang	120
+心甘情愿	xin gan qing yuan	122
+信号不好	xin hao bu hao	122
+新家	xin jia	120
+辛苦各位	xin ku ge wei	122
+信任	xin ren	120
+新生	xin sheng	120
+新手机	xin shou ji	122
+新手妈妈	xin shou ma ma	122
+心态	xin tai	120
+信心	xin xin	120
+辛辛苦苦	xin xin ku ku	122
+新学期	xin xue qi	122
+信用	xin yong	120
+信用卡还款	xin yong ka huan kuan	122
+心愿	xin yuan	120
+心脏	xin zang	120
+心中	xin zhong	120
+薪资	xin zi	120
+薪资待遇	xin zi dai yu	122
+行程安排	xing cheng an pai	122
+行程单	xing cheng dan	122
+行的	xing de	120
+兴奋	xing fen	120
+性格	xing ge	120
+幸好	xing hao	120
+星空	xing kong	120
+行李托运	xing li tuo yun	122
+星期一到星期五	xing qi yi dao xing qi wu	119
+兴趣	xing qu	120
+兴趣班	xing qu ban	122
+形式	xing shi	120
+行驶证	xing shi zheng	122
+行为	xing wei	120
+行呀	xing ya	120
+兄弟们	xiong di men	122
+修车	xiu che	120
+修复问题	xiu fu wen ti	122
+修改地址	xiu gai di zhi	122
+修图	xiu tu	120
+休息几天	xiu xi ji tian	122
+休息一会	xiu xi yi hui	122
+休息一会儿	xiu xi yi hui er	122
+休息一天	xiu xi yi tian	122
+休闲鞋	xiu xian xie	122
+虚拟键盘	xu ni jian pan	122
+需求变更	xu qiu bian geng	122
+需求文档	xu qiu wen dang	122
+选词记忆	xuan ci ji yi	122
+玄关	xuan guan	120
+选择题	xuan ze ti	122
+雪碧	xue bi	120
+血常规	xue chang gui	122
+学车	xue che	120
+学生会	xue sheng hui	122
+血糖	xue tang	120
+学习目标	xue xi mu biao	122
+学习习惯	xue xi xi guan	122
+学习中	xue xi zhong	122
+学校附近	xue xiao fu jin	122
+血型	xue xing	120
+血液	xue ye	120
+训练	xun lian	120
+鸭蛋	ya dan	120
+押金	ya jin	120
+亚军	ya jun	120
+压力	ya li	120
+压缩文件	ya suo wen jian	122
+牙痛	ya tong	120
+牙线	ya xian	120
+演唱会	yan chang hui	122
+延迟退房	yan chi tui fang	122
+眼镜店	yan jing dian	122
+燕麦片	yan mai pian	122
+延期	yan qi	120
+眼前	yan qian	120
+演示文稿	yan shi wen gao	122
+验证身份	yan zheng shen fen	122
+验证失败	yan zheng shi bai	122
+言之有理	yan zhi you li	122
+阳春面	yang chun mian	122
+养老保险	yang lao bao xian	122
+养老金	yang lao jin	122
+杨梅	yang mei	120
+扬州炒饭	yang zhou chao fan	122
+药房	yao fang	120
+遥控器	yao kong qi	122
+要么	yao me	120
+药片	yao pian	120
+邀请链接	yao qing lian jie	122
+钥匙扣	yao shi kou	122
+药物	yao wu	120
+夜班	ye ban	120
+也不是	ye bu shi	122
+野餐	ye can	120
+也可以的	ye ke yi de	122
+也没办法	ye mei ban fa	122
+也没关系	ye mei guan xi	122
+也没有	ye mei you	122
+椰奶	ye nai	120
+夜跑	ye pao	120
+夜市	ye shi	120
+业务办理	ye wu ban li	122
+也行吧	ye xing ba	122
+也许吧	ye xu ba	122
+椰汁	ye zhi	120
+椰子	ye zi	120
+医保报销	yi bao bao xiao	122
+医保卡	yi bao ka	122
+一次性餐具	yi ci xing can ju	122
+意大利面	yi da li mian	122
+一等座	yi deng zuo	122
+一点半	yi dian ban	122
+移动数据	yi dong shu ju	122
+移动网络	yi dong wang luo	122
+移动支付	yi dong zhi fu	122
+一帆风顺	yi fan feng shun	122
+已付款	yi fu kuan	122
+一个人的	yi ge ren de	122
+一个问题	yi ge wen ti	122
+一个小时后	yi ge xiao shi hou	122
+一个小时左右	yi ge xiao shi zuo you	119
+一共多少钱	yi gong duo shao qian	122
+以后的	yi hou de	122
+一会儿回你	yi hui er hui ni	122
+一会给你打	yi hui gei ni da	122
+一会回你	yi hui hui ni	122
+一件事情	yi jian shi qing	122
+移交	yi jiao	120
+已经出发了	yi jing chu fa le	128
+已经处理	yi jing chu li	122
+已经发了	yi jing fa le	122
+已经收到了	yi jing shou dao le	122
+已经提交	yi jing ti jiao	122
+已经下班了	yi jing xia ban le	122
+已经知道了	yi jing zhi dao le	122
+一句话	yi ju hua	122
+一句话也没说	yi ju hua ye mei shuo	119
+一举两得	yi ju liang de	122
+一举一动	yi ju yi dong	122
+依靠	yi kao	120
+一块儿	yi kuai er	122
+疫苗	yi miao	120
+一目了然	yi mu liao ran	122
+以内	yi nei	120
+一年后	yi nian hou	122
+一年前	yi nian qian	122
+一年四季	yi nian si ji	122
+一年一度	yi nian yi du	122
+一起吧	yi qi ba	122
+一起吃饭吗	yi qi chi fan ma	122
+一起去吗	yi qi qu ma	122
+一起玩	yi qi wan	122
+一起玩吗	yi qi wan ma	122
+一起走	yi qi zou	122
+一清二楚	yi qing er chu	122
+一群人	yi qun ren	122
+一日游	yi ri you	122
+一如既往	yi ru ji wang	122
+以上	yi shang	120
+一生一世	yi sheng yi shi	122
+一丝不苟	yi si bu gou	122
+已送达	yi song da	122
+一天比一天	yi tian bi yi tian	122
+一天到晚	yi tian dao wan	122
+以外	yi wai	120
+医务室	yi wu shi	122
+以下	yi xia	120
+一小时	yi xiao shi	122
+一心一意	yi xin yi yi	122
+一言为定	yi yan wei ding	122
+驿站	yi zhan	120
+一整年	yi zheng nian	122
+以至于	yi zhi yu	122
+一直在一起	yi zhi zai yi qi	122
+一转眼	yi zhuan yan	122
+因此可以	yin ci ke yi	122
+银行存款	yin hang cun kuan	122
+银行卡号	yin hang ka hao	122
+银行账号	yin hang zhang hao	122
+音量键	yin liang jian	122
+音量调节	yin liang tiao jie	122
+饮食习惯	yin shi xi guan	122
+饮水机	yin shui ji	122
+隐私数据	yin si shu ju	122
+隐形眼镜	yin xing yan jing	122
+音乐播放器	yin yue bo fang qi	122
+音乐会	yin yue hui	122
+音乐课	yin yue ke	122
+影城	ying cheng	120
+婴儿	ying er	120
+婴儿车	ying er che	122
+应该是吧	ying gai shi ba	122
+应届生	ying jie sheng	122
+赢了	ying le	120
+英文标点	ying wen biao dian	122
+营业额	ying ye e	122
+营业厅	ying ye ting	122
+营业执照	ying ye zhi zhao	122
+应用权限	ying yong quan xian	122
+应用软件	ying yong ruan jian	122
+英语课	ying yu ke	122
+硬座	ying zuo	120
+用户词库	yong hu ci ku	122
+用户词频	yong hu ci pin	122
+用户体验	yong hu ti yan	122
+用户协议	yong hu xie yi	122
+用户需求	yong hu xu qiu	122
+用品	yong pin	120
+永远爱你	yong yuan ai ni	122
+有的人	you de ren	122
+有点不舒服	you dian bu shu fu	122
+有点尴尬	you dian gan ga	122
+有点困	you dian kun	122
+有点像	you dian xiang	122
+邮费	you fei	120
+有个人	you ge ren	122
+友好	you hao	120
+右滑	you hua	120
+优惠活动	you hui huo dong	122
+优惠价	you hui jia	122
+优惠码	you hui ma	122
+有货	you huo	120
+邮寄	you ji	120
+有几个人	you ji ge ren	122
+有机会的话	you ji hui de hua	122
+有机会见面	you ji hui jian mian	122
+有进展吗	you jin zhan ma	122
+邮局	you ju	120
+有可能吧	you ke neng ba	122
+有空出来玩	you kong chu lai wan	122
+有空回复	you kong hui fu	122
+有空看一下	you kong kan yi xia	122
+有空没	you kong mei	122
+有空一起吃饭	you kong yi qi chi fan	128
+有劳了	you lao le	122
+有了吗	you le ma	122
+游乐园	you le yuan	122
+有利于	you li yu	122
+油麦菜	you mai cai	122
+有没有空呢	you mei you kong ne	122
+有没有位置	you mei you wei zhi	122
+有没有优惠	you mei you you hui	122
+有任何问题	you ren he wen ti	122
+有人吗	you ren ma	122
+有人在吗	you ren zai ma	122
+有什么安排	you shen me an pai	122
+有什么关系	you shen me guan xi	122
+有什么好吃的	you shen me hao chi de	119
+有什么好玩的	you shen me hao wan de	119
+有什么事给我打电话	you shen me shi gei wo da dian hua	119
+有什么推荐	you shen me tui jian	122
+优势	you shi	120
+有事打电话	you shi da dian hua	122
+有时间的话	you shi jian de hua	122
+有始有终	you shi you zhong	122
+有说有笑	you shuo you xiao	122
+油条	you tiao	120
+有问题随时联系	you wen ti sui shi lian xi	119
+游戏机	you xi ji	122
+游戏结束	you xi jie shu	122
+游戏账号	you xi zhang hao	122
+有限	you xian	120
+邮箱地址	you xiang di zhi	122
+有效期	you xiao qi	122
+有效期至	you xiao qi zhi	122
+优秀	you xiu	120
+有一点点	you yi dian dian	122
+有一些	you yi xie	122
+有意义	you yi yi	122
+游泳池	you yong chi	122
+游泳馆	you yong guan	122
+鱿鱼	you yu	120
+由于	you yu	120
+邮政储蓄银行	you zheng chu xu yin hang	119
+有助于	you zhu yu	122
+柚子	you zi	120
+与此同时	yu ci tong shi	122
+预订酒店	yu ding jiu dian	122
+余额查询	yu e cha xun	122
+预计到达	yu ji dao da	122
+预计送达	yu ji song da	122
+瑜伽	yu jia	120
+雨夹雪	yu jia xue	122
+遇见	yu jian	120
+浴巾	yu jin	120
+域名	yu ming	120
+与其	yu qi	120
+羽绒服	yu rong fu	122
+于是	yu shi	120
+预售	yu shou	120
+鱼汤	yu tang	120
+芋头	yu tou	120
+语文课	yu wen ke	122
+鱼香肉丝	yu xiang rou si	122
+语音识别	yu yin shi bie	122
+预约参观	yu yue can guan	122
+预约会议	yu yue hui yi	122
+预约取件	yu yue qu jian	122
+与众不同	yu zhong bu tong	122
+远程办公	yuan cheng ban gong	122
+远处	yuan chu	120
+原价	yuan jia	120
+原路退回	yuan lu tui hui	122
+圆珠笔	yuan zhu bi	122
+月报	yue bao	120
+月饼	yue bing	120
+阅读理解	yue du li jie	122
+月费	yue fei	120
+月供	yue gong	120
+乐器	yue qi	120
+月中	yue zhong	120
+云备份	yun bei fen	122
+运单号	yun dan hao	122
+运动场	yun dong chang	122
+运动服	yun dong fu	122
+运动裤	yun dong ku	122
+运动员	yun dong yuan	122
+云朵	yun duo	120
+运费多少	yun fei duo shao	122
+运费险	yun fei xian	122
+孕妇	yun fu	119
+云盘	yun pan	120
+运输中	yun shu zhong	122
+云同步	yun tong bu	122
+云吞	yun tun	120
+在不在呀	zai bu zai ya	122
+在此期间	zai ci qi jian	122
+在此之后	zai ci zhi hou	122
+在此之前	zai ci zhi qian	122
+再等等吧	zai deng deng ba	122
+再等几分钟	zai deng ji fen zhong	122
+再发一次	zai fa yi ci	122
+在干嘛啊	zai gan ma a	122
+在干啥呢	zai gan sha ne	122
+在干什么呀	zai gan shen me ya	122
+在公司呢	zai gong si ne	122
+在家办公	zai jia ban gong	122
+在家等你	zai jia deng ni	122
+在家呢	zai jia ne	122
+在开车	zai kai che	122
+再来一次	zai lai yi ci	122
+再来一份	zai lai yi fen	122
+再来一局	zai lai yi ju	122
+在路上呢	zai lu shang ne	122
+在嘛	zai ma	120
+在忙吗	zai mang ma	122
+在忙什么呢	zai mang shen me ne	122
+在哪吃	zai na chi	122
+在哪儿呢	zai na er ne	122
+在哪里呢	zai na li ne	122
+在哪里呀	zai na li ya	122
+在哪呢	zai na ne	122
+再试一下	zai shi yi xia	122
+在所难免	zai suo nan mian	122
+在外面呢	zai wai mian ne	122
+在我看来	zai wo kan lai	122
+在线更新	zai xian geng xin	122
+在线文档	zai xian wen dang	122
+在线学习	zai xian xue xi	122
+在线游戏	zai xian you xi	122
+在一起的时候	zai yi qi de shi hou	119
+在一起了	zai yi qi le	122
+在这边	zai zhe bian	122
+在这里呢	zai zhe li ne	122
+咱俩	zan lia	120
+早班	zao ban	120
+早餐吃什么	zao can chi shen me	122
+早点睡觉吧	zao dian shui jiao ba	122
+早高峰	zao gao feng	122
+早会	zao hui	120
+早上起来	zao shang qi lai	122
+怎么可能呢	zen me ke neng ne	122
+怎么了嘛	zen me le ma	122
+怎么说呢	zen me shuo ne	122
+炸鸡腿	zha ji tui	122
+炸酱面	zha jiang mian	122
+账单明细	zhang dan ming xi	122
+账户余额	zhang hu yu e	122
+涨价	zhang jia	120
+涨了	zhang le	120
+找不到路	zhao bu dao lu	122
+照顾好自己	zhao gu hao zi ji	122
+照片墙	zhao pian qiang	122
+招聘岗位	zhao pin gang wei	122
+照相机	zhao xiang ji	122
+找一下	zhao yi xia	122
+这段日子	zhe duan ri zi	122
+这段时间以来	zhe duan shi jian yi lai	119
+这个月底	zhe ge yue di	122
+这几次	zhe ji ci	122
+这几年	zhe ji nian	122
+这几天忙吗	zhe ji tian mang ma	122
+折扣	zhe kou	120
+这款	zhe kuan	120
+这两个	zhe liang ge	122
+这两年	zhe liang nian	122
+这么多年来	zhe me duo nian lai	122
+这么厉害	zhe me li hai	122
+这时候	zhe shi hou	122
+这是什么呀	zhe shi shen me ya	122
+这星期天	zhe xing qi tian	122
+遮阳伞	zhe yang san	122
+这一下	zhe yi xia	122
+这周末	zhe zhou mo	122
+这周有空吗	zhe zhou you kong ma	122
+砧板	zhen ban	120
+真不容易	zhen bu rong yi	122
+真的好	zhen de hao	122
+真的很	zhen de hen	122
+真的假的啊	zhen de jia de a	122
+真的没有	zhen de mei you	122
+真的呀	zhen de ya	122
+诊断	zhen duan	120
+真好吃	zhen hao chi	122
+真厉害	zhen li hai	122
+真实情况	zhen shi qing kuang	122
+枕套	zhen tao	120
+珍惜	zhen xi	120
+阵雨	zhen yu	120
+珍珠奶茶	zhen zhu nai cha	122
+蒸菜	zheng cai	120
+蒸蛋	zheng dan	120
+蒸饺	zheng jiao	120
+整洁	zheng jie	120
+整齐	zheng qi	120
+挣钱	zheng qian	120
+正式版本	zheng shi ban ben	122
+政务服务中心	zheng wu fu wu zhong xin	119
+正因如此	zheng yin ru ci	122
+正月十五	zheng yue shi wu	122
+正在吃饭	zheng zai chi fan	122
+正在进行	zheng zai jin xing	122
+政治	zheng zhi	120
+郑州东站	zheng zhou dong zhan	122
+整租	zheng zu	120
+值班	zhi ban	120
+直播间	zhi bo jian	122
+支出	zhi chu	120
+知道就好	zhi dao jiu hao	122
+知道了吗	zhi dao le ma	122
+值得一看	zhi de yi kan	122
+置顶消息	zhi ding xiao xi	122
+至多	zhi duo	120
+支付成功	zhi fu cheng gong	122
+支付金额	zhi fu jin e	128
+支付密码	zhi fu mi ma	122
+支付失败	zhi fu shi bai	122
+至关重要	zhi guan zhong yao	122
+支行	zhi hang	120
+指甲	zhi jia	120
+质量问题	zhi liang wen ti	122
+治疗	zhi liao	120
+芝麻	zhi ma	120
+智能家居	zhi neng jia ju	122
+智能手表	zhi neng shou biao	122
+智能助手	zhi neng zhu shou	122
+纸尿裤	zhi niao ku	122
+芝士	zhi shi	120
+职位描述	zhi wei miao shu	122
+指纹解锁	zhi wen jie suo	122
+指纹识别	zhi wen shi bie	122
+植物园	zhi wu yuan	122
+直行	zhi xing	120
+只有这样	zhi you zhe yang	122
+制造业	zhi zao ye	122
+纸质版	zhi zhi ban	122
+纸质发票	zhi zhi fa piao	122
+终点站	zhong dian zhan	122
+中饭	zhong fan	120
+中国人民大学	zhong guo ren min da xue	119
+中国邮政	zhong guo you zheng	122
+中辣	zhong la	120
+中年人	zhong nian ren	122
+中秋节快乐	zhong qiu jie kuai le	122
+中山路	zhong shan lu	122
+中山市	zhong shan shi	122
+众所周知	zhong suo zhou zhi	122
+中途	zhong tu	120
+中文标点	zhong wen biao dian	122
+中文输入	zhong wen shu ru	122
+中午吃饭	zhong wu chi fan	122
+中午吃饭了吗	zhong wu chi fan le ma	119
+中性笔	zhong xing bi	122
+重要性	zhong yao xing	122
+中医院	zhong yi yuan	122
+中雨	zhong yu	120
+周边游	zhou bian you	122
+周会	zhou hui	120
+周末去哪玩	zhou mo qu na wan	122
+周末休息吗	zhou mo xiu xi ma	122
+周一到周五	zhou yi dao zhou wu	122
+主播	zhu bo	120
+煮饭	zhu fan	120
+住房公积金	zhu fang gong ji jin	122
+祝福你	zhu fu ni	122
+祝贺你	zhu he ni	122
+珠江	zhu jiang	120
+珠三角	zhu san jiao	122
+主卧	zhu wo	120
+主演	zhu yan	120
+主要还是	zhu yao hai shi	122
+主要内容	zhu yao nei rong	122
+注意防暑	zhu yi fang shu	122
+注意行车安全	zhu yi xing che an quan	119
+住院部	zhu yuan bu	122
+住院手续	zhu yuan shou xu	122
+住宅	zhu zhai	120
+住宅区	zhu zhai qu	122
+转发邮件	zhuan fa you jian	122
+专科生	zhuan ke sheng	122
+赚了	zhuan le	120
+赚钱	zhuan qian	120
+转正	zhuan zheng	120
+转租	zhuan zu	120
+装修	zhuang xiu	120
+装修材料	zhuang xiu cai liao	122
+装修公司	zhuang xiu gong si	122
+追剧	zhui ju	120
+准备出发了	zhun bei chu fa le	122
+准考证	zhun kao zheng	122
+桌面壁纸	zhuo mian bi zhi	122
+紫菜蛋花汤	zi cai dan hua tang	122
+自定义设置	zi ding yi she zhi	122
+自动扣款	zi dong kou kuan	122
+自动调频	zi dong tiao pin	122
+自动旋转	zi dong xuan zhuan	122
+自驾游	zi jia you	122
+孜然	zi ran	120
+自然语言处理	zi ran yu yan chu li	119
+紫薯	zi shu	120
+自提点	zi ti dian	122
+自提柜	zi ti gui	122
+自习	zi xi	120
+自习室	zi xi shi	122
+咨询电话	zi xun dian hua	122
+自由行	zi you xing	122
+自助取款机	zi zhu qu kuan ji	122
+总的来说	zong de lai shuo	122
+总价	zong jia	120
+总金额	zong jin e	122
+总决赛	zong jue sai	122
+总体来说	zong ti lai shuo	122
+综艺节目	zong yi jie mu	122
+粽子	zong zi	120
+走廊	zou lang	120
+走一走	zou yi zou	122
+租房合同	zu fang he tong	122
+组会	zu hui	120
+租客	zu ke	120
+租赁合同	zu lin he tong	122
+足球场	zu qiu chang	122
+组长	zu zhang	120
+组织者	zu zhi zhe	122
+最后一次	zui hou yi ci	122
+最近的	zui jin de	122
+最近还好吗	zui jin hai hao ma	122
+最近进展	zui jin jin zhan	122
+最近忙吗	zui jin mang ma	122
+最近这段时间	zui jin zhe duan shi jian	119
+最喜欢的	zui xi huan de	122
+最终方案	zui zhong fang an	122
+最重要的	zui zhong yao de	122
+最主要的	zui zhu yao de	122
+尊敬	zun jing	120
+尊重	zun zhong	120
+坐高铁	zuo gao tie	122
+左滑	zuo hua	120
+坐火车	zuo huo che	122
+做家务	zuo jia wu	122
+作品	zuo pin	120
+做什么工作	zuo shen me gong zuo	122
+作为参考	zuo wei can kao	122
+座位号	zuo wei hao	122
+作息规律	zuo xi gui lv	122
+作息时间	zuo xi shi jian	122
+作业写完了吗	zuo ye xie wan le ma	119
+作者	zuo zhe	120
+做作业	zuo zuo ye	122
+法案	fa an	124
+单字模式	dan zi mo shi	122
+单词模式	dan ci mo shi	122
+调频	tiao pin	122

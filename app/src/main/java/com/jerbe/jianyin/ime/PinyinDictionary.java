@@ -13,7 +13,8 @@ import java.util.Set;
 
 public final class PinyinDictionary {
     private static final int LIMIT = 48;
-    private static final int INITIALS_PREVIEW = 3;
+    private static final int SINGLE_PREVIEW = 6;
+    private static final int ALTERNATIVE_PREVIEW = 3;
     private static final int PREFIX_LENGTH = 4;
     private static final int BEAM_SIZE = 8;
     private static final String DIGITS = "22233344455566677778889999";
@@ -198,30 +199,100 @@ public final class PinyinDictionary {
         return pos == raw.length();
     }
 
-    private static String collectInitials(List<Word> words, String raw, Set<String> output) {
-        String first = null;
-        for (Word word : words) {
-            if (!matchesInitials(word, raw)) continue;
-            if (first == null) first = word.pinyin;
-            output.add(word.text);
+    private static Map<String, String> interleave(Map<String, String> primary, Map<String, String> alternatives,
+                                                  int leading) {
+        if (alternatives.isEmpty()) return primary;
+        if (primary.size() <= leading) {
+            alternatives.forEach(primary::putIfAbsent);
+            return primary;
         }
-        return first;
+        Map<String, String> result = new LinkedHashMap<>();
+        for (var entry : primary.entrySet()) {
+            result.put(entry.getKey(), entry.getValue());
+            if (result.size() == leading) break;
+        }
+        for (var entry : alternatives.entrySet()) {
+            result.putIfAbsent(entry.getKey(), entry.getValue());
+            if (result.size() == leading + ALTERNATIVE_PREVIEW) break;
+        }
+        result.putAll(primary);
+        alternatives.forEach(result::putIfAbsent);
+        return result;
     }
 
-    private static Set<String> rankInitials(Set<String> full, Set<String> abbreviated, boolean nineKey) {
-        if (abbreviated.isEmpty()) return full;
-        if (full.isEmpty()) return abbreviated;
-        Set<String> result = new LinkedHashSet<>();
-        if (nineKey) {
-            result.add(full.iterator().next());
-            for (String word : abbreviated) {
-                result.add(word);
-                if (result.size() > INITIALS_PREVIEW) break;
+    private static final class Code {
+        final String raw, key, suffix;
+        final boolean[] split;
+        final boolean nineKey, digits, initials;
+        int exactCount;
+
+        Code(String typed, boolean nineKey) {
+            this.nineKey = nineKey;
+            raw = typed.replace("'", "");
+            split = new boolean[raw.length() + 1];
+            boolean numeric = false;
+            for (int i = 0, position = 0; i < typed.length(); i++) {
+                char ch = typed.charAt(i);
+                if (ch == '\'') split[position] = true;
+                else {
+                    numeric |= ch >= '2' && ch <= '9';
+                    position++;
+                }
+            }
+            digits = nineKey && numeric;
+            key = digits ? encode(raw) : raw;
+            suffix = split[raw.length()] ? "'" : "";
+            initials = allowInitials(typed, nineKey);
+        }
+
+        Map<String, String> candidates(Index index, List<Word> extra) {
+            Map<String, String> full = new LinkedHashMap<>();
+            Map<String, String> singles = new LinkedHashMap<>();
+            int length = raw.length();
+            for (Word word : index.words.getOrDefault(key, List.of())) {
+                if (!matches(word, raw, split, 0, length)) continue;
+                if (singleSyllable(word)) singles.putIfAbsent(word.text, word.pinyin + suffix);
+                else if (extra.isEmpty() || full.isEmpty()) full.putIfAbsent(word.text, word.pinyin + suffix);
+            }
+            for (Word word : extra) {
+                if (word.letters.length() != length || !matches(word, raw, split, 0, length)) continue;
+                (singleSyllable(word) ? singles : full).putIfAbsent(word.text, word.pinyin + suffix);
+            }
+            exactCount = singles.size() + full.size();
+            Map<String, String> abbreviated = abbreviations(index, extra);
+            if (digits) return interleave(full, abbreviated, 1);
+            abbreviated.forEach(full::putIfAbsent);
+            return singles.isEmpty() ? full : interleave(singles, full, SINGLE_PREVIEW);
+        }
+
+        void addCompletions(Map<String, String> result, List<Word> extra, String input) {
+            if (!suffix.isEmpty() || result.size() >= 8) return;
+            List<Word> partial = new ArrayList<>();
+            for (Word word : extra) {
+                if (word.letters.length() > raw.length() && matches(word, raw, split, 0, raw.length())) partial.add(word);
+            }
+            partial.sort(Comparator.comparingInt((Word w) -> w.score).reversed());
+            for (Word word : partial) {
+                if (result.size() >= 8) break;
+                result.putIfAbsent(word.text, input);
             }
         }
-        result.addAll(full);
-        result.addAll(abbreviated);
-        return result;
+
+        private boolean singleSyllable(Word word) {
+            return !digits && word.pinyin.indexOf('\'') < 0 && word.text.codePointCount(0, word.text.length()) == 1;
+        }
+
+        private Map<String, String> abbreviations(Index index, List<Word> extra) {
+            if (!initials) return Map.of();
+            Map<String, String> result = new LinkedHashMap<>();
+            for (Word word : index.initials.getOrDefault(key, List.of())) addInitials(result, word);
+            for (Word word : extra) addInitials(result, word);
+            return result;
+        }
+
+        private void addInitials(Map<String, String> result, Word word) {
+            if (matchesInitials(word, raw)) result.putIfAbsent(word.text, nineKey ? initialsOf(word.pinyin, true) : raw);
+        }
     }
 
     private static final class Path {
@@ -256,9 +327,29 @@ public final class PinyinDictionary {
     public static final class Result {
         public final String spelling;
         public final List<String> choices;
+        private final Map<String, String> spellings;
+
         Result(String spelling, Set<String> choices) {
             this.spelling = spelling;
             this.choices = new ArrayList<>(choices);
+            this.spellings = Map.of();
+        }
+
+        private Result(String fallback, Map<String, String> spellings) {
+            this.spellings = spellings;
+            choices = new ArrayList<>(spellings.keySet());
+            spelling = choices.isEmpty() ? fallback : spellings.get(choices.get(0));
+        }
+
+        String spellingFor(String word) {
+            return spellings.getOrDefault(word, spelling);
+        }
+
+        private void addTo(Map<String, String> target, int limit) {
+            for (int i = 0; i < Math.min(choices.size(), limit); i++) {
+                String word = choices.get(i);
+                target.putIfAbsent(word, spellingFor(word));
+            }
         }
     }
 
@@ -306,38 +397,14 @@ public final class PinyinDictionary {
         return lookup(input, nineKey, new Decoder());
     }
 
-    static List<String> merge(String input, boolean nineKey, List<String> base, List<Word> extra) {
-        String raw = input.replace("'", "");
-        boolean[] split = new boolean[raw.length() + 1];
-        for (int i = 0, pos = 0; i < input.length(); i++) {
-            if (input.charAt(i) == '\'') split[pos] = true;
-            else pos++;
-        }
-        String key = nineKey && raw.chars().anyMatch(Character::isDigit) ? encode(raw) : raw;
+    static Result merge(String input, boolean nineKey, Result base, List<Word> extra) {
+        Code code = new Code(input, nineKey);
         Index index = active;
-        boolean exact = index.words.getOrDefault(key, List.of()).stream()
-                .anyMatch(w -> matches(w, raw, split, 0, raw.length()));
-        boolean initials = allowInitials(input, nineKey);
-        Set<String> result = new LinkedHashSet<>(), abbreviated = new LinkedHashSet<>();
-        if (exact && !base.isEmpty()) result.add(base.get(0));
-        if (initials) collectInitials(index.initials.getOrDefault(key, List.of()), raw, abbreviated);
-        List<Word> partial = new ArrayList<>();
-        for (Word word : extra) {
-            if (word.letters.length() >= raw.length() && matches(word, raw, split, 0, raw.length())) {
-                if (word.letters.length() == raw.length()) result.add(word.text);
-                else if (!split[raw.length()]) partial.add(word);
-            }
-            if (initials && matchesInitials(word, raw)) abbreviated.add(word.text);
-        }
-        result = rankInitials(result, abbreviated, nineKey);
-        if (!base.isEmpty()) result.add(base.get(0));
-        partial.sort(Comparator.comparingInt((Word w) -> w.score).reversed());
-        for (Word word : partial) {
-            if (result.size() >= 8) break;
-            result.add(word.text);
-        }
-        result.addAll(base);
-        return new ArrayList<>(result);
+        Map<String, String> result = code.candidates(index, extra);
+        base.addTo(result, 1);
+        code.addCompletions(result, extra, input);
+        base.addTo(result, base.choices.size());
+        return new Result(base.spelling, result);
     }
 
     private static String initialsOf(String code, boolean separated) {
@@ -354,52 +421,23 @@ public final class PinyinDictionary {
         String typed = input == null ? "" : input.toLowerCase(Locale.ROOT).replace('ü', 'v')
                 .replace('’', '\'').replace(' ', '\'');
         if (typed.isEmpty() || typed.length() > 64) return new Result(typed, Set.of());
-        String raw = typed.replace("'", "");
+        Code code = new Code(typed, nineKey);
+        String raw = code.raw, key = code.key, suffix = code.suffix;
         if (raw.isEmpty()) return new Result(typed, Set.of());
-        boolean[] split = new boolean[raw.length() + 1];
-        int lastDigit = -1;
-        for (int i = 0, position = 0; i < typed.length(); i++) {
-            char ch = typed.charAt(i);
-            if (ch == '\'') {
-                split[position] = true;
-            } else {
-                if (ch >= '2' && ch <= '9') lastDigit = position;
-                position++;
-            }
-        }
-        Set<String> choices = new LinkedHashSet<>();
+        boolean[] split = code.split;
         Index index = active;
-
-        boolean digits = nineKey && lastDigit >= 0;
-        String key = digits ? encode(raw) : raw;
-        decoder.prepare(index, typed, key.length(), digits);
-        String suffix = split[raw.length()] ? "'" : "";
-        String shown = null;
-        List<Word> exact = index.words.getOrDefault(key, List.of());
-        for (Word word : exact) {
-            if (!matches(word, raw, split, 0, raw.length())) continue;
-            if (shown == null) shown = word.pinyin;
-            choices.add(word.text);
-        }
-        int exactCount = choices.size();
-        List<Word> shortcuts = index.initials.get(key);
-        if (shortcuts != null && allowInitials(typed, nineKey)) {
-            Set<String> abbreviated = new LinkedHashSet<>();
-            String first = collectInitials(shortcuts, raw, abbreviated);
-            if (shown == null && nineKey && first != null) shown = initialsOf(first, true);
-            choices = rankInitials(choices, abbreviated, nineKey);
-        }
+        decoder.prepare(index, typed, key.length(), code.digits);
+        Map<String, String> choices = code.candidates(index, List.of());
         if (choices.size() >= LIMIT) {
-            Result result = new Result((shown == null ? raw : shown) + suffix, choices);
-            int keep = Math.max(LIMIT, exactCount + (nineKey ? INITIALS_PREVIEW : 0));
+            Result result = new Result(typed, choices);
+            int keep = Math.max(LIMIT, code.exactCount + ALTERNATIVE_PREVIEW);
             if (result.choices.size() > keep) result.choices.subList(keep, result.choices.size()).clear();
             return result;
         }
         decoder.decode(key, raw, split);
         List<List<Path>> paths = decoder.paths;
         List<Path> complete = new ArrayList<>(paths.get(key.length()));
-        Set<String> fallback = new LinkedHashSet<>();
-        String partial = null;
+        Map<String, String> fallback = new LinkedHashMap<>();
         for (int start = Math.max(0, key.length() - index.longest + 1);
                 suffix.isEmpty() && start < key.length(); start++) {
             if (paths.get(start).isEmpty()) continue;
@@ -416,24 +454,20 @@ public final class PinyinDictionary {
                     rank++;
                 }
                 if (fallback.size() < LIMIT) {
-                    if (partial == null && nineKey) {
-                        partial = (start == 0 ? "" : head.pinyin + "'") + word.letters.substring(0, length);
-                    }
-                    fallback.add(head.text + word.text);
+                    String partial = nineKey ? (start == 0 ? "" : head.pinyin + "'") + word.letters.substring(0, length) : typed;
+                    fallback.putIfAbsent(head.text + word.text, partial);
                 }
                 if (fallback.size() == LIMIT && (length < 2 || rank >= BEAM_SIZE)) break;
             }
         }
         for (Path path : complete) {
-            if (shown == null) shown = path.pinyin;
-            choices.add(path.text);
-            if (choices.size() == LIMIT) return new Result(shown + suffix, choices);
+            choices.putIfAbsent(path.text, path.pinyin + suffix);
+            if (choices.size() == LIMIT) return new Result(typed, choices);
         }
-        for (String option : fallback) {
-            choices.add(option);
+        for (var option : fallback.entrySet()) {
+            choices.putIfAbsent(option.getKey(), option.getValue());
             if (choices.size() == LIMIT) break;
         }
-        if (shown == null) shown = partial;
-        return new Result(shown == null ? typed : shown + suffix, choices);
+        return new Result(typed, choices);
     }
 }

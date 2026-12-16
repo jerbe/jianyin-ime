@@ -67,7 +67,7 @@ def main():
     page = screen()
     trial = page.find('.//node[@class="android.widget.EditText"]')
     if (height not in (200, 230) or not required.items() <= initial.items()
-            or initial.get('privacy_mode', 'true') != 'true'
+            or initial.get('privacy_mode') != 'true'
             or initial.get('keyboard_theme', 'blue') != 'blue'
             or page.find('node').get('bounds') != '[0,0][720,1520]'
             or trial is None or trial.get('package') != PACKAGE or not trial.get('text').startswith('试试输入 WQVB')

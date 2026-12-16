@@ -4,12 +4,57 @@ import java.util.LinkedHashSet;
 import java.util.List;
 
 final class NineKey {
+    static final String PUNCTUATION = ".,?!";
     private static final String[] GROUPS = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
 
     private NineKey() {}
 
     static String letters(int digit) {
         return GROUPS[digit];
+    }
+
+    static final class MultiTap {
+        private int previous = -1, index;
+        private long lastTime;
+        private boolean upper;
+
+        void reset() {
+            previous = -1;
+        }
+
+        private String options(int digit) {
+            return digit == 1 ? PUNCTUATION : letters(digit);
+        }
+
+        private String selected() {
+            char letter = options(previous).charAt(index);
+            return String.valueOf(upper ? Character.toUpperCase(letter) : letter);
+        }
+
+        private boolean cycles(int digit, long now) {
+            return previous == digit && now - lastTime < 800;
+        }
+
+        String replaceable(int digit, long now) {
+            return cycles(digit, now) ? selected() : "";
+        }
+
+        String type(String draft, int digit, boolean shift, long now) {
+            if (digit == 0) {
+                reset();
+                return draft + "0";
+            }
+            if (!draft.isEmpty() && cycles(digit, now)) {
+                draft = draft.substring(0, draft.length() - 1);
+                index = (index + 1) % options(digit).length();
+            } else {
+                index = 0;
+                upper = shift;
+            }
+            previous = digit;
+            lastTime = now;
+            return draft + selected();
+        }
     }
 
     static boolean numeric(String input) {

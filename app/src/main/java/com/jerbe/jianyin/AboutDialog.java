@@ -6,11 +6,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.net.Uri;
-import android.os.IBinder;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
-import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -88,17 +86,6 @@ public final class AboutDialog extends Dialog {
         window.setBackgroundDrawableResource(android.R.color.transparent);
         window.setLayout(ui.dp(width), ui.dp(height));
         window.setDimAmount(0.46f);
-    }
-
-    public void showOnKeyboard(IBinder token) {
-        if (token == null) return;
-        Window window = getWindow();
-        WindowManager.LayoutParams params = window.getAttributes();
-        params.token = token;
-        params.type = WindowManager.LayoutParams.TYPE_APPLICATION_ATTACHED_DIALOG;
-        params.flags |= WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM;
-        window.setAttributes(params);
-        show();
     }
 
     private LinearLayout header() {

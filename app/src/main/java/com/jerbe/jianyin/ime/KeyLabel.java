@@ -14,7 +14,7 @@ final class KeyLabel extends View {
     private final Glyph main, hint;
     private final float maxSize;
     private final int placement;
-    private boolean showHint;
+    private boolean showHint, modeHint;
 
     KeyLabel(Context context, String label, int size, int color) {
         this(context, label, size, color, null, 0);
@@ -42,15 +42,32 @@ final class KeyLabel extends View {
         return key;
     }
 
+    static KeyLabel englishComma(Context context, boolean letters, int color, int accent) {
+        KeyLabel key = new KeyLabel(context, ",", 22, color, "A", accent);
+        key.modeHint = true;
+        key.hint.paint.setUnderlineText(!letters);
+        key.setContentDescription(letters ? "逗号，当前字母模式，长按切换到单词模式" : "逗号，当前单词模式，长按切换到字母模式");
+        return key;
+    }
+
     void setTextColor(int color) {
         main.paint.setColor(color);
         invalidate();
     }
 
+    static boolean isLetterKey(String label) {
+        char ch = label.charAt(0);
+        return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z');
+    }
+
     void setLabel(String label) {
         if (label.equals(main.text)) return;
         main.text = label;
-        if (placement == Gravity.TOP) setContentDescription(hint == null ? label : label + "，长按输入" + hint.text);
+        if (placement == Gravity.TOP) {
+            String description = label;
+            if (hint != null) description += (isLetterKey(label) ? "，长按左右滑选小写、大写或" : "，长按左右滑选标点或") + hint.text;
+            setContentDescription(description);
+        }
         position(getWidth(), getHeight());
         invalidate();
     }
@@ -65,14 +82,15 @@ final class KeyLabel extends View {
             positionLanguage(width, height);
             return;
         }
-        showHint = hint != null && height >= 24 * density;
+        showHint = hint != null && (modeHint || height >= 24 * density);
         float available = Math.max(1, width - 2 * density);
         float size = showHint ? Math.min(maxSize, height * .58f) : maxSize;
         main.center(width / 2f, height / 2f, size, available, height - 2 * density);
         if (!showHint) return;
         float topSpace = (height - main.bounds.height()) / 2f;
-        float center = Math.min(height * .14f, (topSpace - density) / 2f);
-        hint.center(width / 2f, center, Math.min(9 * density, height * .26f),
+        float center = Math.min(height * (modeHint ? .2f : .14f), (topSpace - density) / 2f);
+        float hintSize = modeHint ? Math.min(11 * density, height * .36f) : Math.min(9 * density, height * .26f);
+        hint.center(width / 2f, center, hintSize,
                 available, Math.max(1, 2 * (center - density)));
     }
 

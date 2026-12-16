@@ -31,6 +31,7 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.jerbe.jianyin.JianYinPreferences.Learning;
 import com.jerbe.jianyin.ime.JianYinImeService;
 
 import java.util.function.Consumer;
@@ -46,7 +47,7 @@ public class MainActivity extends Activity {
     private TextView status, candidatePreview;
     private Button enableButton, pickerButton;
     private LinearLayout layoutChoice;
-    private Switch punctuation, haptic, sound, association, learning, privacyMode;
+    private Switch punctuation, haptic, sound, association, learning, frequency, privacyMode;
     private boolean syncingSwitches;
     private SeekBar height, candidateSize;
     private int sidePadding;
@@ -66,7 +67,9 @@ public class MainActivity extends Activity {
             }
         } else if (JianYinPreferences.isSizePreference(key)) {
             refreshSizes();
-        } else refreshSettings();
+        } else if (JianYinPreferences.isLayoutPreference(key)) {
+            refreshLayout();
+        } else refreshSwitches();
     };
 
     @Override
@@ -175,11 +178,16 @@ public class MainActivity extends Activity {
         layoutChoice = ui.row();
         keyboard.addView(layoutChoice, ui.below(12));
         keyboard.addView(ui.text("键盘皮肤", 15, palette.text, true), ui.below(18));
-        LinearLayout skins = ui.row();
-        keyboard.addView(skins, ui.below(10));
-        addTheme(skins, JianYinPreferences.THEME_BLUE);
-        addTheme(skins, JianYinPreferences.THEME_DARK);
-        addTheme(skins, JianYinPreferences.THEME_CORAL);
+        int columns = width - 4 * sidePadding < 228 ? 2 : 3;
+        LinearLayout skins = null;
+        for (JianYinPreferences.Palette theme : JianYinPreferences.THEMES) {
+            if (skins == null || skins.getChildCount() == columns) {
+                skins = ui.row();
+                skins.setWeightSum(columns);
+                keyboard.addView(skins, ui.below(8));
+            }
+            addTheme(skins, theme);
+        }
         height = addSlider(keyboard, "键盘高度", JianYinPreferences.MIN_HEIGHT_DP,
                 JianYinPreferences.MAX_HEIGHT_DP, JianYinPreferences.HEIGHT_STEP_DP,
                 value -> JianYinPreferences.setKeyboardHeight(this, value));
@@ -208,10 +216,12 @@ public class MainActivity extends Activity {
 
         LinearLayout privacy = card(content);
         privacy.addView(ui.text("词库与隐私", 17, palette.text, true));
-        privacyMode = toggle(privacy, "隐私模式", "开启后暂停选词记忆与联想，不删除已有记录",
+        privacyMode = toggle(privacy, "隐私模式", "暂停记忆、调频和联想，保留已有记录",
                 checked -> JianYinPreferences.setPrivacyModeEnabled(this, checked));
-        learning = toggle(privacy, "本机选词记忆", "仅在关闭隐私模式并开启此项后记录在本机",
-                checked -> JianYinPreferences.setLearningEnabled(this, checked));
+        learning = toggle(privacy, "本机选词记忆", "记住同一编码上次选中的词",
+                checked -> Learning.RECENT.setSelected(this, checked));
+        frequency = toggle(privacy, "自动调频", "仅在本机统计选词次数，常用词优先，次数相同则最近选的优先",
+                checked -> Learning.FREQUENCY.setSelected(this, checked));
         Button clear = button("清空本机记录并开启隐私模式", false);
         clear.setOnClickListener(view -> confirmClear());
         privacy.addView(clear, ui.below(12));
@@ -251,7 +261,7 @@ public class MainActivity extends Activity {
                 ? android.R.style.Theme_Material_Dialog_Alert : android.R.style.Theme_Material_Light_Dialog_Alert;
         new AlertDialog.Builder(this, dialogTheme)
                 .setTitle("清空本机记录？")
-                .setMessage("选词记忆将被永久删除，并重新开启隐私模式。")
+                .setMessage("将永久删除选词记忆和调频记录，关闭这两项功能并开启隐私模式。")
                 .setNegativeButton("取消", null)
                 .setPositiveButton("清空", (dialog, which) -> {
                     JianYinPreferences.clearLocalRecords(this);
@@ -277,6 +287,10 @@ public class MainActivity extends Activity {
         refreshStatus();
         refreshLayout();
         refreshSizes();
+        refreshSwitches();
+    }
+
+    private void refreshSwitches() {
         syncingSwitches = true;
         punctuation.setChecked(JianYinPreferences.usesEnglishPunctuation(this));
         haptic.setChecked(JianYinPreferences.isHapticEnabled(this));
@@ -284,9 +298,15 @@ public class MainActivity extends Activity {
         association.setChecked(JianYinPreferences.isAssociationEnabled(this));
         boolean privateModeEnabled = JianYinPreferences.isPrivacyModeEnabled(this);
         privacyMode.setChecked(privateModeEnabled);
-        learning.setChecked(JianYinPreferences.isLearningPreferenceEnabled(this));
-        learning.setEnabled(!privateModeEnabled);
+        refreshLearning(learning, Learning.RECENT, privateModeEnabled);
+        refreshLearning(frequency, Learning.FREQUENCY, privateModeEnabled);
         syncingSwitches = false;
+    }
+
+    private void refreshLearning(Switch toggle, Learning mode, boolean paused) {
+        toggle.setChecked(mode.selected(this));
+        toggle.setEnabled(!paused);
+        toggle.setAlpha(paused ? 0.45f : 1f);
     }
 
     private void refreshSizes() {
@@ -315,8 +335,7 @@ public class MainActivity extends Activity {
         addOption(layoutChoice, option);
     }
 
-    private void addTheme(LinearLayout skins, String theme) {
-        JianYinPreferences.Palette swatch = JianYinPreferences.paletteForTheme(theme);
+    private void addTheme(LinearLayout skins, JianYinPreferences.Palette swatch) {
         boolean selected = swatch == palette;
         Button option = button(swatch.label, selected);
         option.setSelected(selected);
@@ -326,7 +345,7 @@ public class MainActivity extends Activity {
         if (!selected) background.setStroke(ui.dp(1), swatch.special);
         option.setBackground(ui.ripple(background, swatch));
         option.setOnClickListener(view -> {
-            if (!selected) JianYinPreferences.setTheme(this, theme);
+            if (!selected) JianYinPreferences.setTheme(this, swatch);
         });
         addOption(skins, option);
     }

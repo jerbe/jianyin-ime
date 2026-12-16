@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public final class RimeDictionaryTest {
     private static final List<PinyinDictionary.Word> words = new ArrayList<>();
@@ -27,13 +28,22 @@ public final class RimeDictionaryTest {
         throw new AssertionError("Invalid pack accepted");
     }
 
-    private static void checkDownloadSizes() {
+    private static PinyinDictionary.Result extensions(String input, boolean nineKey) {
+        return PinyinDictionary.merge(input, nineKey, new PinyinDictionary.Result(input, Set.of()), words);
+    }
+
+    private static void checkDownloads() {
         for (DictionaryStore.Pack pack : DictionaryStore.Pack.values()) {
             if (!pack.filename().equals(pack.id + ".dict.yaml")) throw new AssertionError(pack);
             if (pack == DictionaryStore.Pack.LOCAL) {
                 if (!pack.sizeLabel.isEmpty()) throw new AssertionError("Local import has no download size");
                 continue;
             }
+            String repo = pack.source.repo.substring("https://github.com/".length());
+            String[] path = pack.source.path.split("/", 2);
+            String api = "https://api.github.com/repos/" + repo + "/contents/" + path[1] + pack.filename() + "?ref=" + path[0];
+            String raw = "https://raw.githubusercontent.com/" + repo + "/" + pack.source.path + pack.filename();
+            if (!pack.contentsUrl().equals(api) || !pack.downloadUrl().equals(raw)) throw new AssertionError(pack);
             if (!pack.sizeLabel.matches("约 [1-9][0-9]*(\\.[0-9])? (B|KiB|MiB)")) throw new AssertionError(pack);
             if (!pack.downloadProgress(1024, -1).equals("1 KiB / " + pack.sizeLabel)) throw new AssertionError(pack);
             if (!pack.downloadProgress(512, 1024).equals("512 B / 1 KiB")) throw new AssertionError(pack);
@@ -89,20 +99,36 @@ public final class RimeDictionaryTest {
     }
 
     public static void main(String[] args) throws IOException {
-        checkDownloadSizes();
+        checkDownloads();
         checkFiles();
         PinyinDictionary.load(DictionaryFixtures.load());
         read("duoyin", "绿茶杯\tlǜ chá bēi\t80\n女儿\tnǚ ér\t110\n", "duoyin");
         if (!words.get(0).pinyin.equals("lv'cha'bei") || !words.get(1).pinyin.equals("nv'er")) throw new AssertionError();
         for (String raw : List.of("lvchabei", "lv'cha'bei", "lvchab", "lcb", "58242234", "lv'242234", "522", "l'22")) {
-            List<String> merged = PinyinDictionary.merge(raw, raw.contains("2"), List.of(), words);
+            List<String> merged = extensions(raw, raw.contains("2")).choices;
             if (!merged.contains("绿茶杯")) throw new AssertionError("Missing extension " + raw);
         }
-        if (PinyinDictionary.merge("lvc'habei", false, List.of(), words).contains("绿茶杯")) throw new AssertionError();
-        if (PinyinDictionary.merge("j'22", true, List.of(), words).contains("绿茶杯")) throw new AssertionError();
+        if (extensions("lvc'habei", false).choices.contains("绿茶杯")) throw new AssertionError();
+        if (extensions("j'22", true).choices.contains("绿茶杯")) throw new AssertionError();
+        read("custom", "鸭梨山大\tya li shan da\t99\n", null);
+        for (String raw : List.of("9254742632", "ya'54742632", "yalishanda")) {
+            boolean nineKey = raw.endsWith("2");
+            var result = PinyinDictionary.merge(raw, nineKey, PinyinDictionary.lookup(raw, nineKey), words);
+            if (!result.spelling.equals("ya'li'shan'da") || !result.choices.get(0).equals("鸭梨山大")) {
+                throw new AssertionError(raw + " " + result.spelling + " " + result.choices);
+            }
+        }
+        if (!extensions("9254742632'", true).spelling.equals("ya'li'shan'da'")) throw new AssertionError();
+        if (!extensions("ylsd", false).spelling.equals("ylsd")) throw new AssertionError();
+        if (!extensions("925474", true).spelling.equals("925474")) throw new AssertionError();
         read("custom", "明湖\tming hu\t100\n你好\tni hao\t120\n", null);
-        List<String> base = PinyinDictionary.lookup("64", true).choices;
-        List<String> combined = PinyinDictionary.merge("64", true, base, words);
+        PinyinDictionary.Result base = PinyinDictionary.lookup("64", true);
+        var result = PinyinDictionary.merge("64", true, base, words);
+        if (!result.spelling.equals(base.spelling)) throw new AssertionError(result.spelling);
+        if (!result.spellingFor("明湖").equals("m'h") || !result.spellingFor("你好").equals("n'h")) {
+            throw new AssertionError("T9 spelling lost after merging dictionaries");
+        }
+        List<String> combined = result.choices;
         if (!combined.get(0).equals("你") || !combined.contains("明湖")
                 || combined.indexOf("你好") != 1 || combined.lastIndexOf("你好") != 1) throw new AssertionError(combined);
         String longHeader = "# dictionary metadata\n".repeat(8000) + "---\nname: base\nversion: 1\n...\n词典\tci dian\t120\n";

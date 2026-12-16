@@ -46,15 +46,32 @@ public final class DictionaryDownloadProvider extends ContentProvider {
         throw new FileNotFoundException("无效词库");
     }
 
+    private static HttpsURLConnection connect(String address, boolean contents) throws IOException {
+        HttpsURLConnection connection = (HttpsURLConnection) new URL(address).openConnection();
+        try {
+            connection.setInstanceFollowRedirects(false);
+            connection.setConnectTimeout(7000);
+            connection.setReadTimeout(20000);
+            connection.setUseCaches(false);
+            if (contents) {
+                connection.setRequestProperty("Accept", "application/vnd.github.raw+json");
+            }
+            if (connection.getResponseCode() != 200) throw new IOException();
+            return connection;
+        } catch (IOException | RuntimeException error) {
+            connection.disconnect();
+            throw error;
+        }
+    }
+
     private static void download(Pack pack, ParcelFileDescriptor destination) {
         HttpsURLConnection connection = null;
         try {
-            connection = (HttpsURLConnection) new URL(pack.downloadUrl()).openConnection();
-            connection.setInstanceFollowRedirects(false);
-            connection.setConnectTimeout(15000);
-            connection.setReadTimeout(20000);
-            connection.setUseCaches(false);
-            if (connection.getResponseCode() != 200) throw new IOException();
+            try {
+                connection = connect(pack.contentsUrl(), true);
+            } catch (IOException unavailable) {
+                connection = connect(pack.downloadUrl(), false);
+            }
             long size = connection.getContentLengthLong();
             if (size == 0 || size > MAX_BYTES) throw new IOException();
             DataOutputStream out = new DataOutputStream(new ParcelFileDescriptor.AutoCloseOutputStream(destination));
