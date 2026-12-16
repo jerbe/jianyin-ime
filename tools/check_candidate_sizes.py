@@ -28,10 +28,11 @@ def check_frame(frame, size, preview_top, keyboard_top):
     tile_top = next((row for row in rows if frame.getpixel((30, row)) == white), None)
     if tile_top is None:
         raise AssertionError('Expected the expanded candidate list')
-    tile_end = next((row for row in range(tile_top, 1326) if frame.getpixel((30, row)) != white), 1326)
+    tile_end = next(row for row in range(tile_top, 1424) if frame.getpixel((30, row)) != white)
+    tile_right = next(x for x in range(30, 720) if frame.getpixel((x, tile_top + 15)) != white)
     preview = ink(frame, (355 - size * 8, preview_top, 365 - size * 4, preview_top + 104))
     strip = ink(frame, (15, keyboard_top + 34, 38 + size * 4, tile_top - 4))
-    expanded = ink(frame, (100, tile_top, 266, tile_end))
+    expanded = ink(frame, (15, tile_top, tile_right - 2, tile_end))
     if preview[1] < size * 1.7 or min(strip[2], expanded[2]) < 2 or any(
             abs(actual - expected) > 1 for word in (strip, expanded)
             for actual, expected in zip(word[:2], preview[:2])):
@@ -83,8 +84,8 @@ def main():
     screen()
     adb('shell', f'input tap 112 {first_row}; input tap 41 {first_row}; input tap 358 1305; input tap 429 1305')
     field = screen().find('.//node[@class="android.widget.EditText"]')
-    if field is None or field.get('text') != 'wqvb':
-        raise AssertionError('Expected WQVB in the test field before expanding the candidates')
+    if field is None or field.get('text') != trial.get('text'):
+        raise AssertionError('Unconfirmed Wubi code changed the trial field')
     tap(670, keyboard_top + 62)
     adb('shell', 'input', 'swipe', '48', '840', '48', '360', '530')
     page = screen()
@@ -109,7 +110,7 @@ def main():
             check_frame(frame, size, preview_top, keyboard_top)
     finally:
         set_size(int(initial.get('candidate_text_size', 21)))
-    tap(355, 1365)
+    tap(653, 1365)
     adb('shell', 'input', 'keyevent', 'BACK')
     time.sleep(0.6)
     adb('shell', 'input', 'swipe', '400', '1340', '400', '160', '260')

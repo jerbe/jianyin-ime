@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -12,6 +13,7 @@ import java.util.Set;
 
 public final class PinyinDictionary {
     private static final int LIMIT = 48;
+    private static final int INITIALS_PREVIEW = 3;
     private static final int PREFIX_LENGTH = 4;
     private static final int BEAM_SIZE = 8;
     private static final String DIGITS = "22233344455566677778889999";
@@ -45,21 +47,16 @@ public final class PinyinDictionary {
         final Map<String, List<Word>> initials = new HashMap<>();
         final Map<String, List<Word>> prefixes = new HashMap<>();
         final Map<String, List<String>> continuations = new HashMap<>();
-        final List<String> syllables = new ArrayList<>();
-        final List<String> encodedSyllables = new ArrayList<>();
-        final Set<String> syllableSet = new LinkedHashSet<>();
+        final Map<String, List<String>> syllables = new HashMap<>();
+        int longestSyllable;
         int longest;
 
         final Map<String, List<String>> associations = new HashMap<>();
 
         void addSyllable(String syllable) {
-            if (syllableSet.add(syllable)) syllables.add(syllable);
-        }
-
-        void sortSyllables() {
-            syllables.sort(Comparator.comparingInt(String::length).reversed());
-            encodedSyllables.clear();
-            for (String syllable : syllables) encodedSyllables.add(encode(syllable));
+            List<String> values = syllables.computeIfAbsent(encode(syllable), key -> new ArrayList<>());
+            if (!values.contains(syllable)) values.add(syllable);
+            longestSyllable = Math.max(longestSyllable, syllable.length());
         }
 
         void add(Word word) {
@@ -69,7 +66,9 @@ public final class PinyinDictionary {
             put(words, key, word, Integer.MAX_VALUE);
             put(words, digits, word, 128);
             if (word.pinyin.contains("'")) {
-                put(initials, initialsOf(word.pinyin), word, LIMIT);
+                String abbreviation = initialsOf(word.pinyin, false);
+                put(initials, abbreviation, word, LIMIT);
+                put(initials, encode(abbreviation), word, LIMIT);
                 String start = word.text.substring(0, 1);
                 List<String> suffixes = continuations.computeIfAbsent(start, k -> new ArrayList<>(4));
                 if (suffixes.size() < 16) suffixes.add(word.text.substring(1));
@@ -95,12 +94,12 @@ public final class PinyinDictionary {
     static void load(BaseDictionary base) {
         Index next = new Index();
         for (BaseDictionary.Entry row : base.pinyin()) {
-            String key = row.code().replace(' ', '\'');
+            String key = row.code();
             next.add(new Word(key, row.word(), row.weight()));
             if (row.word().length() == 1) next.addSyllable(key);
         }
         next.associations.putAll(base.associations());
-        next.sortSyllables();
+        next.syllables.values().forEach(Collections::sort);
         active = next;
     }
 
@@ -108,12 +107,45 @@ public final class PinyinDictionary {
         List<String> result = new ArrayList<>();
         if (digits == null || digits.isEmpty()) return result;
         Index index = active;
-        for (int i = 0; i < index.syllables.size(); i++) {
-            String syllable = index.syllables.get(i);
-            String key = index.encodedSyllables.get(i);
-            if (digits.startsWith(key) || key.startsWith(digits)) result.add(syllable);
+        for (int i = Math.min(digits.length(), index.longestSyllable); i > 0; i--) {
+            List<String> options = index.syllables.get(digits.substring(0, i));
+            if (options != null) result.addAll(options);
         }
-        result.sort(Comparator.comparingInt(s -> (s.length() <= digits.length() ? -s.length() : s.length())));
+        return result;
+    }
+
+    static int firstSyllableLimit(String input) {
+        int stop = input.indexOf('\'');
+        return Math.min(stop < 0 ? input.length() : stop, 6);
+    }
+
+    static Map<String, String> singleCharacters(String input, boolean nineKey, List<Word> extra) {
+        Map<String, String> result = new LinkedHashMap<>();
+        Index index = active;
+        int limit = firstSyllableLimit(input);
+        if (limit == 0) return result;
+        String first = input.substring(0, limit);
+        boolean digits = nineKey && Character.isDigit(first.charAt(0));
+        boolean locked = nineKey && !digits;
+        for (int length = limit; length > 0; length--) {
+            String key = first.substring(0, length);
+            int next = length + (input.startsWith("'", length) ? 1 : 0);
+            String rest = input.substring(next);
+            for (Word word : index.words.getOrDefault(key, List.of())) {
+                if (word.text.codePointCount(0, word.text.length()) == 1) result.putIfAbsent(word.text, rest);
+            }
+            for (Word word : extra) {
+                if (word.letters.length() == length && word.text.codePointCount(0, word.text.length()) == 1
+                        && key.equals(digits ? encode(word.letters) : word.letters)) result.putIfAbsent(word.text, rest);
+            }
+            if (locked) break;
+        }
+        if (result.isEmpty()) {
+            String rest = input.substring(input.startsWith("'", 1) ? 2 : 1);
+            for (Word word : index.prefixes.getOrDefault(input.substring(0, 1), List.of())) {
+                if (word.text.codePointCount(0, word.text.length()) == 1) result.putIfAbsent(word.text, rest);
+            }
+        }
         return result;
     }
 
@@ -138,10 +170,58 @@ public final class PinyinDictionary {
             if (i != start && split[i] && !boundary) return false;
             char ch = raw.charAt(i);
             char letter = word.pinyin.charAt(offset);
-            if (ch != letter && (ch < '2' || ch > '9' || ch != DIGITS.charAt(letter - 'a'))) return false;
+            if (!matchesLetter(ch, letter)) return false;
             offset++;
         }
         return true;
+    }
+
+    private static boolean matchesLetter(char typed, char letter) {
+        return typed == letter || (typed >= '2' && typed <= '9' && typed == DIGITS.charAt(letter - 'a'));
+    }
+
+    static boolean allowInitials(String input, boolean nineKey) {
+        if (input.length() < 2 || input.endsWith("'")) return false;
+        if (!nineKey) return input.indexOf('\'') < 0;
+        for (int i = 1; i < input.length(); i++) {
+            if (Character.isLetter(input.charAt(i - 1)) && Character.isLetter(input.charAt(i))) return false;
+        }
+        return true;
+    }
+
+    private static boolean matchesInitials(Word word, String raw) {
+        int pos = 0;
+        for (int i = 0; i < word.pinyin.length(); i++) {
+            if (i > 0 && word.pinyin.charAt(i - 1) != '\'') continue;
+            if (pos == raw.length() || !matchesLetter(raw.charAt(pos++), word.pinyin.charAt(i))) return false;
+        }
+        return pos == raw.length();
+    }
+
+    private static String collectInitials(List<Word> words, String raw, Set<String> output) {
+        String first = null;
+        for (Word word : words) {
+            if (!matchesInitials(word, raw)) continue;
+            if (first == null) first = word.pinyin;
+            output.add(word.text);
+        }
+        return first;
+    }
+
+    private static Set<String> rankInitials(Set<String> full, Set<String> abbreviated, boolean nineKey) {
+        if (abbreviated.isEmpty()) return full;
+        if (full.isEmpty()) return abbreviated;
+        Set<String> result = new LinkedHashSet<>();
+        if (nineKey) {
+            result.add(full.iterator().next());
+            for (String word : abbreviated) {
+                result.add(word);
+                if (result.size() > INITIALS_PREVIEW) break;
+            }
+        }
+        result.addAll(full);
+        result.addAll(abbreviated);
+        return result;
     }
 
     private static final class Path {
@@ -237,18 +317,19 @@ public final class PinyinDictionary {
         Index index = active;
         boolean exact = index.words.getOrDefault(key, List.of()).stream()
                 .anyMatch(w -> matches(w, raw, split, 0, raw.length()));
-        boolean initials = !nineKey && input.equals(raw);
-        LinkedHashSet<String> result = new LinkedHashSet<>();
-        if (!base.isEmpty() && (exact || (initials && index.initials.containsKey(key)))) result.add(base.get(0));
+        boolean initials = allowInitials(input, nineKey);
+        Set<String> result = new LinkedHashSet<>(), abbreviated = new LinkedHashSet<>();
+        if (exact && !base.isEmpty()) result.add(base.get(0));
+        if (initials) collectInitials(index.initials.getOrDefault(key, List.of()), raw, abbreviated);
         List<Word> partial = new ArrayList<>();
         for (Word word : extra) {
             if (word.letters.length() >= raw.length() && matches(word, raw, split, 0, raw.length())) {
                 if (word.letters.length() == raw.length()) result.add(word.text);
                 else if (!split[raw.length()]) partial.add(word);
-            } else if (initials && initialsOf(word.pinyin).equals(key)) {
-                result.add(word.text);
             }
+            if (initials && matchesInitials(word, raw)) abbreviated.add(word.text);
         }
+        result = rankInitials(result, abbreviated, nineKey);
         if (!base.isEmpty()) result.add(base.get(0));
         partial.sort(Comparator.comparingInt((Word w) -> w.score).reversed());
         for (Word word : partial) {
@@ -259,10 +340,12 @@ public final class PinyinDictionary {
         return new ArrayList<>(result);
     }
 
-    private static String initialsOf(String code) {
+    private static String initialsOf(String code, boolean separated) {
         StringBuilder initials = new StringBuilder();
         for (int i = 0; i < code.length(); i++) {
-            if (i == 0 || code.charAt(i - 1) == '\'') initials.append(code.charAt(i));
+            if (i > 0 && code.charAt(i - 1) != '\'') continue;
+            if (separated && i > 0) initials.append('\'');
+            initials.append(code.charAt(i));
         }
         return initials.toString();
     }
@@ -297,14 +380,20 @@ public final class PinyinDictionary {
             if (!matches(word, raw, split, 0, raw.length())) continue;
             if (shown == null) shown = word.pinyin;
             choices.add(word.text);
-            if (digits && choices.size() == LIMIT) break;
         }
-        if (choices.size() >= LIMIT) return new Result(shown + suffix, choices);
-        if (!nineKey && typed.equals(raw)) {
-            for (Word word : index.initials.getOrDefault(key, List.of())) {
-                choices.add(word.text);
-                if (choices.size() == LIMIT) return new Result(shown == null ? raw : shown, choices);
-            }
+        int exactCount = choices.size();
+        List<Word> shortcuts = index.initials.get(key);
+        if (shortcuts != null && allowInitials(typed, nineKey)) {
+            Set<String> abbreviated = new LinkedHashSet<>();
+            String first = collectInitials(shortcuts, raw, abbreviated);
+            if (shown == null && nineKey && first != null) shown = initialsOf(first, true);
+            choices = rankInitials(choices, abbreviated, nineKey);
+        }
+        if (choices.size() >= LIMIT) {
+            Result result = new Result((shown == null ? raw : shown) + suffix, choices);
+            int keep = Math.max(LIMIT, exactCount + (nineKey ? INITIALS_PREVIEW : 0));
+            if (result.choices.size() > keep) result.choices.subList(keep, result.choices.size()).clear();
+            return result;
         }
         decoder.decode(key, raw, split);
         List<List<Path>> paths = decoder.paths;

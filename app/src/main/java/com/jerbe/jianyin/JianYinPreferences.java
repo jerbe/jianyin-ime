@@ -23,6 +23,7 @@ public final class JianYinPreferences {
 
     private static final String PREFERENCES_NAME = "jianyin_preferences";
     private static final String KEY_LAYOUT = "keyboard_layout";
+    private static final String KEY_ENGLISH_LAYOUT = "english_keyboard_layout";
     private static final String KEY_LANGUAGE = "chinese_mode";
     private static final String KEY_ENGLISH_PUNCTUATION = "english_punctuation_in_chinese";
     private static final String KEY_KEYBOARD_HEIGHT = "keyboard_height_dp";
@@ -65,11 +66,16 @@ public final class JianYinPreferences {
     }
 
     public static String getLayout(Context context) {
-        return preferences(context).getString(KEY_LAYOUT, LAYOUT_26);
+        return getLayout(context, isChinese(context));
+    }
+
+    public static String getLayout(Context context, boolean chinese) {
+        return preferences(context).getString(chinese ? KEY_LAYOUT : KEY_ENGLISH_LAYOUT, LAYOUT_26);
     }
 
     public static void setLayout(Context context, String layout, boolean chinese) {
-        preferences(context).edit().putString(KEY_LAYOUT, layout).putBoolean(KEY_LANGUAGE, chinese).apply();
+        preferences(context).edit().putString(chinese ? KEY_LAYOUT : KEY_ENGLISH_LAYOUT, layout)
+                .putBoolean(KEY_LANGUAGE, chinese).apply();
     }
 
     public static boolean isChinese(Context context) {

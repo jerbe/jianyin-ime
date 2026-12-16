@@ -10,6 +10,7 @@ import android.database.sqlite.SQLiteStatement;
 import android.net.Uri;
 import android.os.Process;
 import android.os.SystemClock;
+import android.provider.OpenableColumns;
 
 import com.jerbe.jianyin.download.DictionaryDownloadProvider;
 
@@ -92,7 +93,7 @@ public final class DictionaryStore {
             return formatSize(received) + (total.isEmpty() ? "" : " / " + total);
         }
 
-        public String filename() { return id + ".dict.yaml"; }
+        public String filename() { return id + RimeReader.SUFFIX; }
 
         public String downloadUrl() {
             if (source == Source.LOCAL) throw new IllegalStateException();
@@ -126,21 +127,32 @@ public final class DictionaryStore {
     }
 
     private DictionaryStore(Context context) {
-        temp = new File(context.getCacheDir(), "dictionary.pending");
+        temp = new File(context.getCacheDir(), "pending" + RimeReader.SUFFIX);
         resolver = context.getContentResolver();
         main = context.getMainExecutor();
-        helper = new SQLiteOpenHelper(context, DATABASE, null, 1) {
+        helper = new SQLiteOpenHelper(context, DATABASE, null, 2) {
+            @Override public void onConfigure(SQLiteDatabase db) {
+                if (db.getVersion() == 1) db.setCustomScalarFunction("t9digits", PinyinDictionary::encode);
+            }
+
             @Override public void onCreate(SQLiteDatabase db) {
                 db.execSQL("CREATE TABLE packs(id TEXT PRIMARY KEY, version TEXT, count INTEGER, hash TEXT, enabled INTEGER)");
-                db.execSQL("CREATE TABLE words(pack TEXT, word TEXT, code TEXT, letters TEXT, digits TEXT, initials TEXT, weight INTEGER)");
+                db.execSQL("CREATE TABLE words(pack TEXT, word TEXT, code TEXT, letters TEXT, digits TEXT, initials TEXT, weight INTEGER, initial_digits TEXT)");
                 for (String field : List.of("letters", "digits", "initials")) {
                     db.execSQL("CREATE INDEX by_" + field + " ON words(" + field + ",weight DESC)");
                 }
                 db.execSQL("CREATE INDEX by_pack ON words(pack)");
+                indexInitialDigits(db);
             }
 
             @Override public void onUpgrade(SQLiteDatabase db, int from, int to) {
-                throw new IllegalStateException("Unsupported dictionary schema");
+                db.execSQL("ALTER TABLE words ADD COLUMN initial_digits TEXT");
+                db.execSQL("UPDATE words SET initial_digits=t9digits(initials) WHERE initials<>''");
+                indexInitialDigits(db);
+            }
+
+            private void indexInitialDigits(SQLiteDatabase db) {
+                db.execSQL("CREATE INDEX by_initial_digits ON words(initial_digits,weight DESC) WHERE initial_digits IS NOT NULL");
             }
         };
         helper.setWriteAheadLoggingEnabled(true);
@@ -274,6 +286,14 @@ public final class DictionaryStore {
     }
 
     private String copy(Uri uri, Pack remote) throws IOException {
+        if (remote == null) {
+            try (Cursor file = resolver.query(uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+                if (file != null && file.moveToFirst()) {
+                    int column = file.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                    if (column >= 0 && !file.isNull(column)) RimeReader.checkFilename(file.getString(column));
+                }
+            }
+        }
         MessageDigest digest;
         try { digest = MessageDigest.getInstance("SHA-256"); }
         catch (NoSuchAlgorithmException impossible) { throw new AssertionError(impossible); }
@@ -324,7 +344,7 @@ public final class DictionaryStore {
             db.delete("words", "pack=?", new String[]{pack.id});
             db.delete("packs", "id=?", new String[]{pack.id});
             if (hash != null) {
-                try (SQLiteStatement insert = db.compileStatement("INSERT INTO words VALUES(?,?,?,?,?,?,?)")) {
+                try (SQLiteStatement insert = db.compileStatement("INSERT INTO words VALUES(?,?,?,?,?,?,?,?)")) {
                     insert.bindString(1, pack.id);
                     int[] count = {0};
                     RimeReader.Info info = RimeReader.read(new FileInputStream(temp), pack == Pack.LOCAL ? null : pack.id,
@@ -337,6 +357,8 @@ public final class DictionaryStore {
                                 insert.bindString(5, pack == Pack.WUBI86 ? "" : PinyinDictionary.encode(letters));
                                 insert.bindString(6, initials);
                                 insert.bindLong(7, weight);
+                                if (initials.isEmpty()) insert.bindNull(8);
+                                else insert.bindString(8, PinyinDictionary.encode(initials));
                                 insert.executeInsert();
                             });
                     db.execSQL("INSERT INTO packs VALUES(?,?,?,?,?)", new Object[]{pack.id, info.version(), info.count(), hash, enabled ? 1 : 0});
@@ -351,7 +373,7 @@ public final class DictionaryStore {
 
     void cancelSearch() { request.incrementAndGet(); }
 
-    void search(String input, boolean nineKey, boolean wubi, Consumer<List<PinyinDictionary.Word>> callback) {
+    void search(String input, boolean nineKey, boolean wubi, boolean singles, Consumer<List<PinyinDictionary.Word>> callback) {
         long token = request.incrementAndGet();
         if (input.isEmpty() || installed.isEmpty()) return;
         boolean enabled = false;
@@ -367,12 +389,23 @@ public final class DictionaryStore {
             String field = digits ? "digits" : "letters";
             List<PinyinDictionary.Word> matches = new ArrayList<>();
             try {
-                find(matches, field, key, false);
-                if (request.get() != token) return;
-                if (!wubi && !nineKey && raw.equals(input) && key.length() >= 2) find(matches, "initials", key, false);
-                if (request.get() != token) return;
-                if (wubi ? raw.length() < 4 : !input.endsWith("'") && key.length() >= 4) {
-                    find(matches, field, key, true);
+                if (singles) {
+                    String column = Character.isDigit(input.charAt(0)) ? "digits" : "letters";
+                    for (int n = PinyinDictionary.firstSyllableLimit(input); n > 0; n--) {
+                        if (request.get() != token) return;
+                        find(matches, column, input.substring(0, n), false);
+                        if (nineKey && column.equals("letters")) break;
+                    }
+                } else {
+                    find(matches, field, key, false);
+                    if (request.get() != token) return;
+                    if (!wubi && PinyinDictionary.allowInitials(input, nineKey)) {
+                        find(matches, digits ? "initial_digits" : "initials", key, false);
+                    }
+                    if (request.get() != token) return;
+                    if (wubi ? raw.length() < 4 : !input.endsWith("'") && key.length() >= 4) {
+                        find(matches, field, key, true);
+                    }
                 }
             } catch (RuntimeException error) {
                 return;

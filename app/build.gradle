@@ -57,8 +57,9 @@ tasks.register("verifyPrivacy") {
     inputs.files(privacySourceFiles, "src/main/AndroidManifest.xml", "src/main/res/xml/data_extraction_rules.xml", fileTree("src/main/assets"))
     doLast {
         def assets = fileTree("src/main/assets").files
-        if (assets != ([file("src/main/assets/base.yaml")] as Set)) {
-            throw new GradleException("Only the offline base.yaml dictionary may be bundled in assets.")
+        def bundled = ["base", "wubi86", "english", "association"].collect { file("src/main/assets/${it}.dict.yaml") } as Set
+        if (assets != bundled) {
+            throw new GradleException("Only the four built-in .dict.yaml files may be bundled in assets.")
         }
         checkManifestPrivacy(file("src/main/AndroidManifest.xml"))
         def extraction = new XmlSlurper(false, false).parse(file("src/main/res/xml/data_extraction_rules.xml"))
@@ -116,8 +117,8 @@ android {
         applicationId appPackage
         minSdk 33
         targetSdk 34
-        versionCode providers.gradleProperty("releaseVersionCode").getOrElse("104").toInteger()
-        versionName providers.gradleProperty("releaseVersion").getOrElse("0.1.4")
+        versionCode providers.gradleProperty("releaseVersionCode").getOrElse("105").toInteger()
+        versionName providers.gradleProperty("releaseVersion").getOrElse("0.1.5")
         resValue "string", "app_version", "v${versionName}"
     }
 

@@ -11,6 +11,7 @@ import tempfile
 
 
 APP_ID = "com.jerbe.jianyin"
+MAX_APK_BYTES = 1_000_000
 VERSION_PATTERN = r"(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]?)\.(0|[1-9][0-9]?)"
 
 
@@ -42,8 +43,16 @@ def prepare():
             output.write(f"{name}={value}\n")
 
 
+def check_size(apk):
+    size = apk.stat().st_size
+    if size > MAX_APK_BYTES:
+        raise ValueError(f"{apk.name} is {size:,} bytes, exceeding the {MAX_APK_BYTES:,}-byte limit")
+    print(f"{apk.name}: {size:,} / {MAX_APK_BYTES:,} bytes")
+
+
 def metadata():
-    data = json.loads(Path("app/build/outputs/apk/release/output-metadata.json").read_text())
+    directory = Path("app/build/outputs/apk/release")
+    data = json.loads((directory / "output-metadata.json").read_text())
     if data["applicationId"] != APP_ID or len(data["elements"]) != 1:
         raise ValueError("Expected a single universal JianYin APK")
     apk = data["elements"][0]
@@ -55,6 +64,7 @@ def metadata():
     unsigned = f"JianYin-ime-v{version}-release-unsigned.apk"
     if apk["outputFile"] != unsigned:
         raise ValueError("Unexpected unsigned APK filename")
+    check_size(directory / unsigned)
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:
         output.write(f"apk=JianYin-ime-v{version}.apk\nunsigned={unsigned}\n")
 
@@ -74,6 +84,7 @@ def latest_release(history):
 
 
 def check_hash(apk):
+    check_size(apk)
     expected = f"{hashlib.sha256(apk.read_bytes()).hexdigest()}  {apk.name}"
     if apk.with_suffix(".apk.sha256").read_text().strip() != expected:
         raise ValueError(f"APK checksum mismatch: {apk.name}")

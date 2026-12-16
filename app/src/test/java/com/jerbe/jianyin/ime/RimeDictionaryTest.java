@@ -29,6 +29,7 @@ public final class RimeDictionaryTest {
 
     private static void checkDownloadSizes() {
         for (DictionaryStore.Pack pack : DictionaryStore.Pack.values()) {
+            if (!pack.filename().equals(pack.id + ".dict.yaml")) throw new AssertionError(pack);
             if (pack == DictionaryStore.Pack.LOCAL) {
                 if (!pack.sizeLabel.isEmpty()) throw new AssertionError("Local import has no download size");
                 continue;
@@ -41,16 +42,69 @@ public final class RimeDictionaryTest {
         }
     }
 
+    private static void checkFiles() throws IOException {
+        RimeReader.checkFilename("custom.dict.yaml");
+        for (String invalid : List.of("custom.yaml", "fake.dict.yaml.txt", ".dict.yaml")) {
+            try {
+                RimeReader.checkFilename(invalid);
+                throw new AssertionError("Invalid dictionary suffix accepted");
+            } catch (IOException expected) {
+                if (!expected.getMessage().contains(".dict.yaml")) throw expected;
+            }
+        }
+        for (String[] pair : List.of(
+                new String[]{"base", "拼音\tpin yin"},
+                new String[]{"base", "拼音\tpin yin\t5\textra"},
+                new String[]{"base", "拼音\tpin yin\t2147483648"},
+                new String[]{"wubi86", "错\tzz\t8"},
+                new String[]{"english", "hello\tworld\t8"},
+                new String[]{"association", "天气\t  \t1"})) {
+            String data = "---\nname: " + pair[0] + "\nversion: 1\n...\n" + pair[1];
+            try {
+                RimeReader.read(new ByteArrayInputStream(data.getBytes(StandardCharsets.UTF_8)),
+                        pair[0], true, (word, code, letters, initials, weight) -> {});
+                throw new AssertionError("Invalid bundled entry " + pair[1]);
+            } catch (IOException expected) {
+                if (!expected.getMessage().contains(pair[0])) throw expected;
+            }
+        }
+        BaseDictionary sample = BaseDictionary.read(filename -> {
+            String name = filename.substring(0, filename.length() - ".dict.yaml".length());
+            String body = switch (filename) {
+                case "base.dict.yaml" -> "你好\tni hao\t90";
+                case "wubi86.dict.yaml" -> "您好\twqvb\t50\n你好\twqvb\t60";
+                case "english.dict.yaml" -> "help\thelp\t1\nhello\thello\t2";
+                case "association.dict.yaml" -> "晚上\t今天\t1\n天气\t今天\t2";
+                default -> throw new AssertionError(filename);
+            };
+            String data = "---\nname: " + name + "\nversion: 1\nsort: by_weight\n...\n" + body;
+            return new ByteArrayInputStream(data.getBytes(StandardCharsets.UTF_8));
+        });
+        if (!sample.pinyin().get(0).code().equals("ni'hao")
+                || !new WubiDictionary(sample).lookup("wqvb").equals(List.of("你好", "您好"))
+                || !new EnglishDictionary(sample).lookup("hel", false).equals(List.of("hel", "hello", "help"))
+                || !sample.associations().get("今天").equals(List.of("天气", "晚上"))) {
+            throw new AssertionError("Dictionary type or weight not respected");
+        }
+    }
+
     public static void main(String[] args) throws IOException {
         checkDownloadSizes();
-        PinyinDictionary.load(BaseDictionary.read(Files.newInputStream(Path.of("app/src/main/assets/base.yaml"))));
+        checkFiles();
+        PinyinDictionary.load(DictionaryFixtures.load());
         read("duoyin", "绿茶杯\tlǜ chá bēi\t80\n女儿\tnǚ ér\t110\n", "duoyin");
         if (!words.get(0).pinyin.equals("lv'cha'bei") || !words.get(1).pinyin.equals("nv'er")) throw new AssertionError();
-        for (String raw : List.of("lvchabei", "lv'cha'bei", "lvchab", "lcb", "58242234", "lv'242234")) {
+        for (String raw : List.of("lvchabei", "lv'cha'bei", "lvchab", "lcb", "58242234", "lv'242234", "522", "l'22")) {
             List<String> merged = PinyinDictionary.merge(raw, raw.contains("2"), List.of(), words);
             if (!merged.contains("绿茶杯")) throw new AssertionError("Missing extension " + raw);
         }
         if (PinyinDictionary.merge("lvc'habei", false, List.of(), words).contains("绿茶杯")) throw new AssertionError();
+        if (PinyinDictionary.merge("j'22", true, List.of(), words).contains("绿茶杯")) throw new AssertionError();
+        read("custom", "明湖\tming hu\t100\n你好\tni hao\t120\n", null);
+        List<String> base = PinyinDictionary.lookup("64", true).choices;
+        List<String> combined = PinyinDictionary.merge("64", true, base, words);
+        if (!combined.get(0).equals("你") || !combined.contains("明湖")
+                || combined.indexOf("你好") != 1 || combined.lastIndexOf("你好") != 1) throw new AssertionError(combined);
         String longHeader = "# dictionary metadata\n".repeat(8000) + "---\nname: base\nversion: 1\n...\n词典\tci dian\t120\n";
         var imported = RimeReader.read(new ByteArrayInputStream(longHeader.getBytes(StandardCharsets.UTF_8)),
                 "base", (word, code, letters, initials, weight) -> {

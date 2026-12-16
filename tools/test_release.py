@@ -63,9 +63,14 @@ class ReleaseChecksTest(unittest.TestCase):
         path.parent.mkdir(parents=True)
         apk = {"type": "SINGLE", "versionName": "0.1.2", "versionCode": 102,
                "outputFile": "JianYin-ime-v0.1.2-release-unsigned.apk"}
+        unsigned = path.parent / apk["outputFile"]
+        unsigned.write_bytes(b"unsigned")
         path.write_text(json.dumps({"applicationId": release.APP_ID, "elements": [apk]}))
         release.metadata()
         self.assertIn("apk=JianYin-ime-v0.1.2.apk", Path(os.environ["GITHUB_OUTPUT"]).read_text())
+        with patch.object(release, "MAX_APK_BYTES", 7):
+            with self.assertRaisesRegex(ValueError, "byte limit"):
+                release.metadata()
         os.environ["GITHUB_REF_NAME"] = "v0.1.3"
         with self.assertRaisesRegex(ValueError, "triggering tag"):
             release.metadata()
@@ -74,6 +79,16 @@ class ReleaseChecksTest(unittest.TestCase):
         path.write_text(json.dumps({"applicationId": release.APP_ID, "elements": [apk]}))
         with self.assertRaisesRegex(ValueError, "versionCode"):
             release.metadata()
+
+    def test_signed_apk_size_limit(self):
+        with self.apk.open("wb") as output:
+            output.truncate(1_000_000)
+        release.check_size(self.apk)
+        with self.apk.open("ab") as output:
+            output.write(b"x")
+        for check in (release.upgrade, release.publish):
+            with self.assertRaisesRegex(ValueError, "byte limit"):
+                check()
 
     def test_corrupt_artifact_is_rejected(self):
         self.apk.write_bytes(b"tampered")

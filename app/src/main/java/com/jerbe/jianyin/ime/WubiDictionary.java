@@ -1,7 +1,6 @@
 package com.jerbe.jianyin.ime;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -13,11 +12,11 @@ final class WubiDictionary {
     static final int MAX_CODE_LENGTH = 4;
     private final Map<String, Set<String>> entries = new LinkedHashMap<>();
     private final Set<String> exact;
+    private final Map<String, String> codes = new LinkedHashMap<>();
 
     WubiDictionary(BaseDictionary base) {
-        List<BaseDictionary.Entry> rows = new ArrayList<>(base.wubi());
-        rows.sort(Comparator.comparingInt(BaseDictionary.Entry::weight).reversed());
-        for (BaseDictionary.Entry row : rows) {
+        for (BaseDictionary.Entry row : base.wubi()) {
+            codes.putIfAbsent(row.word(), row.code());
             entries.computeIfAbsent(row.code(), k -> new LinkedHashSet<>()).add(row.word());
         }
         exact = Set.copyOf(entries.keySet());
@@ -28,6 +27,10 @@ final class WubiDictionary {
             }
         });
         prefixes.forEach((code, words) -> entries.computeIfAbsent(code, k -> new LinkedHashSet<>()).addAll(words));
+    }
+
+    String codeFor(String word) {
+        return codes.get(word);
     }
 
     List<String> lookup(String input) {

@@ -11,6 +11,11 @@ public class JianYinImeService extends InputMethodService {
     private static final String TAG = "JianYinIme";
     private KeyboardView keyboardView;
     private static WubiDictionary wubi;
+    private static EnglishDictionary english;
+
+    EnglishDictionary englishDictionary() {
+        return english;
+    }
 
     WubiDictionary wubiDictionary() {
         return wubi;
@@ -21,8 +26,9 @@ public class JianYinImeService extends InputMethodService {
         super.onCreate();
         if (wubi != null) return;
         try {
-            BaseDictionary base = BaseDictionary.read(getAssets().open(BaseDictionary.FILE));
+            BaseDictionary base = BaseDictionary.read(getAssets()::open);
             PinyinDictionary.load(base);
+            english = new EnglishDictionary(base);
             wubi = new WubiDictionary(base);
         } catch (IOException failure) {
             Log.w(TAG, "Base dictionary unavailable", failure);

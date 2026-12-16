@@ -1,14 +1,12 @@
 package com.jerbe.jianyin.ime;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 
 public final class WubiDictionaryTest {
     public static void main(String[] args) throws IOException {
-        Path asset = Path.of("app/src/main/assets/base.yaml");
-        WubiDictionary dictionary = new WubiDictionary(BaseDictionary.read(Files.newInputStream(asset)));
+        BaseDictionary base = DictionaryFixtures.load();
+        WubiDictionary dictionary = new WubiDictionary(base);
         String shortcuts = "工了以在有地一上不是中国同民为这我的要和产发人经主";
         for (int index = 0; index < shortcuts.length(); index++) {
             first(dictionary, String.valueOf((char) ('a' + index)), shortcuts.substring(index, index + 1));
@@ -28,6 +26,7 @@ public final class WubiDictionaryTest {
         if (!choices.subList(0, 2).equals(List.of("你好", "您好"))) throw new AssertionError(choices);
         choices.clear();
         first(dictionary, "wqvb", "你好");
+        if (!"wqvb".equals(dictionary.codeFor("你好"))) throw new AssertionError("reverse Wubi code");
         first(dictionary, "ytyt", "谢谢");
         first(dictionary, "bqtc", "隐私");
         List<PinyinDictionary.Word> external = List.of(
@@ -44,22 +43,12 @@ public final class WubiDictionaryTest {
             if (!dictionary.lookup(invalid).isEmpty()) throw new AssertionError(invalid);
         }
 
-        int rows = 0;
-        boolean active = false;
-        try (var reader = Files.newBufferedReader(asset)) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (line.equals("wubi: |")) { active = true; continue; }
-                if (!active || line.isBlank() || line.startsWith("#")) continue;
-                String[] columns = line.strip().split("\t", -1);
-                String code = columns[1];
-                if (!code.matches("[a-y]{1,4}") || columns.length != 3 || columns[0].isBlank()
-                        || !dictionary.lookup(code).contains(columns[0])) {
-                    throw new AssertionError("Invalid Wubi entry at " + code);
-                }
-                rows++;
+        for (BaseDictionary.Entry row : base.wubi()) {
+            if (!dictionary.lookup(row.code()).contains(row.word())) {
+                throw new AssertionError("Missing Wubi entry at " + row.code());
             }
         }
+        int rows = base.wubi().size();
         if (rows < 40) throw new AssertionError("Incomplete Wubi table");
         System.out.println("Wubi 86 checks passed for " + rows + " base rows");
     }

@@ -1,0 +1,10244 @@
+---
+name: base
+version: "3"
+sort: by_weight
+...
+啊	a	140
+阿	a	131
+唉	ai	122
+爱	ai	140
+哎	ai	131
+矮	ai	122
+艾	ai	113
+碍	ai	104
+安	an	140
+按	an	131
+案	an	122
+岸	an	113
+昂	ang	140
+奥	ao	140
+熬	ao	131
+把	ba	140
+吧	ba	131
+八	ba	122
+爸	ba	113
+巴	ba	104
+拔	ba	95
+白	bai	140
+百	bai	131
+摆	bai	122
+败	bai	113
+办	ban	140
+半	ban	131
+班	ban	122
+般	ban	113
+板	ban	104
+帮	bang	140
+棒	bang	131
+邦	bang	122
+包	bao	140
+报	bao	131
+保	bao	122
+宝	bao	113
+抱	bao	104
+被	bei	140
+北	bei	131
+倍	bei	122
+备	bei	113
+杯	bei	104
+本	ben	140
+笨	ben	131
+比	bi	140
+必	bi	131
+笔	bi	122
+币	bi	113
+闭	bi	104
+边	bian	140
+变	bian	131
+便	bian	122
+遍	bian	113
+编	bian	104
+表	biao	140
+标	biao	131
+别	bie	140
+憋	bie	131
+并	bing	140
+病	bing	131
+冰	bing	122
+饼	bing	113
+波	bo	140
+播	bo	131
+博	bo	122
+薄	bo	113
+不	bu	140
+部	bu	131
+步	bu	122
+布	bu	113
+补	bu	104
+才	cai	140
+菜	cai	131
+采	cai	122
+财	cai	113
+餐	can	140
+参	can	131
+残	can	122
+藏	cang	140
+仓	cang	131
+草	cao	140
+操	cao	131
+测	ce	140
+册	ce	131
+侧	ce	122
+曾	ceng	140
+层	ceng	131
+查	cha	140
+茶	cha	131
+差	cha	122
+插	cha	113
+察	cha	104
+拆	chai	140
+柴	chai	131
+产	chan	140
+缠	chan	131
+蝉	chan	122
+馋	chan	113
+常	chang	140
+长	chang	131
+场	chang	122
+唱	chang	113
+厂	chang	104
+超	chao	140
+朝	chao	131
+吵	chao	122
+炒	chao	113
+车	che	140
+彻	che	131
+陈	chen	140
+沉	chen	131
+晨	chen	122
+趁	chen	113
+成	cheng	140
+城	cheng	131
+程	cheng	122
+乘	cheng	113
+称	cheng	104
+吃	chi	140
+迟	chi	131
+持	chi	122
+尺	chi	113
+冲	chong	140
+重	chong	131
+虫	chong	122
+抽	chou	140
+愁	chou	131
+臭	chou	122
+出	chu	140
+处	chu	131
+初	chu	122
+除	chu	113
+楚	chu	104
+穿	chuan	140
+船	chuan	131
+传	chuan	122
+窗	chuang	140
+床	chuang	131
+创	chuang	122
+吹	chui	140
+垂	chui	131
+春	chun	140
+纯	chun	131
+唇	chun	122
+戳	chuo	140
+次	ci	140
+此	ci	131
+词	ci	122
+辞	ci	113
+从	cong	140
+聪	cong	131
+粗	cu	140
+促	cu	131
+窜	cuan	140
+催	cui	140
+脆	cui	131
+翠	cui	122
+村	cun	140
+存	cun	131
+错	cuo	140
+措	cuo	131
+搓	cuo	122
+大	da	140
+打	da	131
+答	da	122
+达	da	113
+带	dai	140
+代	dai	131
+待	dai	122
+戴	dai	113
+但	dan	140
+单	dan	131
+蛋	dan	122
+担	dan	113
+当	dang	140
+党	dang	131
+挡	dang	122
+到	dao	140
+道	dao	131
+倒	dao	122
+岛	dao	113
+的	de	180
+得	de	171
+地	de	162
+德	de	153
+等	deng	140
+灯	deng	131
+登	deng	122
+地	di	140
+第	di	131
+低	di	122
+底	di	113
+弟	di	104
+滴	di	95
+点	dian	140
+电	dian	131
+店	dian	122
+典	dian	113
+掉	diao	140
+调	diao	131
+雕	diao	122
+跌	die	140
+爹	die	131
+叠	die	122
+定	ding	140
+顶	ding	131
+订	ding	122
+丁	ding	113
+丢	diu	140
+东	dong	140
+动	dong	131
+懂	dong	122
+冬	dong	113
+都	dou	140
+斗	dou	131
+豆	dou	122
+抖	dou	113
+都	du	140
+度	du	131
+读	du	122
+独	du	113
+肚	du	104
+短	duan	140
+段	duan	131
+断	duan	122
+对	dui	140
+队	dui	131
+堆	dui	122
+顿	dun	140
+吨	dun	131
+蹲	dun	122
+多	duo	140
+躲	duo	131
+朵	duo	122
+饿	e	140
+额	e	131
+恶	e	122
+恩	en	140
+二	er	140
+而	er	131
+儿	er	122
+耳	er	113
+发	fa	140
+法	fa	131
+罚	fa	122
+反	fan	140
+饭	fan	131
+凡	fan	122
+烦	fan	113
+翻	fan	104
+方	fang	140
+放	fang	131
+房	fang	122
+防	fang	113
+非	fei	140
+飞	fei	131
+费	fei	122
+肥	fei	113
+分	fen	140
+份	fen	131
+粉	fen	122
+奋	fen	113
+风	feng	140
+封	feng	131
+峰	feng	122
+丰	feng	113
+佛	fo	140
+否	fou	140
+服	fu	140
+父	fu	131
+付	fu	122
+复	fu	113
+福	fu	104
+富	fu	95
+嘎	ga	140
+该	gai	140
+改	gai	131
+盖	gai	122
+干	gan	140
+感	gan	131
+敢	gan	122
+赶	gan	113
+刚	gang	140
+港	gang	131
+钢	gang	122
+高	gao	140
+搞	gao	131
+告	gao	122
+个	ge	140
+各	ge	131
+歌	ge	122
+哥	ge	113
+格	ge	104
+给	gei	140
+跟	gen	140
+根	gen	131
+更	geng	140
+耕	geng	131
+工	gong	140
+公	gong	131
+共	gong	122
+功	gong	113
+供	gong	104
+够	gou	140
+狗	gou	131
+购	gou	122
+构	gou	113
+古	gu	140
+故	gu	131
+顾	gu	122
+鼓	gu	113
+股	gu	104
+挂	gua	140
+瓜	gua	131
+刮	gua	122
+怪	guai	140
+乖	guai	131
+关	guan	140
+管	guan	131
+官	guan	122
+馆	guan	113
+惯	guan	104
+光	guang	140
+广	guang	131
+逛	guang	122
+贵	gui	140
+归	gui	131
+规	gui	122
+鬼	gui	113
+滚	gun	140
+国	guo	180
+过	guo	171
+果	guo	162
+锅	guo	153
+哈	ha	140
+还	hai	140
+海	hai	131
+害	hai	122
+孩	hai	113
+汉	han	140
+含	han	131
+寒	han	122
+喊	han	113
+行	hang	140
+航	hang	131
+巷	hang	122
+好	hao	180
+号	hao	171
+毫	hao	162
+浩	hao	153
+和	he	140
+喝	he	131
+合	he	122
+河	he	113
+何	he	104
+盒	he	95
+黑	hei	140
+很	hen	140
+狠	hen	131
+恨	hen	122
+横	heng	140
+恒	heng	131
+红	hong	140
+洪	hong	131
+宏	hong	122
+后	hou	140
+候	hou	131
+厚	hou	122
+喉	hou	113
+湖	hu	140
+户	hu	131
+护	hu	122
+呼	hu	113
+互	hu	104
+虎	hu	95
+话	hua	140
+花	hua	131
+化	hua	122
+画	hua	113
+华	hua	104
+坏	huai	140
+怀	huai	131
+还	huai	122
+换	huan	140
+欢	huan	131
+环	huan	122
+还	huan	113
+黄	huang	140
+皇	huang	131
+慌	huang	122
+会	hui	140
+回	hui	131
+灰	hui	122
+汇	hui	113
+慧	hui	104
+婚	hun	140
+混	hun	131
+魂	hun	122
+或	huo	140
+活	huo	131
+火	huo	122
+伙	huo	113
+获	huo	104
+机	ji	140
+几	ji	131
+及	ji	122
+记	ji	113
+级	ji	104
+急	ji	95
+鸡	ji	86
+家	jia	140
+加	jia	131
+价	jia	122
+假	jia	113
+架	jia	104
+见	jian	140
+间	jian	131
+件	jian	122
+建	jian	113
+简	jian	104
+键	jian	95
+肩	jian	86
+将	jiang	140
+讲	jiang	131
+江	jiang	122
+奖	jiang	113
+降	jiang	104
+叫	jiao	140
+教	jiao	131
+交	jiao	122
+脚	jiao	113
+角	jiao	104
+接	jie	140
+节	jie	131
+街	jie	122
+结	jie	113
+解	jie	104
+今	jin	140
+进	jin	131
+金	jin	122
+近	jin	113
+仅	jin	104
+紧	jin	95
+经	jing	140
+精	jing	131
+京	jing	122
+静	jing	113
+景	jing	104
+竟	jing	95
+窘	jiong	140
+就	jiu	140
+九	jiu	131
+久	jiu	122
+酒	jiu	113
+旧	jiu	104
+句	ju	140
+局	ju	131
+举	ju	122
+具	ju	113
+居	ju	104
+卷	juan	140
+捐	juan	131
+倦	juan	122
+觉	jue	140
+决	jue	131
+绝	jue	122
+角	jue	113
+军	jun	140
+均	jun	131
+君	jun	122
+卡	ka	140
+咖	ka	131
+开	kai	140
+凯	kai	131
+慨	kai	122
+看	kan	140
+刊	kan	131
+砍	kan	122
+康	kang	140
+抗	kang	131
+考	kao	140
+靠	kao	131
+烤	kao	122
+可	ke	140
+客	ke	131
+课	ke	122
+科	ke	113
+颗	ke	104
+肯	ken	140
+啃	ken	131
+坑	keng	140
+空	kong	140
+恐	kong	131
+孔	kong	122
+口	kou	140
+扣	kou	131
+寇	kou	122
+苦	ku	140
+哭	ku	131
+库	ku	122
+裤	ku	113
+夸	kua	140
+跨	kua	131
+快	kuai	140
+块	kuai	131
+会	kuai	122
+宽	kuan	140
+款	kuan	131
+狂	kuang	140
+况	kuang	131
+矿	kuang	122
+亏	kui	140
+愧	kui	131
+困	kun	140
+昆	kun	131
+阔	kuo	140
+扩	kuo	131
+啦	la	140
+拉	la	131
+辣	la	122
+来	lai	140
+赖	lai	131
+蓝	lan	140
+兰	lan	131
+懒	lan	122
+览	lan	113
+浪	lang	140
+狼	lang	131
+郎	lang	122
+老	lao	140
+劳	lao	131
+牢	lao	122
+姥	lao	113
+了	le	140
+乐	le	131
+累	lei	140
+类	lei	131
+泪	lei	122
+雷	lei	113
+冷	leng	140
+里	li	140
+理	li	131
+力	li	122
+李	li	113
+利	li	104
+立	li	95
+离	li	86
+俩	lia	140
+连	lian	140
+脸	lian	131
+联	lian	122
+练	lian	113
+恋	lian	104
+两	liang	140
+亮	liang	131
+量	liang	122
+凉	liang	113
+了	liao	140
+聊	liao	131
+料	liao	122
+廖	liao	113
+列	lie	140
+烈	lie	131
+裂	lie	122
+林	lin	140
+临	lin	131
+邻	lin	122
+零	ling	140
+领	ling	131
+另	ling	122
+灵	ling	113
+六	liu	140
+流	liu	131
+留	liu	122
+刘	liu	113
+龙	long	140
+隆	long	131
+楼	lou	140
+漏	lou	131
+露	lou	122
+路	lu	140
+陆	lu	131
+录	lu	122
+露	lu	113
+乱	luan	140
+论	lun	140
+轮	lun	131
+落	luo	140
+罗	luo	131
+洛	luo	122
+锣	luo	113
+吗	ma	140
+妈	ma	131
+马	ma	122
+麻	ma	113
+嘛	ma	104
+买	mai	140
+卖	mai	131
+麦	mai	122
+埋	mai	113
+慢	man	140
+满	man	131
+漫	man	122
+忙	mang	140
+茫	mang	131
+毛	mao	140
+猫	mao	131
+帽	mao	122
+冒	mao	113
+么	me	140
+吗	me	131
+没	mei	140
+每	mei	131
+美	mei	122
+妹	mei	113
+眉	mei	104
+们	men	140
+门	men	131
+闷	men	122
+梦	meng	140
+猛	meng	131
+蒙	meng	122
+米	mi	140
+迷	mi	131
+密	mi	122
+秘	mi	113
+面	mian	140
+免	mian	131
+棉	mian	122
+眠	mian	113
+秒	miao	140
+描	miao	131
+妙	miao	122
+灭	mie	140
+民	min	140
+敏	min	131
+闽	min	122
+明	ming	140
+名	ming	131
+命	ming	122
+鸣	ming	113
+谬	miu	140
+摸	mo	140
+默	mo	131
+莫	mo	122
+末	mo	113
+磨	mo	104
+某	mou	140
+谋	mou	131
+目	mu	140
+木	mu	131
+母	mu	122
+幕	mu	113
+那	na	140
+拿	na	131
+哪	na	122
+纳	na	113
+奶	nai	140
+耐	nai	131
+乃	nai	122
+南	nan	140
+难	nan	131
+男	nan	122
+囊	nang	140
+脑	nao	140
+闹	nao	131
+恼	nao	122
+呢	ne	140
+内	nei	140
+那	nei	131
+嫩	nen	140
+能	neng	140
+你	ni	180
+呢	ni	171
+泥	ni	162
+拟	ni	153
+逆	ni	144
+年	nian	140
+念	nian	131
+粘	nian	122
+娘	niang	140
+鸟	niao	140
+尿	niao	131
+捏	nie	140
+涅	nie	131
+您	nin	140
+宁	ning	140
+拧	ning	131
+牛	niu	140
+扭	niu	131
+农	nong	140
+弄	nong	131
+耨	nou	140
+怒	nu	140
+奴	nu	131
+暖	nuan	140
+虐	nue	140
+诺	nuo	140
+挪	nuo	131
+哦	o	140
+噢	o	131
+欧	ou	140
+偶	ou	131
+藕	ou	122
+怕	pa	140
+爬	pa	131
+趴	pa	122
+排	pai	140
+拍	pai	131
+派	pai	122
+盘	pan	140
+判	pan	131
+盼	pan	122
+旁	pang	140
+胖	pang	131
+跑	pao	140
+泡	pao	131
+炮	pao	122
+陪	pei	140
+配	pei	131
+培	pei	122
+喷	pen	140
+盆	pen	131
+朋	peng	140
+碰	peng	131
+捧	peng	122
+批	pi	140
+皮	pi	131
+屁	pi	122
+披	pi	113
+片	pian	140
+篇	pian	131
+骗	pian	122
+票	piao	140
+漂	piao	131
+撇	pie	140
+品	pin	140
+拼	pin	131
+贫	pin	122
+平	ping	140
+凭	ping	131
+瓶	ping	122
+评	ping	113
+破	po	140
+坡	po	131
+婆	po	122
+剖	pou	140
+普	pu	140
+铺	pu	131
+谱	pu	122
+扑	pu	113
+起	qi	140
+其	qi	131
+气	qi	122
+期	qi	113
+七	qi	104
+器	qi	95
+恰	qia	140
+前	qian	140
+钱	qian	131
+千	qian	122
+签	qian	113
+欠	qian	104
+强	qiang	140
+抢	qiang	131
+墙	qiang	122
+桥	qiao	140
+乔	qiao	131
+悄	qiao	122
+切	qie	140
+且	qie	131
+窃	qie	122
+亲	qin	140
+琴	qin	131
+勤	qin	122
+寝	qin	113
+请	qing	140
+情	qing	131
+清	qing	122
+轻	qing	113
+青	qing	104
+穷	qiong	140
+求	qiu	140
+秋	qiu	131
+球	qiu	122
+去	qu	140
+取	qu	131
+区	qu	122
+曲	qu	113
+趣	qu	104
+全	quan	140
+权	quan	131
+圈	quan	122
+券	quan	113
+却	que	140
+确	que	131
+缺	que	122
+群	qun	140
+裙	qun	131
+然	ran	140
+燃	ran	131
+让	rang	140
+嚷	rang	131
+绕	rao	140
+扰	rao	131
+热	re	140
+人	ren	140
+任	ren	131
+认	ren	122
+忍	ren	113
+仍	reng	140
+日	ri	140
+容	rong	140
+荣	rong	131
+融	rong	122
+肉	rou	140
+柔	rou	131
+如	ru	140
+入	ru	131
+汝	ru	122
+乳	ru	113
+软	ruan	140
+瑞	rui	140
+锐	rui	131
+润	run	140
+若	ruo	140
+弱	ruo	131
+撒	sa	140
+洒	sa	131
+赛	sai	140
+塞	sai	131
+三	san	140
+散	san	131
+伞	san	122
+桑	sang	140
+丧	sang	131
+扫	sao	140
+嫂	sao	131
+色	se	140
+涩	se	131
+森	sen	140
+僧	seng	140
+啥	sha	140
+杀	sha	131
+沙	sha	122
+傻	sha	113
+晒	shai	140
+筛	shai	131
+山	shan	140
+闪	shan	131
+删	shan	122
+善	shan	113
+上	shang	140
+商	shang	131
+伤	shang	122
+尚	shang	113
+少	shao	140
+烧	shao	131
+稍	shao	122
+社	she	140
+设	she	131
+舍	she	122
+谁	shei	140
+身	shen	140
+什	shen	131
+深	shen	122
+神	shen	113
+申	shen	104
+生	sheng	140
+声	sheng	131
+省	sheng	122
+胜	sheng	113
+圣	sheng	104
+是	shi	180
+时	shi	171
+事	shi	162
+十	shi	153
+世	shi	144
+市	shi	135
+使	shi	126
+式	shi	117
+识	shi	108
+手	shou	140
+收	shou	131
+受	shou	122
+首	shou	113
+守	shou	104
+书	shu	140
+数	shu	131
+树	shu	122
+熟	shu	113
+输	shu	104
+叔	shu	95
+刷	shua	140
+耍	shua	131
+帅	shuai	140
+摔	shuai	131
+栓	shuan	140
+双	shuang	140
+爽	shuang	131
+水	shui	140
+谁	shui	131
+睡	shui	122
+顺	shun	140
+瞬	shun	131
+说	shuo	140
+硕	shuo	131
+四	si	140
+思	si	131
+死	si	122
+私	si	113
+似	si	104
+送	song	140
+松	song	131
+宋	song	122
+搜	sou	140
+艘	sou	131
+素	su	140
+速	su	131
+诉	su	122
+苏	su	113
+算	suan	140
+酸	suan	131
+岁	sui	140
+随	sui	131
+虽	sui	122
+碎	sui	113
+孙	sun	140
+损	sun	131
+所	suo	140
+锁	suo	131
+索	suo	122
+他	ta	180
+她	ta	171
+它	ta	162
+塔	ta	153
+踏	ta	144
+太	tai	140
+台	tai	131
+态	tai	122
+抬	tai	113
+谈	tan	140
+弹	tan	131
+叹	tan	122
+堂	tang	140
+糖	tang	131
+汤	tang	122
+躺	tang	113
+套	tao	140
+逃	tao	131
+桃	tao	122
+讨	tao	113
+特	te	140
+疼	teng	140
+体	ti	140
+题	ti	131
+提	ti	122
+踢	ti	113
+天	tian	140
+田	tian	131
+甜	tian	122
+填	tian	113
+条	tiao	140
+调	tiao	131
+跳	tiao	122
+铁	tie	140
+贴	tie	131
+听	ting	140
+停	ting	131
+挺	ting	122
+厅	ting	113
+同	tong	140
+通	tong	131
+痛	tong	122
+童	tong	113
+头	tou	140
+投	tou	131
+偷	tou	122
+图	tu	140
+土	tu	131
+突	tu	122
+吐	tu	113
+团	tuan	140
+退	tui	140
+推	tui	131
+腿	tui	122
+吞	tun	140
+托	tuo	140
+脱	tuo	131
+拖	tuo	122
+妥	tuo	113
+哇	wa	140
+挖	wa	131
+外	wai	140
+歪	wai	131
+完	wan	140
+万	wan	131
+晚	wan	122
+玩	wan	113
+碗	wan	104
+王	wang	140
+望	wang	131
+网	wang	122
+忘	wang	113
+往	wang	104
+为	wei	140
+位	wei	131
+未	wei	122
+味	wei	113
+伟	wei	104
+喂	wei	95
+问	wen	140
+文	wen	131
+闻	wen	122
+温	wen	113
+翁	weng	140
+我	wo	180
+握	wo	171
+窝	wo	162
+卧	wo	153
+五	wu	140
+物	wu	131
+无	wu	122
+务	wu	113
+午	wu	104
+屋	wu	95
+西	xi	140
+系	xi	131
+喜	xi	122
+戏	xi	113
+习	xi	104
+细	xi	95
+下	xia	140
+夏	xia	131
+吓	xia	122
+虾	xia	113
+先	xian	140
+现	xian	131
+线	xian	122
+鲜	xian	113
+县	xian	104
+闲	xian	95
+咸	xian	86
+想	xiang	140
+向	xiang	131
+象	xiang	122
+香	xiang	113
+像	xiang	104
+小	xiao	140
+笑	xiao	131
+校	xiao	122
+消	xiao	113
+晓	xiao	104
+些	xie	140
+写	xie	131
+谢	xie	122
+鞋	xie	113
+血	xie	104
+新	xin	140
+心	xin	131
+信	xin	122
+辛	xin	113
+行	xing	140
+性	xing	131
+星	xing	122
+形	xing	113
+兴	xing	104
+醒	xing	95
+兄	xiong	140
+熊	xiong	131
+胸	xiong	122
+修	xiu	140
+休	xiu	131
+秀	xiu	122
+需	xu	140
+许	xu	131
+续	xu	122
+须	xu	113
+徐	xu	104
+选	xuan	140
+宣	xuan	131
+悬	xuan	122
+学	xue	140
+雪	xue	131
+血	xue	122
+寻	xun	140
+训	xun	131
+讯	xun	122
+迅	xun	113
+呀	ya	140
+压	ya	131
+牙	ya	122
+亚	ya	113
+眼	yan	140
+言	yan	131
+研	yan	122
+严	yan	113
+演	yan	104
+烟	yan	95
+样	yang	140
+阳	yang	131
+养	yang	122
+洋	yang	113
+羊	yang	104
+要	yao	140
+药	yao	131
+摇	yao	122
+咬	yao	113
+邀	yao	104
+也	ye	140
+业	ye	131
+夜	ye	122
+叶	ye	113
+页	ye	104
+一	yi	140
+以	yi	131
+已	yi	122
+意	yi	113
+衣	yi	104
+医	yi	95
+易	yi	86
+义	yi	77
+因	yin	140
+音	yin	131
+引	yin	122
+银	yin	113
+印	yin	104
+应	ying	140
+影	ying	131
+英	ying	122
+赢	ying	113
+硬	ying	104
+哟	yo	140
+用	yong	140
+永	yong	131
+勇	yong	122
+拥	yong	113
+有	you	180
+又	you	171
+友	you	162
+由	you	153
+右	you	144
+油	you	135
+与	yu	140
+于	yu	131
+语	yu	122
+雨	yu	113
+鱼	yu	104
+余	yu	95
+遇	yu	86
+元	yuan	140
+远	yuan	131
+原	yuan	122
+院	yuan	113
+愿	yuan	104
+圆	yuan	95
+月	yue	140
+越	yue	131
+约	yue	122
+阅	yue	113
+乐	yue	104
+云	yun	140
+运	yun	131
+允	yun	122
+晕	yun	113
+杂	za	140
+砸	za	131
+在	zai	140
+再	zai	131
+载	zai	122
+灾	zai	113
+咱	zan	140
+暂	zan	131
+赞	zan	122
+脏	zang	140
+早	zao	140
+造	zao	131
+遭	zao	122
+则	ze	140
+责	ze	131
+择	ze	122
+贼	zei	140
+怎	zen	140
+增	zeng	140
+曾	zeng	131
+扎	zha	140
+查	zha	131
+炸	zha	122
+渣	zha	113
+摘	zhai	140
+窄	zhai	131
+债	zhai	122
+站	zhan	140
+战	zhan	131
+展	zhan	122
+占	zhan	113
+张	zhang	140
+长	zhang	131
+章	zhang	122
+掌	zhang	113
+涨	zhang	104
+找	zhao	140
+照	zhao	131
+招	zhao	122
+赵	zhao	113
+这	zhe	140
+着	zhe	131
+者	zhe	122
+折	zhe	113
+这	zhei	140
+真	zhen	140
+针	zhen	131
+镇	zhen	122
+阵	zhen	113
+正	zheng	140
+整	zheng	131
+证	zheng	122
+争	zheng	113
+郑	zheng	104
+只	zhi	140
+知	zhi	131
+之	zhi	122
+直	zhi	113
+指	zhi	104
+纸	zhi	95
+止	zhi	86
+中	zhong	180
+种	zhong	171
+重	zhong	162
+众	zhong	153
+终	zhong	144
+钟	zhong	135
+周	zhou	140
+州	zhou	131
+洲	zhou	122
+轴	zhou	113
+住	zhu	140
+主	zhu	131
+注	zhu	122
+猪	zhu	113
+竹	zhu	104
+抓	zhua	140
+拽	zhuai	140
+转	zhuan	140
+专	zhuan	131
+赚	zhuan	122
+装	zhuang	140
+状	zhuang	131
+庄	zhuang	122
+撞	zhuang	113
+追	zhui	140
+坠	zhui	131
+准	zhun	140
+桌	zhuo	140
+着	zhuo	131
+捉	zhuo	122
+卓	zhuo	113
+字	zi	140
+子	zi	131
+自	zi	122
+紫	zi	113
+资	zi	104
+总	zong	140
+宗	zong	131
+棕	zong	122
+走	zou	140
+奏	zou	131
+组	zu	140
+足	zu	131
+族	zu	122
+租	zu	113
+钻	zuan	140
+最	zui	140
+嘴	zui	131
+罪	zui	122
+尊	zun	140
+做	zuo	140
+作	zuo	131
+坐	zuo	122
+左	zuo	113
+座	zuo	104
+你好	ni hao	180
+你好世界	ni hao shi jie	140
+女	nv	140
+绿	lv	140
+旅	lv	131
+率	lv	122
+吕	lv	113
+律	lv	104
+虐	nve	140
+略	lve	140
+学习	xue xi	140
+输入	shu ru	140
+简隐	jian yin	140
+简隐输入法	jian yin shu ru fa	140
+中国人	zhong guo ren	140
+西安	xi an	140
+很好	hen hao	140
+怎么样	zen me yang	140
+等等	deng deng	140
+中华人民共和国	zhong hua ren min gong he guo	140
+我好	wo hao	140
+我们	wo men	180
+你们	ni men	140
+他们	ta men	140
+她们	ta men	131
+它们	ta men	122
+中国	zhong guo	140
+中文	zhong wen	140
+汉语	han yu	140
+拼音	pin yin	140
+英文	ying wen	140
+键盘	jian pan	140
+手机	shou ji	140
+电脑	dian nao	140
+时间	shi jian	140
+今天	jin tian	140
+昨天	zuo tian	140
+明天	ming tian	140
+现在	xian zai	140
+早上	zao shang	140
+早上好	zao shang hao	140
+晚上	wan shang	140
+晚安	wan an	140
+谢谢	xie xie	140
+不谢	bu xie	140
+再见	zai jian	140
+早安	zao an	140
+请问	qing wen	140
+清楚	qing chu	140
+可以	ke yi	140
+不可以	bu ke yi	140
+没有	mei you	140
+好的	hao de	140
+好得	hao de	131
+好吗	hao ma	140
+号码	hao ma	131
+什么	shen me	140
+什么时候	shen me shi hou	140
+什么意思	shen me yi si	140
+什么样	shen me yang	140
+怎么办	zen me ban	140
+怎么	zen me	140
+为什么	wei shen me	140
+这里	zhe li	140
+那里	na li	140
+这个	zhe ge	140
+那个	na ge	140
+一个	yi ge	140
+两个	liang ge	140
+多少	duo shao	140
+多久	duo jiu	140
+多大	duo da	140
+我爱你	wo ai ni	140
+我爱	wo ai	140
+爱我	ai wo	140
+喜欢	xi huan	140
+不要	bu yao	140
+没事	mei shi	140
+美食	mei shi	131
+放心	fang xin	140
+开心	kai xin	140
+高兴	gao xing	140
+男朋友	nan peng you	140
+女朋友	nv peng you	140
+朋友	peng you	140
+家庭	jia ting	140
+工作	gong zuo	140
+学校	xue xiao	140
+老师	lao shi	140
+学生	xue sheng	140
+世界	shi jie	140
+生活	sheng huo	140
+名字	ming zi	140
+姓名	xing ming	140
+身份证	shen fen zheng	140
+地址	di zhi	140
+电话	dian hua	140
+微信	wei xin	140
+消息	xiao xi	140
+发送	fa song	140
+收到	shou dao	140
+帮助	bang zhu	140
+问题	wen ti	140
+答案	da an	140
+安全	an quan	140
+公司	gong si	140
+开发	kai fa	140
+应用	ying yong	140
+软件	ruan jian	140
+网络	wang luo	140
+数据	shu ju	140
+文件	wen jian	140
+图片	tu pian	140
+电影	dian ying	140
+水果	shui guo	140
+苹果	ping guo	140
+香蕉	xiang jiao	140
+吃饭	chi fan	140
+睡觉	shui jiao	140
+起床	qi chuang	140
+去哪儿	qu na er	140
+出来	chu lai	140
+进来	jin lai	140
+回家	hui jia	140
+出发	chu fa	140
+开车	kai che	140
+坐车	zuo che	140
+车票	che piao	140
+地铁	di tie	140
+公交	gong jiao	140
+飞机	fei ji	140
+高铁	gao tie	140
+上海	shang hai	140
+北京	bei jing	140
+广州	guang zhou	140
+深圳	shen zhen	140
+杭州	hang zhou	140
+南昌	nan chang	140
+张三	zhang san	140
+李四	li si	140
+王五	wang wu	140
+语音	yu yin	140
+输入法	shu ru fa	140
+简洁	jian jie	140
+轻量	qing liang	140
+标点	biao dian	140
+问号	wen hao	140
+感谢	gan xie	140
+专业	zhuan ye	140
+文字	wen zi	140
+语言	yu yan	140
+声音	sheng yin	140
+天气	tian qi	140
+星期	xing qi	140
+周末	zhou mo	140
+米饭	mi fan	140
+咖啡	ka fei	140
+牛奶	niu nai	140
+今天天气	jin tian tian qi	140
+今天天气很好	jin tian tian qi hen hao	140
+今天很好	jin tian hen hao	140
+天气很好	tian qi hen hao	140
+今天早上	jin tian zao shang	140
+今天晚上	jin tian wan shang	140
+你在干吗	ni zai gan ma	140
+你好吗	ni hao ma	140
+我想	wo xiang	140
+我像	wo xiang	131
+我想你	wo xiang ni	140
+我想要	wo xiang yao	140
+我想去	wo xiang qu	140
+我喜欢	wo xi huan	140
+我觉得	wo jue de	140
+我知道	wo zhi dao	140
+我在这里	wo zai zhe li	140
+我要回去	wo yao hui qu	140
+我要学习	wo yao xue xi	140
+我们今天	wo men jin tian	140
+我们一起	wo men yi qi	140
+我们去	wo men qu	140
+今天去	jin tian qu	140
+可以一起	ke yi yi qi	140
+可以吗	ke yi ma	140
+可以不可以	ke yi bu ke yi	140
+能不能	neng bu neng	140
+好不好	hao bu hao	140
+没问题	mei wen ti	140
+不错	bu cuo	140
+不想	bu xiang	140
+不知道	bu zhi dao	140
+现在好吗	xian zai hao ma	140
+想要	xiang yao	140
+想去	xiang qu	140
+想看	xiang kan	140
+下载这里	xia zai zhe li	140
+昨天晚上	zuo tian wan shang	140
+明天早上见	ming tian zao shang jian	140
+工作开心	gong zuo kai xin	140
+学习进步	xue xi jin bu	140
+生活愉快	sheng huo yu kuai	140
+谢谢你	xie xie ni	140
+再见了	zai jian le	140
+再讲	zai jiang	140
+这个好吃	zhe ge hao chi	140
+今天很忙	jin tian hen mang	140
+今天很累	jin tian hen lei	140
+今天很开心	jin tian hen kai xin	140
+今天有空	jin tian you kong	140
+天气不好	tian qi bu hao	140
+天气不好吗	tian qi bu hao ma	140
+大家好	da jia hao	140
+开心就好	kai xin jiu hao	140
+你好呀	ni hao ya	140
+你好啊	ni hao a	140
+多抱抱	duo bao bao	140
+宝宝	bao bao	140
+抱抱	bao bao	131
+请帮忙	qing bang mang	140
+请等一下	qing deng yi xia	140
+等一下	deng yi xia	140
+忙完了	mang wan le	140
+我们在这里	wo men zai zhe li	140
+拿去吧	na qu ba	140
+来问我	lai wen wo	140
+说话	shuo hua	140
+看见	kan jian	140
+吃饭了吗	chi fan le ma	140
+吃饭了没有	chi fan le mei you	140
+现在去	xian zai qu	140
+现在回家	xian zai hui jia	140
+今天学习	jin tian xue xi	140
+明天见	ming tian jian	140
+你有空吗	ni you kong ma	140
+我在忙	wo zai mang	140
+谢谢你们	xie xie ni men	140
+收到了	shou dao le	140
+计算机	ji suan ji	140
+长江大桥	chang jiang da qiao	140
+神秘	shen mi	115
+银行	yin hang	140
+重庆	chong qing	140
+长安街	chang an jie	140
+音乐	yin yue	140
+女儿	nv er	140
+寂	ji	70
+蓟	ji	60
+词库	ci ku	140
+输入法词库	shu ru fa ci ku	140
+隐私	yin si	140
+隐私模式	yin si mo shi	140
+更新	geng xin	140
+我也不知道	wo ye bu zhi dao	140
+你什么时候回来	ni shen me shi hou hui lai	140
+今天晚上吃什么	jin tian wan shang chi shen me	140
+你现在在哪里	ni xian zai zai na li	140
+界	jie	87
+隐	yin	87
+昨	zuo	87
+码	ma	87
+食	shi	87
+庭	ting	87
+师	shi	87
+姓	xing	87
+址	zhi	87
+微	wei	87
+息	xi	87
+助	zhu	87
+司	si	87
+络	luo	87
+据	ju	87
+苹	ping	87
+蕉	jiao	87
+觉	jiao	87
+圳	zhen	87
+杭	hang	87
+昌	chang	87
+洁	jie	87
+啡	fei	87
+愉	yu	87
+计	ji	87
+庆	qing	87
+模	mo	87
+始	shi	87
+束	shu	87
+恭	gong	87
+递	di	87
+议	yi	87
+邮	you	87
+箱	xiang	87
+验	yan	87
+置	zhi	87
+版	ban	87
+导	dao	87
+基	ji	87
+础	chu	87
+宫	gong	87
+试	shi	87
+询	xun	87
+启	qi	87
+支	zhi	87
+统	tong	87
+屏	ping	87
+辑	ji	87
+制	zhi	87
+粘	zhan	87
+剪	jian	87
+繁	fan	87
+下午	xia wu	138
+中午	zhong wu	138
+上午	shang wu	138
+晚上好	wan shang hao	138
+今天下午	jin tian xia wu	138
+明天上午	ming tian shang wu	138
+明天晚上	ming tian wan shang	138
+昨天早上	zuo tian zao shang	138
+前天	qian tian	138
+后天	hou tian	138
+半小时	ban xiao shi	138
+小时	xiao shi	138
+分钟	fen zhong	138
+一会儿	yi hui er	138
+等一会儿	deng yi hui er	138
+马上到	ma shang dao	138
+快到了	kuai dao le	138
+我到了	wo dao le	138
+我马上到	wo ma shang dao	138
+我回来了	wo hui lai le	138
+我到家了	wo dao jia le	138
+路上	lu shang	138
+在路上	zai lu shang	138
+回来了	hui lai le	138
+你在哪里	ni zai na li	138
+在哪里	zai na li	138
+在哪里见面	zai na li jian mian	138
+什么时候回来	shen me shi hou hui lai	138
+几点	ji dian	138
+几点钟	ji dian zhong	138
+几点见	ji dian jian	138
+见面	jian mian	138
+有空	you kong	138
+有时间吗	you shi jian ma	138
+没时间	mei shi jian	138
+来得及	lai de ji	138
+等我一下	deng wo yi xia	138
+稍等	shao deng	138
+稍等一下	shao deng yi xia	138
+好久不见	hao jiu bu jian	138
+您好	nin hao	138
+不客气	bu ke qi	138
+不用谢	bu yong xie	138
+对不起	dui bu qi	138
+没关系	mei guan xi	138
+不好意思	bu hao yi si	138
+麻烦你了	ma fan ni le	138
+辛苦了	xin ku le	138
+谢谢大家	xie xie da jia	138
+没事的	mei shi de	138
+没什么	mei shen me	138
+知道了	zhi dao le	138
+明白了	ming bai le	138
+我也是	wo ye shi	138
+我也想	wo ye xiang	138
+当然可以	dang ran ke yi	138
+没办法	mei ban fa	138
+怎么办呢	zen me ban ne	138
+怎么回事	zen me hui shi	138
+为什么呢	wei shen me ne	138
+真的吗	zhen de ma	138
+你觉得呢	ni jue de ne	138
+还有	hai you	138
+然后	ran hou	138
+如果	ru guo	138
+因为	yin wei	138
+所以	suo yi	138
+但是	dan shi	138
+应该	ying gai	138
+可能	ke neng	138
+已经	yi jing	138
+正在	zheng zai	138
+准备	zhun bei	138
+一起	yi qi	138
+开始	kai shi	138
+结束	jie shu	138
+事情	shi qing	138
+下次	xia ci	138
+上次	shang ci	138
+最近	zui jin	138
+需要	xu yao	138
+发现	fa xian	138
+感觉	gan jue	138
+非常	fei chang	138
+重要	zhong yao	138
+注意安全	zhu yi an quan	138
+一路平安	yi lu ping an	138
+生日快乐	sheng ri kuai le	138
+新年快乐	xin nian kuai le	138
+恭喜	gong xi	138
+快乐	kuai le	138
+吃什么	chi shen me	138
+想吃什么	xiang chi shen me	138
+晚饭	wan fan	138
+午饭	wu fan	138
+早饭	zao fan	138
+外卖	wai mai	138
+餐厅	can ting	138
+快递	kuai di	138
+上班	shang ban	138
+下班	xia ban	138
+下班了	xia ban le	138
+开会	kai hui	138
+会议	hui yi	138
+安排	an pai	138
+通知	tong zhi	138
+联系	lian xi	138
+回复	hui fu	138
+打电话	da dian hua	138
+电话号码	dian hua hao ma	138
+手机号码	shou ji hao ma	138
+邮箱	you xiang	138
+验证码	yan zheng ma	138
+密码	mi ma	138
+设置	she zhi	138
+工具	gong ju	138
+版本	ban ben	138
+用户	yong hu	138
+保存	bao cun	138
+下载	xia zai	138
+上传	shang chuan	138
+导入	dao ru	138
+导出	dao chu	138
+安装	an zhuang	138
+本地	ben di	138
+离线	li xian	138
+词典	ci dian	138
+基础词典	ji chu ci dian	138
+基础词库	ji chu ci ku	138
+五笔	wu bi	138
+九宫格	jiu gong ge	138
+候选词	hou xuan ci	138
+日常	ri chang	138
+测试	ce shi	138
+查询	cha xun	138
+内容	nei rong	138
+删除	shan chu	138
+选择	xuan ze	138
+确认	que ren	138
+取消	qu xiao	138
+关闭	guan bi	138
+开启	kai qi	138
+打开	da kai	138
+使用	shi yong	138
+支持	zhi chi	138
+系统	xi tong	138
+屏幕	ping mu	138
+大小	da xiao	138
+快速	kuai su	138
+编辑	bian ji	138
+复制	fu zhi	138
+粘贴	zhan tie	138
+剪贴板	jian tie ban	138
+常用语	chang yong yu	138
+简体	jian ti	138
+繁体	fan ti	138
+保护隐私	bao hu yin si	138
+隐私保护	yin si bao hu	138
+拜	bai	107
+猜	cai	109
+尬	ga	100
+尴	gan	96
+姑	gu	99
+积	ji	100
+极	ji	109
+姐	jie	119
+偏	pian	110
+爷	ye	117
+爸爸	ba ba	145
+拜拜	bai bai	137
+常常	chang chang	138
+猜猜	cai cai	131
+弟弟	di di	138
+多多	duo duo	136
+方法	fang fa	140
+反复	fan fu	137
+分发	fen fa	132
+哥哥	ge ge	158
+刚刚	gang gang	156
+广告	guang gao	151
+各个	ge ge	146
+尴尬	gan ga	145
+公共	gong gong	143
+更改	geng gai	141
+逛逛	guang guang	139
+狗狗	gou gou	137
+过关	guo guan	135
+光顾	guang gu	132
+格格	ge ge	128
+姑姑	gu gu	127
+哈哈	ha ha	139
+好好	hao hao	139
+姐姐	jie jie	148
+解决	jie jue	141
+积极	ji ji	134
+看看	kan kan	150
+快快	kuai kuai	130
+聊聊	liao liao	140
+来了	lai le	139
+妈妈	ma ma	147
+妹妹	mei mei	144
+慢慢	man man	138
+明明	ming ming	133
+奶奶	nai nai	139
+年年	nian nian	132
+偏偏	pian pian	136
+泡泡	pao pao	131
+请求	qing qiu	139
+亲亲	qin qin	135
+悄悄	qiao qiao	131
+人人	ren ren	139
+仍然	reng ran	137
+试试	shi shi	145
+说说	shuo shuo	140
+稍稍	shao shao	133
+天天	tian tian	144
+听听	ting ting	138
+问问	wen wen	139
+往往	wang wang	137
+想想	xiang xiang	139
+笑笑	xiao xiao	132
+爷爷	ye ye	142
+一样	yi yang	140
+原因	yuan yin	139
+真正	zhen zheng	139
+找找	zhao zhao	136
+哀	ai	95
+挨	ai	95
+癌	ai	95
+暗	an	95
+俺	an	95
+庵	an	95
+澳	ao	105
+傲	ao	95
+凹	ao	95
+敖	ao	95
+袄	ao	95
+罢	ba	95
+叭	ba	95
+霸	ba	95
+柏	bai	95
+伴	ban	105
+傍	bang	105
+绑	bang	105
+饱	bao	105
+堡	bao	105
+爆	bao	95
+暴	bao	95
+豹	bao	95
+鲍	bao	95
+胞	bao	95
+煲	bao	95
+薄	bao	88
+贝	bei	95
+悲	bei	95
+辈	bei	95
+背	bei	95
+碑	bei	95
+奔	ben	95
+壁	bi	105
+毕	bi	105
+彼	bi	95
+鼻	bi	95
+避	bi	95
+逼	bi	95
+碧	bi	95
+弊	bi	95
+臂	bi	95
+匕	bi	95
+辩	bian	95
+扁	bian	95
+鞭	bian	95
+辨	bian	95
+飙	biao	95
+彪	biao	95
+鳖	bie	95
+宾	bin	105
+滨	bin	105
+斌	bin	95
+彬	bin	95
+兵	bing	95
+丙	bing	95
+伯	bo	105
+拨	bo	95
+玻	bo	95
+泊	bo	95
+脖	bo	95
+勃	bo	95
+搏	bo	95
+剥	bo	95
+驳	bo	95
+柏	bo	95
+捕	bu	95
+怖	bu	95
+埠	bu	95
+擦	ca	95
+材	cai	105
+彩	cai	95
+裁	cai	95
+蔡	cai	95
+惨	can	95
+灿	can	95
+舱	cang	95
+苍	cang	95
+曹	cao	95
+槽	cao	95
+糙	cao	95
+策	ce	105
+蹭	ceng	95
+叉	cha	95
+岔	cha	95
+刹	cha	95
+差	chai	88
+潮	chao	95
+抄	chao	95
+钞	chao	95
+巢	chao	95
+撤	che	95
+扯	che	95
+尘	chen	95
+臣	chen	95
+衬	chen	95
+辰	chen	95
+称	chen	88
+橙	cheng	105
+呈	cheng	95
+承	cheng	95
+诚	cheng	95
+撑	cheng	95
+惩	cheng	95
+盛	cheng	95
+翅	chi	105
+池	chi	105
+齿	chi	105
+赤	chi	95
+斥	chi	95
+痴	chi	95
+充	chong	105
+宠	chong	105
+崇	chong	95
+丑	chou	95
+仇	chou	95
+筹	chou	95
+酬	chou	95
+厨	chu	105
+储	chu	105
+触	chu	95
+畜	chu	95
+川	chuan	105
+串	chuan	95
+蠢	chun	95
+厕	ce	105
+刺	ci	95
+慈	ci	95
+瓷	ci	95
+磁	ci	95
+丛	cong	95
+匆	cong	95
+崔	cui	95
+摧	cui	95
+寸	cun	95
+挫	cuo	95
+哒	da	105
+搭	da	95
+袋	dai	95
+呆	dai	95
+贷	dai	95
+旦	dan	105
+丹	dan	95
+淡	dan	95
+胆	dan	95
+弹	dan	88
+档	dang	105
+荡	dang	95
+刀	dao	95
+盗	dao	95
+稻	dao	95
+悼	dao	95
+得	dei	88
+邓	deng	95
+凳	deng	95
+敌	di	95
+帝	di	95
+迪	di	95
+抵	di	95
+蒂	di	95
+笛	di	95
+的	di	88
+垫	dian	95
+殿	dian	95
+颠	dian	95
+盯	ding	95
+钉	ding	95
+鼎	ding	95
+董	dong	95
+冻	dong	95
+洞	dong	95
+栋	dong	95
+逗	dou	95
+堵	du	105
+毒	du	95
+督	du	95
+渡	du	95
+杜	du	95
+赌	du	95
+端	duan	105
+锻	duan	95
+兑	dui	95
+盾	dun	95
+敦	dun	95
+夺	duo	95
+堕	duo	95
+俄	e	105
+鹅	e	95
+鄂	e	95
+阿	e	88
+嗯	en	105
+尔	er	105
+饵	er	95
+乏	fa	95
+伐	fa	95
+番	fan	105
+返	fan	105
+范	fan	95
+犯	fan	95
+泛	fan	95
+仿	fang	95
+芳	fang	95
+访	fang	95
+坊	fang	95
+纺	fang	95
+废	fei	95
+菲	fei	95
+肺	fei	95
+纷	fen	95
+芬	fen	95
+愤	fen	95
+冯	feng	95
+凤	feng	95
+疯	feng	95
+逢	feng	95
+锋	feng	95
+奉	feng	95
+蜂	feng	95
+夫	fu	105
+傅	fu	105
+附	fu	105
+负	fu	105
+符	fu	105
+肤	fu	105
+府	fu	95
+辅	fu	95
+妇	fu	95
+覆	fu	95
+浮	fu	95
+幅	fu	95
+副	fu	95
+腹	fu	95
+赴	fu	95
+扶	fu	95
+概	gai	105
+甘	gan	105
+岗	gang	95
+纲	gang	95
+缸	gang	95
+糕	gao	105
+稿	gao	95
+膏	gao	95
+革	ge	95
+隔	ge	95
+阁	ge	95
+葛	ge	95
+割	ge	95
+攻	gong	95
+弓	gong	95
+贡	gong	95
+躬	gong	95
+沟	gou	105
+谷	gu	95
+骨	gu	95
+孤	gu	95
+固	gu	95
+估	gu	95
+雇	gu	95
+寡	gua	95
+卦	gua	95
+莞	guan	105
+观	guan	95
+冠	guan	95
+贯	guan	95
+罐	guan	95
+柜	gui	105
+桂	gui	105
+轨	gui	95
+龟	gui	95
+裹	guo	105
+郭	guo	95
+韩	han	105
+汗	han	95
+函	han	95
+涵	han	95
+罕	han	95
+焊	han	95
+耗	hao	95
+豪	hao	95
+郝	hao	95
+核	he	105
+呵	he	105
+贺	he	95
+荷	he	95
+赫	he	95
+鹤	he	95
+嘿	hei	105
+虹	hong	95
+轰	hong	95
+鸿	hong	95
+侯	hou	95
+猴	hou	95
+吼	hou	95
+乎	hu	105
+胡	hu	95
+忽	hu	95
+糊	hu	95
+壶	hu	95
+狐	hu	95
+沪	hu	95
+划	hua	105
+滑	hua	105
+荒	huang	95
+晃	huang	95
+惠	hui	105
+恢	hui	105
+徽	hui	105
+挥	hui	95
+辉	hui	95
+绘	hui	95
+毁	hui	95
+悔	hui	95
+贿	hui	95
+馄	hun	105
+货	huo	105
+祸	huo	95
+和	huo	88
+己	ji	105
+继	ji	105
+即	ji	105
+际	ji	105
+击	ji	105
+技	ji	105
+绩	ji	105
+吉	ji	105
+济	ji	105
+季	ji	105
+集	ji	95
+寄	ji	95
+纪	ji	95
+剂	ji	95
+祭	ji	95
+挤	ji	95
+疾	ji	95
+稽	ji	95
+暨	ji	95
+迹	ji	95
+籍	ji	95
+既	ji	95
+激	ji	95
+给	ji	88
+系	ji	88
+夹	jia	105
+嘉	jia	105
+佳	jia	95
+驾	jia	95
+甲	jia	95
+嫁	jia	95
+贾	jia	95
+减	jian	105
+健	jian	105
+检	jian	105
+兼	jian	105
+荐	jian	105
+剑	jian	95
+坚	jian	95
+渐	jian	95
+监	jian	95
+尖	jian	95
+箭	jian	95
+捡	jian	95
+煎	jian	95
+舰	jian	95
+践	jian	95
+鉴	jian	95
+浆	jiang	105
+疆	jiang	105
+姜	jiang	95
+蒋	jiang	95
+酱	jiang	95
+强	jiang	88
+较	jiao	105
+饺	jiao	105
+胶	jiao	95
+焦	jiao	95
+缴	jiao	95
+郊	jiao	95
+娇	jiao	95
+骄	jiao	95
+校	jiao	88
+截	jie	105
+捷	jie	105
+介	jie	105
+借	jie	95
+杰	jie	95
+戒	jie	95
+届	jie	95
+阶	jie	95
+皆	jie	95
+劫	jie	95
+禁	jin	105
+津	jin	105
+巾	jin	105
+斤	jin	95
+劲	jin	95
+锦	jin	95
+尽	jin	95
+警	jing	105
+睛	jing	105
+境	jing	105
+镜	jing	105
+竞	jing	95
+敬	jing	95
+净	jing	95
+惊	jing	95
+井	jing	95
+晶	jing	95
+究	jiu	105
+舅	jiu	105
+救	jiu	95
+纠	jiu	95
+距	ju	105
+拒	ju	105
+剧	ju	105
+聚	ju	95
+巨	ju	95
+矩	ju	95
+菊	ju	95
+拘	ju	95
+娟	juan	95
+俊	jun	95
+郡	jun	95
+菌	jun	95
+楷	kai	95
+克	ke	105
+刻	ke	105
+渴	ke	95
+壳	ke	95
+柯	ke	95
+棵	ke	95
+抠	kou	95
+酷	ku	95
+枯	ku	95
+框	kuang	105
+馈	kui	105
+栏	lan	105
+篮	lan	105
+拦	lan	95
+烂	lan	95
+岚	lan	95
+捞	lao	95
+嘞	lei	105
+磊	lei	95
+蕾	lei	95
+厉	li	105
+例	li	105
+礼	li	105
+历	li	105
+丽	li	105
+黎	li	95
+莉	li	95
+粒	li	95
+梨	li	95
+璃	li	95
+励	li	95
+链	lian	105
+辽	liao	105
+疗	liao	105
+浏	liu	105
+鲁	lu	105
+卢	lu	95
+炉	lu	95
+鹿	lu	95
+虑	lv	95
+侣	lv	95
+履	lv	95
+骂	ma	95
+玛	ma	95
+馒	man	105
+芒	mang	105
+贸	mao	95
+茂	mao	95
+矛	mao	95
+锚	mao	95
+莓	mei	105
+媒	mei	95
+梅	mei	95
+煤	mei	95
+枚	mei	95
+玫	mei	95
+檬	meng	105
+弥	mi	95
+蜜	mi	95
+绵	mian	105
+闵	min	95
+铭	ming	95
+膜	mo	95
+魔	mo	95
+墨	mo	95
+漠	mo	95
+牧	mu	95
+亩	mu	95
+墓	mu	95
+穆	mu	95
+沐	mu	95
+模	mu	88
+娜	na	95
+楠	nan	95
+柠	ning	105
+凝	ning	95
+钮	niu	105
+钕	nv	95
+区	ou	88
+牌	pai	105
+潘	pan	95
+攀	pan	95
+乓	pang	105
+匹	pi	105
+扁	pian	95
+便	pian	88
+聘	pin	105
+频	pin	105
+乒	ping	105
+萍	ping	95
+葡	pu	105
+奇	qi	105
+戚	qi	105
+妻	qi	105
+汽	qi	105
+企	qi	105
+齐	qi	105
+骑	qi	95
+弃	qi	95
+棋	qi	95
+旗	qi	95
+祈	qi	95
+浅	qian	105
+歉	qian	105
+潜	qian	95
+迁	qian	95
+牵	qian	95
+谦	qian	95
+乾	qian	95
+钳	qian	95
+枪	qiang	95
+巧	qiao	105
+茄	qie	105
+秦	qin	95
+侵	qin	95
+晴	qing	105
+倾	qing	95
+卿	qing	95
+屈	qu	95
+驱	qu	95
+渠	qu	95
+泉	quan	105
+犬	quan	95
+拳	quan	95
+染	ran	95
+冉	ran	95
+仁	ren	95
+刃	ren	95
+蓉	rong	95
+辱	ru	95
+萨	sa	105
+叁	san	95
+塞	se	88
+厦	sha	105
+纱	sha	95
+陕	shan	105
+扇	shan	105
+衫	shan	95
+擅	shan	95
+珊	shan	95
+单	shan	88
+赏	shang	95
+绍	shao	105
+邵	shao	95
+勺	shao	95
+哨	shao	95
+射	she	95
+涉	she	95
+摄	she	95
+舌	she	95
+蛇	she	95
+甚	shen	105
+审	shen	105
+沈	shen	105
+伸	shen	95
+慎	shen	95
+渗	shen	95
+参	shen	88
+升	sheng	105
+绳	sheng	105
+剩	sheng	95
+盛	sheng	95
+实	shi	105
+失	shi	105
+示	shi	105
+士	shi	105
+柿	shi	105
+室	shi	105
+视	shi	105
+适	shi	105
+史	shi	105
+石	shi	105
+施	shi	95
+诗	shi	95
+拾	shi	95
+势	shi	95
+湿	shi	95
+饰	shi	95
+释	shi	95
+驶	shi	95
+尸	shi	95
+似	shi	88
+售	shou	105
+授	shou	95
+瘦	shou	95
+寿	shou	95
+舒	shu	105
+薯	shu	105
+蔬	shu	105
+鼠	shu	105
+竖	shu	105
+术	shu	105
+暑	shu	105
+殊	shu	105
+属	shu	95
+述	shu	95
+署	shu	95
+率	shuai	88
+斯	si	105
+丝	si	95
+寺	si	95
+颂	song	95
+宿	su	105
+肃	su	105
+塑	su	95
+俗	su	95
+笋	sun	95
+缩	suo	105
+泰	tai	105
+胎	tai	95
+坛	tan	95
+探	tan	95
+贪	tan	95
+滩	tan	95
+谭	tan	95
+坦	tan	95
+碳	tan	95
+唐	tang	95
+烫	tang	95
+趟	tang	95
+塘	tang	95
+萄	tao	105
+涛	tao	95
+淘	tao	95
+陶	tao	95
+替	ti	95
+梯	ti	95
+添	tian	105
+挑	tiao	95
+桶	tong	95
+铜	tong	95
+桐	tong	95
+筒	tong	95
+途	tu	95
+徒	tu	95
+兔	tu	95
+涂	tu	95
+蜕	tui	95
+饨	tun	105
+湾	wan	105
+弯	wan	95
+腕	wan	95
+丸	wan	95
+旺	wang	95
+汪	wang	95
+亡	wang	95
+卫	wei	105
+围	wei	105
+维	wei	105
+谓	wei	105
+魏	wei	95
+威	wei	95
+唯	wei	95
+尾	wei	95
+委	wei	95
+违	wei	95
+危	wei	95
+伪	wei	95
+稳	wen	95
+纹	wen	95
+误	wu	105
+舞	wu	105
+武	wu	105
+乌	wu	105
+吴	wu	95
+雾	wu	95
+勿	wu	95
+伍	wu	95
+污	wu	95
+悟	wu	95
+恶	wu	88
+希	xi	105
+夕	xi	105
+洗	xi	105
+锡	xi	105
+嘻	xi	105
+析	xi	105
+吸	xi	95
+席	xi	95
+惜	xi	95
+袭	xi	95
+溪	xi	95
+悉	xi	95
+稀	xi	95
+隙	xi	95
+厦	xia	105
+霞	xia	95
+峡	xia	95
+狭	xia	95
+显	xian	105
+限	xian	105
+险	xian	95
+仙	xian	95
+献	xian	95
+贤	xian	95
+羡	xian	95
+陷	xian	95
+宪	xian	95
+相	xiang	105
+响	xiang	105
+项	xiang	105
+厢	xiang	105
+详	xiang	105
+享	xiang	105
+乡	xiang	95
+湘	xiang	95
+橡	xiang	95
+祥	xiang	95
+降	xiang	88
+宵	xiao	105
+销	xiao	105
+效	xiao	105
+肖	xiao	95
+萧	xiao	95
+削	xiao	95
+孝	xiao	95
+卸	xie	105
+协	xie	95
+斜	xie	95
+携	xie	95
+邪	xie	95
+歇	xie	95
+泄	xie	95
+解	xie	88
+叶	xie	88
+欣	xin	95
+薪	xin	95
+芯	xin	95
+馨	xin	95
+幸	xing	105
+型	xing	95
+刑	xing	95
+省	xing	88
+绪	xu	105
+序	xu	105
+虚	xu	95
+旭	xu	95
+蓄	xu	95
+叙	xu	95
+旋	xuan	95
+轩	xuan	95
+玄	xuan	95
+穴	xue	95
+丫	ya	105
+颜	yan	105
+沿	yan	95
+延	yan	95
+燕	yan	95
+岩	yan	95
+盐	yan	95
+炎	yan	95
+艳	yan	95
+宴	yan	95
+雁	yan	95
+咽	yan	95
+杨	yang	95
+扬	yang	105
+央	yang	95
+氧	yang	95
+仰	yang	95
+姚	yao	95
+腰	yao	95
+遥	yao	95
+瑶	yao	95
+耀	yao	95
+谣	yao	95
+钥	yao	95
+野	ye	95
+液	ye	95
+椰	ye	95
+耶	ye	95
+姨	yi	105
+宜	yi	105
+异	yi	105
+移	yi	105
+忆	yi	105
+译	yi	95
+益	yi	95
+艺	yi	95
+亿	yi	95
+依	yi	95
+疑	yi	95
+仪	yi	95
+逸	yi	95
+怡	yi	95
+亦	yi	95
+遗	yi	95
+翼	yi	95
+伊	yi	95
+椅	yi	95
+饮	yin	105
+阴	yin	105
+尹	yin	95
+姻	yin	95
+迎	ying	105
+营	ying	105
+泳	yong	105
+映	ying	95
+盈	ying	95
+鹰	ying	95
+庸	yong	95
+尤	you	105
+游	you	105
+优	you	105
+幼	you	95
+幽	you	95
+忧	you	95
+犹	you	95
+浴	yu	105
+预	yu	105
+育	yu	105
+羽	yu	105
+域	yu	95
+宇	yu	95
+欲	yu	95
+玉	yu	95
+娱	yu	95
+喻	yu	95
+裕	yu	95
+御	yu	95
+渔	yu	95
+予	yu	95
+愈	yu	95
+员	yuan	105
+园	yuan	105
+源	yuan	105
+缘	yuan	95
+袁	yuan	95
+怨	yuan	95
+岳	yue	95
+悦	yue	95
+跃	yue	95
+韵	yun	95
+孕	yun	95
+仔	zai	95
+宰	zai	95
+藏	zang	88
+澡	zao	105
+糟	zao	95
+灶	zao	95
+燥	zao	95
+泽	ze	95
+丈	zhang	105
+账	zhang	105
+障	zhang	95
+帐	zhang	95
+召	zhao	95
+兆	zhao	95
+昭	zhao	95
+着	zhao	88
+朝	zhao	88
+浙	zhe	105
+哲	zhe	95
+遮	zhe	95
+震	zhen	105
+振	zhen	105
+珍	zhen	95
+诊	zhen	95
+侦	zhen	95
+帧	zhen	95
+枕	zhen	95
+政	zheng	105
+征	zheng	95
+症	zheng	95
+蒸	zheng	95
+睁	zheng	95
+至	zhi	105
+志	zhi	105
+汁	zhi	105
+质	zhi	105
+职	zhi	105
+值	zhi	105
+智	zhi	105
+织	zhi	105
+植	zhi	105
+治	zhi	95
+致	zhi	95
+执	zhi	95
+枝	zhi	95
+忠	zhong	95
+仲	zhong	95
+舟	zhou	95
+粥	zhou	95
+祝	zhu	105
+珠	zhu	105
+著	zhu	95
+逐	zhu	95
+筑	zhu	95
+驻	zhu	95
+朱	zhu	95
+煮	zhu	95
+砖	zhuan	95
+传	zhuan	88
+壮	zhuang	95
+缀	zhui	105
+咨	zi	105
+姿	zi	95
+滋	zi	95
+祖	zu	95
+阻	zu	95
+卒	zu	95
+佐	zuo	95
+阿姨	a yi	132
+爱人	ai ren	128
+安徽	an hui	124
+按键	an jian	124
+按钮	an niu	124
+安排一下	an pai yi xia	124
+安全第一	an quan di yi	120
+安全设置	an quan she zhi	124
+按照	an zhao	128
+安装包	an zhuang bao	124
+安装成功	an zhuang cheng gong	124
+安装失败	an zhuang shi bai	124
+安装应用	an zhuang ying yong	120
+安卓	an zhuo	124
+澳大利亚	ao da li ya	124
+澳门	ao men	124
+爸爸妈妈	ba ba ma ma	120
+八月份	ba yue fen	120
+白菜	bai cai	128
+白色	bai se	124
+版本号	ban ben hao	124
+班车	ban che	128
+办法	ban fa	132
+半个小时	ban ge xiao shi	128
+办公	ban gong	124
+办公室	ban gong shi	124
+班级	ban ji	124
+办理	ban li	124
+半年	ban nian	128
+半天	ban tian	120
+半夜	ban ye	128
+班主任	ban zhu ren	124
+绑定	bang ding	128
+帮忙	bang mang	137
+傍晚	bang wan	128
+帮我	bang wo	137
+帮我看一下	bang wo kan yi xia	137
+帮助文档	bang zhu wen dang	124
+抱抱你	bao bao ni	120
+报表	bao biao	124
+报告	bao gao	124
+包裹	bao guo	128
+包含	bao han	124
+报名	bao ming	128
+保暖	bao nuan	128
+抱歉	bao qian	124
+报销	bao xiao	124
+包邮	bao you	128
+包子	bao zi	128
+北方	bei fang	124
+备份	bei fen	124
+北京市	bei jing shi	124
+备忘录	bei wang lu	124
+本地保存	ben di bao cun	120
+本地词库	ben di ci ku	124
+本地数据	ben di shu ju	120
+本地文件	ben di wen jian	124
+本机	ben ji	124
+本机选词记忆	ben ji xuan ci ji yi	120
+本来	ben lai	132
+本人	ben ren	120
+本身	ben shen	128
+本周	ben zhou	128
+笔记本	bi ji ben	124
+笔记本电脑	bi ji ben dian nao	124
+比较	bi jiao	137
+比如	bi ru	137
+比如说	bi ru shuo	120
+比赛	bi sai	124
+比赛结果	bi sai jie guo	120
+必须	bi xu	128
+毕业	bi ye	124
+毕业生	bi ye sheng	124
+壁纸	bi zhi	124
+编程	bian cheng	120
+编辑器	bian ji qi	120
+便利	bian li	124
+便利店	bian li dian	124
+表达	biao da	124
+表单	biao dan	124
+表格	biao ge	124
+表情	biao qing	124
+表情包	biao qing bao	124
+表示	biao shi	128
+标题	biao ti	124
+别担心	bie dan xin	128
+别客气	bie ke qi	137
+别人	bie ren	137
+别忘了	bie wang le	120
+别着急	bie zhao ji	137
+宾馆	bin guan	128
+冰箱	bing xiang	128
+伯伯	bo bo	128
+不错啊	bu cuo a	132
+不对	bu dui	137
+不方便	bu fang bian	120
+不管	bu guan	128
+不过	bu guo	137
+不好	bu hao	137
+不好吧	bu hao ba	132
+不好吃	bu hao chi	120
+不好看	bu hao kan	120
+不好说	bu hao shuo	137
+不好意思啊	bu hao yi si a	137
+不好意思打扰了	bu hao yi si da rao le	137
+不好意思刚看到	bu hao yi si gang kan dao	124
+不好意思久等了	bu hao yi si jiu deng le	132
+不会	bu hui	137
+不记得	bu ji de	137
+不见不散	bu jian bu san	120
+不开心	bu kai xin	120
+不可能	bu ke neng	137
+不明白	bu ming bai	137
+不能	bu neng	137
+不能用	bu neng yong	120
+不清楚	bu qing chu	137
+不少	bu shao	120
+不是	bu shi	137
+不是吧	bu shi ba	132
+不是的	bu shi de	137
+不是吗	bu shi ma	137
+不是这个意思	bu shi zhe ge yi si	132
+不舒服	bu shu fu	128
+不太	bu tai	137
+不太懂	bu tai dong	132
+不太方便	bu tai fang bian	132
+不太好	bu tai hao	132
+不太清楚	bu tai qing chu	132
+不同	bu tong	128
+不行	bu xing	137
+不需要	bu xu yao	132
+不一定	bu yi ding	137
+不一样	bu yi yang	137
+不一样的	bu yi yang de	120
+不用	bu yong	137
+不用担心	bu yong dan xin	137
+不用客气	bu yong ke qi	137
+不用啦	bu yong la	132
+不用了	bu yong le	137
+不用了谢谢	bu yong le xie xie	132
+不再	bu zai	120
+不着急	bu zhao ji	137
+不着急慢慢来	bu zhao ji man man lai	120
+不知道啊	bu zhi dao a	137
+不知道为什么	bu zhi dao wei shen me	137
+不知道怎么	bu zhi dao zen me	128
+菜单	cai dan	128
+采取	cai qu	120
+菜市场	cai shi chang	120
+财务	cai wu	124
+才知道	cai zhi dao	132
+餐馆	can guan	128
+参加	can jia	128
+仓库	cang ku	124
+操场	cao chang	124
+草莓	cao mei	128
+操作	cao zuo	124
+操作系统	cao zuo xi tong	124
+测试版	ce shi ban	124
+曾经	ceng jing	128
+差别	cha bie	132
+差不多	cha bu duo	137
+查收	cha shou	120
+差一点	cha yi dian	137
+查找	cha zhao	124
+产品	chan pin	128
+产品经理	chan pin jing li	120
+产生	chan sheng	128
+长按	chang an	124
+长城	chang cheng	124
+长春	chang chun	124
+唱歌	chang ge	124
+长江	chang jiang	124
+长沙	chang sha	124
+长时间	chang shi jian	128
+常用	chang yong	124
+常用词	chang yong ci	120
+常州	chang zhou	124
+超市	chao shi	128
+车牌	che pai	128
+车上	che shang	128
+车厢	che xiang	128
+车站	che zhan	128
+乘车	cheng che	128
+成都	cheng du	124
+成功	cheng gong	128
+成功了	cheng gong le	124
+成绩	cheng ji	124
+城区	cheng qu	124
+城市	cheng shi	124
+程序	cheng xu	124
+程序员	cheng xu yuan	124
+成员	cheng yuan	120
+橙子	cheng zi	128
+吃饱了	chi bao le	132
+迟到了	chi dao le	132
+吃点东西	chi dian dong xi	120
+吃饭没	chi fan mei	124
+吃过了	chi guo le	124
+吃了	chi le	137
+吃了吗	chi le ma	132
+吃完	chi wan	128
+吃晚餐	chi wan can	120
+吃晚饭	chi wan fan	120
+吃完了	chi wan le	132
+吃午饭	chi wu fan	120
+吃早餐	chi zao can	120
+吃早饭	chi zao fan	120
+充电	chong dian	124
+充电器	chong dian qi	124
+重启	chong qi	124
+重庆市	chong qing shi	124
+宠物	chong wu	120
+重新	chong xin	124
+重新安装	chong xin an zhuang	124
+重新发送	chong xin fa song	120
+重新启动	chong xin qi dong	124
+重新输入	chong xin shu ru	124
+出差	chu chai	128
+出发了	chu fa le	128
+厨房	chu fang	128
+出口	chu kou	128
+处理	chu li	128
+处理方式	chu li fang shi	120
+处理器	chu li qi	124
+处理一下	chu li yi xia	124
+出门	chu men	137
+出门了	chu men le	128
+出门前	chu men qian	120
+出门在外	chu men zai wai	120
+出勤	chu qin	124
+出去	chu qu	137
+出去玩	chu qu wan	128
+除夕	chu xi	128
+出行	chu xing	128
+初中	chu zhong	124
+出租	chu zu	120
+出租车	chu zu che	128
+穿衣服	chuan yi fu	128
+春节	chun jie	128
+春节快乐	chun jie kuai le	128
+春天	chun tian	128
+春夏秋冬	chun xia qiu dong	120
+词库管理	ci ku guan li	124
+厕所	ce suo	128
+词条	ci tiao	124
+词语	ci yu	124
+辞职	ci zhi	124
+从此	cong ci	128
+从来	cong lai	132
+从来没有	cong lai mei you	132
+从前	cong qian	132
+从小	cong xiao	128
+存储	cun chu	124
+错误	cuo wu	124
+错误信息	cuo wu xin xi	124
+打包	da bao	120
+大部分	da bu fen	132
+打车	da che	128
+大多数	da duo shu	132
+大概	da gai	132
+大哥	da ge	128
+打个电话	da ge dian hua	124
+大海	da hai	120
+大后天	da hou tian	128
+大家	da jia	137
+大家晚上好	da jia wan shang hao	124
+大家早上好	da jia zao shang hao	124
+打卡	da ka	124
+打开网页	da kai wang ye	124
+大连	da lian	124
+大量	da liang	132
+大门	da men	128
+大米	da mi	120
+打扰了	da rao le	132
+打扰一下	da rao yi xia	120
+大人	da ren	128
+打伞	da san	128
+打算	da suan	132
+大小写	da xiao xie	124
+大写	da xie	120
+大学	da xue	124
+大学城	da xue cheng	124
+大学生	da xue sheng	124
+打印	da yin	124
+打印机	da yin ji	124
+打游戏	da you xi	124
+大雨	da yu	128
+大约	da yue	132
+待会	dai hui	120
+待会儿	dai hui er	120
+待会见	dai hui jian	132
+代码	dai ma	124
+代码库	dai ma ku	124
+单词	dan ci	124
+蛋糕	dan gao	128
+单位	dan wei	124
+担心	dan xin	128
+单元	dan yuan	128
+单字	dan zi	120
+当初	dang chu	132
+当前	dang qian	132
+当然	dang ran	137
+当然了	dang ran le	128
+当然有	dang ran you	132
+当时	dang shi	132
+到达	dao da	137
+到底	dao di	132
+导航	dao hang	128
+到家	dao jia	137
+到家告诉我	dao jia gao su wo	120
+到家了	dao jia le	137
+到家了吗	dao jia le ma	124
+到家了没	dao jia le mei	124
+到家说一声	dao jia shuo yi sheng	132
+到了	dao le	137
+到哪儿了	dao na er le	132
+到哪了	dao na le	132
+导入词库	dao ru ci ku	124
+到时候	dao shi hou	137
+到时候见	dao shi hou jian	124
+到时候再联系	dao shi hou zai lian xi	120
+到时候再说	dao shi hou zai shuo	128
+到现在	dao xian zai	128
+到站	dao zhan	128
+德国	de guo	124
+等会	deng hui	137
+等会儿	deng hui er	137
+登录	deng lu	128
+登陆	deng lu	124
+登录账号	deng lu zhang hao	124
+等你	deng ni	137
+等你回来	deng ni hui lai	132
+等我	deng wo	137
+等我下	deng wo xia	120
+等我一会儿	deng wo yi hui er	128
+等下	deng xia	128
+等消息	deng xiao xi	120
+等一等	deng yi deng	124
+等一会	deng yi hui	137
+等一下啊	deng yi xia a	137
+等一下吧	deng yi xia ba	132
+地点	di dian	128
+第二	di er	128
+第二次	di er ci	132
+地方	di fang	132
+地理	di li	124
+弟妹	di mei	128
+地区	di qu	124
+第三	di san	128
+第三方	di san fang	124
+第三方词库	di san fang ci ku	124
+地铁站	di tie zhan	128
+地图	di tu	124
+第一	di yi	128
+第一次	di yi ci	132
+地址栏	di zhi lan	124
+点餐	dian can	128
+电池	dian chi	124
+电动车	dian dong che	128
+电话费	dian hua fei	124
+电话联系	dian hua lian xi	120
+点击	dian ji	124
+电量	dian liang	124
+电脑上	dian nao shang	120
+店铺	dian pu	128
+电视	dian shi	124
+电视机	dian shi ji	124
+电视剧	dian shi ju	124
+电影票	dian ying piao	124
+电影院	dian ying yuan	124
+电源	dian yuan	124
+电子	dian zi	120
+电子邮件	dian zi you jian	124
+电子邮箱	dian zi you xiang	120
+订餐	ding can	128
+订单	ding dan	128
+订单号	ding dan hao	120
+定位	ding wei	128
+定制	ding zhi	124
+东北	dong bei	124
+东边	dong bian	132
+东莞	dong guan	124
+冬季	dong ji	120
+冬天	dong tian	128
+动物	dong wu	120
+东西	dong xi	132
+动作	dong zuo	132
+豆浆	dou jiang	128
+都可以	dou ke yi	132
+都没有	dou mei you	120
+都是	dou shi	120
+都行	dou xing	132
+都有	dou you	120
+堵车	du che	128
+读书	du shu	124
+肚子	du zi	120
+端午节	duan wu jie	128
+短消息	duan xiao xi	124
+短信	duan xin	124
+短语	duan yu	124
+对啊	dui a	137
+对吧	dui ba	137
+对的	dui de	137
+对对对	dui dui dui	124
+对方	dui fang	132
+对话框	dui hua kuang	124
+对了	dui le	137
+对面	dui mian	132
+对象	dui xiang	128
+对于	dui yu	128
+多长	duo chang	120
+多长时间	duo chang shi jian	132
+多喝水	duo he shui	132
+多久能到	duo jiu neng dao	120
+多少钱	duo shao qian	137
+多少钱啊	duo shao qian a	128
+多少人	duo shao ren	132
+多谢	duo xie	132
+多远	duo yuan	120
+俄罗斯	e luo si	124
+嗯嗯	en en	124
+耳机	er ji	124
+而且	er qie	137
+而且还	er qie hai	120
+而是	er shi	137
+二十分钟	er shi fen zhong	128
+儿童节	er tong jie	128
+二维码	er wei ma	128
+而已	er yi	128
+二月份	er yue fen	120
+儿子	er zi	132
+发布	fa bu	124
+发布会	fa bu hui	124
+发个定位	fa ge ding wei	128
+发个位置	fa ge wei zhi	128
+发个消息	fa ge xiao xi	120
+发给你	fa gei ni	132
+发给我	fa gei wo	137
+发给我吧	fa gei wo ba	124
+法国	fa guo	124
+发过来	fa guo lai	132
+发货	fa huo	128
+发票	fa piao	128
+发烧	fa shao	128
+发生	fa sheng	128
+发送给我	fa song gei wo	124
+发我一下	fa wo yi xia	120
+发现了	fa xian le	128
+发现问题	fa xian wen ti	128
+发消息	fa xiao xi	132
+发一下	fa yi xia	132
+发邮件	fa you jian	124
+发展	fa zhan	120
+饭店	fan dian	128
+反而	fan er	128
+返回	fan hui	124
+反馈	fan kui	124
+番茄	fan qie	128
+繁体字	fan ti zi	124
+反正	fan zheng	132
+方案	fang an	124
+方便	fang bian	137
+方便的话	fang bian de hua	137
+方便接电话吗	fang bian jie dian hua ma	132
+方便吗	fang bian ma	137
+房东	fang dong	120
+放假	fang jia	128
+放假了	fang jia le	124
+房间	fang jian	128
+房间号	fang jian hao	120
+方式	fang shi	132
+放松	fang song	132
+方向	fang xiang	120
+放心吧	fang xin ba	137
+放心了	fang xin le	128
+放心使用	fang xin shi yong	120
+放学	fang xue	128
+房子	fang zi	128
+房租	fang zu	120
+非常抱歉	fei chang bao qian	124
+非常感谢	fei chang gan xie	137
+非常感谢你	fei chang gan xie ni	124
+非常好	fei chang hao	132
+非常喜欢	fei chang xi huan	120
+飞机场	fei ji chang	128
+费用	fei yong	128
+分数	fen shu	124
+分享	fen xiang	124
+分钟后	fen zhong hou	128
+风景	feng jing	128
+风扇	feng shan	120
+佛山	fo shan	124
+符号	fu hao	124
+附件	fu jian	124
+福建	fu jian	124
+附近	fu jin	128
+付款	fu kuan	128
+付款方式	fu kuan fang shi	124
+父母	fu mu	132
+付钱	fu qian	128
+父亲	fu qin	128
+父亲节	fu qin jie	128
+服务	fu wu	124
+服务端	fu wu duan	124
+服务器	fu wu qi	124
+服务员	fu wu yuan	128
+服务中心	fu wu zhong xin	120
+复习	fu xi	124
+复杂	fu za	128
+负责	fu ze	124
+负责人	fu ze ren	124
+福州	fu zhou	124
+改变	gai bian	132
+改一下	gai yi xia	124
+感动	gan dong	128
+感恩	gan en	124
+赶紧	gan jin	128
+感觉到	gan jue dao	137
+感觉自己	gan jue zi ji	128
+赶快	gan kuai	120
+干嘛	gan ma	137
+干吗	gan ma	137
+感冒	gan mao	128
+干啥	gan sha	132
+干什么	gan shen me	137
+感受到	gan shou dao	128
+甘肃	gan su	124
+感谢你	gan xie ni	132
+感谢支持	gan xie zhi chi	124
+刚才	gang cai	137
+刚吃完	gang chi wan	124
+刚到	gang dao	132
+刚刚到	gang gang dao	120
+刚刚好	gang gang hao	128
+刚刚看到	gang gang kan dao	120
+刚好	gang hao	137
+刚回来	gang hui lai	128
+刚开始	gang kai shi	132
+刚看到消息	gang kan dao xiao xi	124
+刚起床	gang qi chuang	124
+刚下班	gang xia ban	124
+高考	gao kao	124
+告诉	gao su	132
+告诉我	gao su wo	132
+高铁站	gao tie zhan	128
+高中	gao zhong	124
+高中生	gao zhong sheng	124
+歌曲	ge qu	124
+个人	ge ren	120
+个人信息	ge ren xin xi	128
+个人隐私	ge ren yin si	124
+个人资料	ge ren zi liao	120
+格式	ge shi	124
+各位	ge wei	120
+个性化	ge xing hua	120
+各种	ge zhong	128
+各自	ge zi	128
+给我	gei wo	137
+给我打电话	gei wo da dian hua	124
+根据	gen ju	128
+跟你	gen ni	120
+跟你说	gen ni shuo	120
+跟你一起	gen ni yi qi	120
+跟我说	gen wo shuo	132
+更多设置	geng duo she zhi	124
+更好	geng hao	132
+更换	geng huan	124
+更新词库	geng xin ci ku	124
+更新完成	geng xin wan cheng	120
+工程师	gong cheng shi	124
+公共汽车	gong gong qi che	128
+公交车	gong jiao che	128
+公交站	gong jiao zhan	128
+工具栏	gong ju lan	124
+工具箱	gong ju xiang	124
+公里	gong li	128
+功能	gong neng	124
+功能介绍	gong neng jie shao	120
+公司地址	gong si di zhi	120
+恭喜发财	gong xi fa cai	128
+共享	gong xiang	120
+公园	gong yuan	128
+工资	gong zi	124
+工作安排	gong zuo an pai	124
+工作人员	gong zuo ren yuan	128
+工作日	gong zuo ri	128
+工作日程	gong zuo ri cheng	120
+工作时间	gong zuo shi jian	124
+工作顺利	gong zuo shun li	128
+沟通	gou tong	124
+购物	gou wu	128
+购物车	gou wu che	128
+故宫	gu gong	124
+顾客	gu ke	128
+姑娘	gu niang	128
+故事	gu shi	124
+挂号	gua hao	128
+关机	guan ji	124
+关键	guan jian	120
+管理	guan li	124
+管理系统	guan li xi tong	120
+管理员	guan li yuan	124
+关系	guan xi	132
+关心	guan xin	128
+关于	guan yu	128
+关注	guan zhu	120
+广场	guang chang	128
+广东	guang dong	124
+广告牌	guang gao pai	120
+广西	guang xi	124
+桂林	gui lin	124
+贵阳	gui yang	124
+贵州	gui zhou	124
+国家	guo jia	124
+国家队	guo jia dui	120
+过来	guo lai	137
+国内	guo nei	124
+过年	guo nian	128
+国庆	guo qing	124
+国庆节	guo qing jie	128
+国庆快乐	guo qing kuai le	124
+过去	guo qu	137
+国外	guo wai	124
+国外旅游	guo wai lv you	120
+过一会	guo yi hui	132
+过一会儿	guo yi hui er	124
+果汁	guo zhi	128
+哈尔滨	ha er bin	124
+哈哈哈	ha ha ha	124
+哈哈哈哈	ha ha ha ha	124
+还不错	hai bu cuo	128
+还不错吧	hai bu cuo ba	120
+还好	hai hao	137
+还好吗	hai hao ma	132
+还可以	hai ke yi	137
+海口	hai kou	124
+还没	hai mei	137
+还没吃	hai mei chi	124
+还没睡	hai mei shui	132
+还没有	hai mei you	137
+海南	hai nan	124
+害怕	hai pa	128
+还是	hai shi	137
+海鲜	hai xian	128
+还行	hai xing	128
+还有很多	hai you hen duo	120
+还有吗	hai you ma	137
+还有什么	hai you shen me	120
+还有时间	hai you shi jian	120
+还有一个	hai you yi ge	137
+还在	hai zai	137
+还在上班	hai zai shang ban	124
+孩子	hai zi	132
+孩子们	hai zi men	128
+汉堡	han bao	128
+韩国	han guo	124
+寒假	han jia	124
+汉字	han zi	124
+好啊	hao a	137
+好吧	hao ba	137
+好吃	hao chi	137
+好哒	hao da	137
+好的好的	hao de hao de	132
+好的没问题	hao de mei wen ti	132
+好的收到	hao de shou dao	124
+好的谢谢	hao de xie xie	132
+好的知道了	hao de zhi dao le	124
+好点了吗	hao dian le ma	128
+好多	hao duo	137
+好多了	hao duo le	128
+好好吃饭	hao hao chi fan	120
+好好好	hao hao hao	124
+好好睡觉	hao hao shui jiao	128
+好好休息	hao hao xiu xi	137
+好好休息吧	hao hao xiu xi ba	132
+好好学习	hao hao xue xi	120
+好久	hao jiu	132
+好久不见了	hao jiu bu jian le	120
+好看	hao kan	137
+好啦	hao la	137
+好了	hao le	137
+好了吗	hao le ma	137
+好了没	hao le mei	132
+好嘞	hao lei	137
+好厉害	hao li hai	137
+好朋友	hao peng you	128
+好评	hao ping	120
+好奇	hao qi	128
+好玩	hao wan	137
+好像	hao xiang	137
+好笑	hao xiao	128
+好消息	hao xiao xi	132
+好呀	hao ya	137
+好主意	hao zhu yi	132
+河北	he bei	124
+河边	he bian	120
+喝茶	he cha	128
+合肥	he fei	124
+呵呵	he he	124
+喝酒	he jiu	128
+河南	he nan	124
+喝水	he shui	128
+合同	he tong	124
+合作	he zuo	128
+合作伙伴	he zuo huo ban	124
+合作愉快	he zuo yu kuai	120
+嘿嘿	hei hei	124
+黑龙江	hei long jiang	124
+黑色	hei se	124
+很多	hen duo	132
+很多时候	hen duo shi hou	128
+很高兴	hen gao xing	120
+很高兴认识你	hen gao xing ren shi ni	132
+很好看	hen hao kan	132
+很开心	hen kai xin	120
+很少	hen shao	124
+很喜欢	hen xi huan	132
+很重要	hen zhong yao	128
+横屏	heng ping	124
+红包	hong bao	128
+红色	hong se	124
+后端	hou duan	120
+后来	hou lai	132
+后面	hou mian	132
+候选	hou xuan	124
+候选栏	hou xuan lan	124
+候选字	hou xuan zi	124
+后缀	hou zhui	124
+湖北	hu bei	124
+呼和浩特	hu he hao te	124
+互联网	hu lian wang	120
+湖南	hu nan	124
+护士	hu shi	128
+华北	hua bei	124
+滑动	hua dong	124
+华东	hua dong	124
+华南	hua nan	124
+化学	hua xue	124
+花园	hua yuan	120
+换乘	huan cheng	128
+换个	huan ge	120
+换行	huan hang	124
+换一个	huan yi ge	120
+换一下	huan yi xia	120
+欢迎	huan ying	137
+欢迎光临	huan ying guang lin	120
+欢迎回来	huan ying hui lai	120
+欢迎你	huan ying ni	137
+黄河	huang he	124
+会不会	hui bu hui	132
+回车	hui che	124
+回到家	hui dao jia	124
+回电话	hui dian hua	124
+恢复	hui fu	124
+回复一下	hui fu yi xia	132
+回家了	hui jia le	124
+回来	hui lai	137
+回去	hui qu	137
+回头	hui tou	137
+回头见	hui tou jian	132
+回头再说	hui tou zai shuo	132
+会议记录	hui yi ji lu	124
+会议室	hui yi shi	124
+会议时间	hui yi shi jian	124
+会有	hui you	120
+会员	hui yuan	128
+馄饨	hun tun	128
+火车	huo che	128
+火车站	huo che zhan	128
+获得	huo de	128
+活动	huo dong	120
+火锅	huo guo	128
+或是	huo shi	128
+或许	huo xu	128
+或者	huo zhe	137
+机场	ji chang	128
+鸡翅	ji chi	128
+基础	ji chu	124
+鸡蛋	ji dan	128
+记得	ji de	137
+几点出发	ji dian chu fa	120
+几点到	ji dian dao	128
+几点回来	ji dian hui lai	120
+几点了	ji dian le	137
+几分钟	ji fen zhong	128
+几个	ji ge	120
+计划	ji hua	132
+计划表	ji hua biao	120
+机会	ji hui	128
+即将	ji jiang	128
+吉林	ji lin	124
+记录	ji lu	124
+济南	ji nan	124
+几年	ji nian	128
+机票	ji piao	128
+鸡肉	ji rou	128
+即使	ji shi	128
+及时	ji shi	128
+及时回复	ji shi hui fu	120
+技术	ji shu	124
+鸡汤	ji tang	120
+几天	ji tian	128
+鸡腿	ji tui	128
+继续	ji xu	132
+加班	jia ban	124
+加班费	jia ban fei	124
+加班中	jia ban zhong	120
+价格	jia ge	128
+家里	jia li	132
+家里人	jia li ren	128
+加拿大	jia na da	124
+假期	jia qi	128
+假期快乐	jia qi kuai le	128
+家人	jia ren	132
+假日	jia ri	128
+嘉兴	jia xing	124
+加油	jia you	137
+加载	jia zai	124
+加载失败	jia zai shi bai	124
+加载中	jia zai zhong	124
+家长	jia zhang	128
+家长会	jia zhang hui	124
+检测	jian ce	124
+检查	jian cha	128
+检查更新	jian cha geng xin	124
+检查一下	jian cha yi xia	124
+简单	jian dan	128
+见到	jian dao	132
+见过	jian guo	132
+健康	jian kang	128
+简历	jian li	124
+简码	jian ma	124
+见面地点	jian mian di dian	120
+见面聊	jian mian liao	132
+键盘布局	jian pan bu ju	124
+键盘高度	jian pan gao du	124
+简拼	jian pin	124
+剪切	jian qie	124
+兼容	jian rong	124
+键入	jian ru	124
+减少	jian shao	128
+健身	jian shen	124
+简体字	jian ti zi	124
+建议	jian yi	132
+见一下	jian yi xia	132
+简直	jian zhi	120
+将来	jiang lai	132
+江苏	jiang su	124
+江西	jiang xi	124
+教材	jiao cai	124
+教程	jiao cheng	124
+交流	jiao liu	120
+教室	jiao shi	124
+教师	jiao shi	124
+教师节	jiao shi jie	128
+交通	jiao tong	128
+教育	jiao yu	124
+饺子	jiao zi	128
+解答	jie da	124
+街道	jie dao	124
+接电话	jie dian hua	124
+结果	jie guo	132
+解决方案	jie jue fang an	120
+解决了	jie jue le	124
+解决问题	jie jue wen ti	128
+接口	jie kou	124
+结论	jie lun	120
+界面	jie mian	124
+截屏	jie ping	120
+节气	jie qi	120
+节日快乐	jie ri kuai le	128
+结束了	jie shu le	132
+接听电话	jie ting dian hua	124
+截图	jie tu	124
+接下来	jie xia lai	120
+解压	jie ya	120
+进程	jin cheng	124
+进度	jin du	124
+金额	jin e	128
+进了	jin le	132
+今年	jin nian	132
+今年年底	jin nian nian di	128
+进去	jin qu	137
+今天吃什么	jin tian chi shen me	132
+今天上班吗	jin tian shang ban ma	132
+今天上午	jin tian shang wu	137
+今天天气怎么样	jin tian tian qi zen me yang	120
+今天晚上见	jin tian wan shang jian	137
+今天下班	jin tian xia ban	124
+今天下午见	jin tian xia wu jian	137
+今天星期几	jin tian xing qi ji	120
+今天早晨	jin tian zao chen	128
+今天中午	jin tian zhong wu	137
+今晚	jin wan	128
+进行	jin xing	128
+禁用	jin yong	124
+今早	jin zao	128
+进展	jin zhan	124
+紧张	jin zhang	128
+禁止	jin zhi	124
+警察	jing cha	128
+经常	jing chang	137
+景点	jing dian	128
+经济	jing ji	120
+经理	jing li	128
+经历	jing li	120
+经验	jing yan	128
+久等了	jiu deng le	132
+酒店	jiu dian	128
+就好	jiu hao	128
+九键	jiu jian	124
+究竟	jiu jing	132
+舅舅	jiu jiu	128
+就可以	jiu ke yi	128
+就可以了	jiu ke yi le	132
+就是	jiu shi	137
+就是说	jiu shi shuo	137
+九月份	jiu yue fen	120
+拒绝	ju jue	124
+距离	ju li	128
+据说	ju shuo	128
+具体	ju ti	124
+具体情况	ju ti qing kuang	124
+觉得	jue de	137
+决定	jue ding	128
+绝对	jue dui	120
+卡顿	ka dun	124
+开车了	kai che le	128
+开车慢点	kai che man dian	128
+开发环境	kai fa huan jing	120
+开发者	kai fa zhe	124
+开个会	kai ge hui	124
+开关	kai guan	124
+开机	kai ji	124
+开始了	kai shi le	124
+开水	kai shui	128
+开学	kai xue	124
+开源	kai yuan	124
+看不懂	kan bu dong	137
+看到	kan dao	137
+看到了	kan dao le	137
+看到了吗	kan dao le ma	120
+看电视	kan dian shi	120
+看电影	kan dian ying	124
+看看吧	kan kan ba	137
+看看这个	kan kan zhe ge	137
+看起来	kan qi lai	137
+看情况	kan qing kuang	120
+看上去	kan shang qu	120
+看手机	kan shou ji	124
+看一下	kan yi xia	137
+看一下这个	kan yi xia zhe ge	124
+考试	kao shi	124
+可爱	ke ai	128
+课本	ke ben	124
+课表	ke biao	124
+课程	ke cheng	124
+客房	ke fang	128
+客服	ke fu	128
+客户	ke hu	128
+客户端	ke hu duan	124
+客户服务	ke hu fu wu	120
+科技	ke ji	124
+可乐	ke le	128
+可能吧	ke neng ba	137
+可能会	ke neng hui	132
+可能性	ke neng xing	128
+课堂	ke tang	124
+客厅	ke ting	128
+科学	ke xue	124
+可以啊	ke yi a	137
+可以帮我吗	ke yi bang wo ma	120
+可以的	ke yi de	137
+可以的话	ke yi de hua	120
+可以的没问题	ke yi de mei wen ti	124
+可以可以	ke yi ke yi	132
+可以了	ke yi le	137
+可以么	ke yi me	137
+可以用	ke yi yong	132
+可用	ke yong	120
+肯定	ken ding	137
+空格	kong ge	124
+空间	kong jian	124
+空气	kong qi	128
+空调	kong tiao	120
+快递到了	kuai di dao le	128
+快递柜	kuai di gui	120
+快递员	kuai di yuan	128
+快点	kuai dian	128
+快捷键	kuai jie jian	124
+矿泉水	kuang quan shui	128
+昆明	kun ming	124
+扩展	kuo zhan	124
+扩展词库	kuo zhan ci ku	124
+拉萨	la sa	124
+来吧	lai ba	137
+来不及	lai bu ji	128
+来源	lai yuan	124
+篮球	lan qiu	124
+篮球场	lan qiu chang	120
+蓝色	lan se	124
+蓝牙	lan ya	124
+兰州	lan zhou	124
+老爸	lao ba	132
+老板	lao ban	128
+劳动节	lao dong jie	128
+老公	lao gong	132
+老妈	lao ma	132
+老朋友	lao peng you	128
+老婆	lao po	132
+老人	lao ren	132
+冷了	leng le	128
+冷水	leng shui	128
+厉害	li hai	137
+理解	li jie	137
+离开	li kai	124
+里面	li mian	132
+例如	li ru	128
+历史	li shi	124
+礼物	li wu	128
+理由	li you	128
+链接	lian jie	124
+连接	lian jie	124
+连接成功	lian jie cheng gong	124
+连接失败	lian jie shi bai	124
+联网	lian wang	124
+练习	lian xi	124
+联系电话	lian xi dian hua	128
+联系方式	lian xi fang shi	120
+联系人	lian xi ren	124
+联系我	lian xi wo	137
+联想	lian xiang	124
+两次	liang ci	120
+两个人	liang ge ren	120
+两个月	liang ge yue	128
+两天	liang tian	128
+了解	liao jie	137
+了解一下	liao jie yi xia	120
+辽宁	liao ning	124
+聊天	liao tian	124
+聊天记录	liao tian ji lu	124
+邻居	lin ju	128
+领导	ling dao	128
+零食	ling shi	128
+另外	ling wai	132
+另一方面	ling yi fang mian	132
+浏览器	liu lan qi	124
+流量	liu liang	124
+六月份	liu yue fen	120
+楼层	lou ceng	128
+楼上	lou shang	128
+楼下	lou xia	128
+路口	lu kou	128
+路上小心	lu shang xiao xin	132
+路上注意安全	lu shang zhu yi an quan	132
+路线	lu xian	128
+论文	lun wen	124
+洛阳	luo yang	124
+绿色	lv se	124
+旅行	lv xing	128
+旅行社	lv xing she	120
+旅游	lv you	128
+旅游景点	lv you jing dian	120
+麻烦	ma fan	137
+麻烦了	ma fan le	137
+麻烦你	ma fan ni	132
+麻烦你帮我	ma fan ni bang wo	124
+麻烦您	ma fan nin	120
+马来西亚	ma lai xi ya	124
+马上	ma shang	137
+马上回来	ma shang hui lai	137
+马上就好	ma shang jiu hao	120
+马上就来	ma shang jiu lai	120
+买菜	mai cai	120
+买单	mai dan	128
+买东西	mai dong xi	128
+慢点	man dian	132
+慢点开	man dian kai	132
+慢慢来	man man lai	132
+馒头	man tou	128
+慢一点	man yi dian	128
+芒果	mang guo	128
+忙吗	mang ma	132
+忙完了吗	mang wan le ma	120
+忙完再说	mang wan zai shuo	120
+毛巾	mao jin	120
+帽子	mao zi	120
+没办法了	mei ban fa le	132
+每次	mei ci	132
+没错	mei cuo	137
+没电了	mei dian le	124
+每个	mei ge	128
+每个人	mei ge ren	137
+没关系的	mei guan xi de	137
+美国	mei guo	124
+美好	mei hao	120
+没看到	mei kan dao	137
+没看见	mei kan jian	132
+没空	mei kong	132
+美丽	mei li	120
+每年	mei nian	132
+没人	mei ren	128
+每日	mei ri	128
+没事吧	mei shi ba	137
+没事儿	mei shi er	137
+没时间了	mei shi jian le	132
+没事就好	mei shi jiu hao	132
+没事没事	mei shi mei shi	132
+每天	mei tian	132
+每天都	mei tian dou	124
+每天早上	mei tian zao shang	128
+没听到	mei ting dao	132
+没听清	mei ting qing	137
+没问题的	mei wen ti de	137
+没想到	mei xiang dao	137
+没意思	mei yi si	128
+每一天	mei yi tian	120
+没有啊	mei you a	132
+没有了	mei you le	137
+没有吗	mei you ma	137
+没有什么	mei you shen me	137
+没有时间	mei you shi jian	137
+没有收到	mei you shou dao	124
+没有收到消息	mei you shou dao xiao xi	120
+没有问题	mei you wen ti	137
+每月	mei yue	132
+每周	mei zhou	128
+每周一	mei zhou yi	120
+门店	men dian	128
+门口	men kou	128
+米粉	mi fen	128
+密码保护	mi ma bao hu	120
+面包	mian bao	128
+免费	mian fei	128
+面食	mian shi	128
+面试	mian shi	135
+面条	mian tiao	128
+绵阳	mian yang	124
+明白	ming bai	137
+名称	ming cheng	120
+明年	ming nian	132
+明年见	ming nian jian	128
+明天几点	ming tian ji dian	132
+明天天气怎么样	ming tian tian qi zen me yang	120
+明天下午	ming tian xia wu	137
+明天有空	ming tian you kong	132
+明天有空吗	ming tian you kong ma	124
+明天再聊	ming tian zai liao	124
+明天再说	ming tian zai shuo	137
+明天早上	ming tian zao shang	137
+明天中午	ming tian zhong wu	128
+明晚	ming wan	128
+明早	ming zao	128
+默认	mo ren	124
+默认值	mo ren zhi	124
+模式	mo shi	124
+目标	mu biao	124
+目的	mu di	120
+目的地	mu di di	128
+目前	mu qian	132
+母亲	mu qin	128
+母亲节	mu qin jie	128
+那边	na bian	132
+那次	na ci	120
+哪儿	na er	137
+那儿	na er	132
+哪个	na ge	137
+那好吧	na hao ba	137
+那就	na jiu	137
+那就好	na jiu hao	137
+哪里	na li	137
+哪里人	na li ren	120
+那么	na me	137
+那么多	na me duo	137
+那么久	na me jiu	132
+那是	na shi	120
+那是什么	na shi shen me	132
+那些	na xie	137
+哪些	na xie	137
+那行	na xing	132
+那样	na yang	137
+哪一天	na yi tian	132
+哪种	na zhong	137
+奶茶	nai cha	128
+难道	nan dao	120
+南方	nan fang	124
+难过	nan guo	128
+男孩子	nan hai zi	120
+南京	nan jing	124
+南宁	nan ning	124
+男生	nan sheng	128
+南通	nan tong	124
+内存	nei cun	124
+内核	nei he	124
+内蒙古	nei meng gu	124
+内容简介	nei rong jian jie	124
+内置	nei zhi	120
+能不能帮我	neng bu neng bang wo	137
+能够	neng gou	137
+能用	neng yong	120
+你别着急	ni bie zhao ji	120
+你吃饭了吗	ni chi fan le ma	132
+你吃了吗	ni chi le ma	124
+你到家了吗	ni dao jia le ma	132
+你到了吗	ni dao le ma	132
+你到了没	ni dao le mei	128
+你的	ni de	137
+你还好吗	ni hai hao ma	132
+你还在吗	ni hai zai ma	124
+你好请问	ni hao qing wen	120
+你觉得	ni jue de	137
+你看	ni kan	137
+你看一下	ni kan yi xia	120
+你可以	ni ke yi	137
+你忙吧	ni mang ba	132
+你那里	ni na li	120
+你呢	ni ne	137
+你什么时候到	ni shen me shi hou dao	120
+你是	ni shi	137
+你睡了吗	ni shui le ma	132
+你说	ni shuo	137
+你说的	ni shuo de	132
+你先忙	ni xian mang	132
+你现在在干嘛	ni xian zai zai gan ma	124
+你现在在哪	ni xian zai zai na	124
+你想	ni xiang	137
+你要	ni yao	137
+你要不要	ni yao bu yao	132
+你有	ni you	137
+你在	ni zai	137
+你在干嘛	ni zai gan ma	137
+你在干啥	ni zai gan sha	132
+你在干什么	ni zai gan shen me	137
+你在吗	ni zai ma	137
+你在忙吗	ni zai mang ma	124
+你在哪	ni zai na	137
+你在哪儿	ni zai na er	132
+你在做什么	ni zai zuo shen me	124
+你怎么啦	ni zen me la	132
+你怎么了	ni zen me le	137
+你怎么知道	ni zen me zhi dao	132
+你知道	ni zhi dao	137
+你知道吗	ni zhi dao ma	137
+年初	nian chu	128
+年底	nian di	128
+年级	nian ji	124
+年轻	nian qing	120
+年轻人	nian qing ren	120
+宁波	ning bo	124
+柠檬	ning meng	128
+宁夏	ning xia	124
+牛肉	niu rou	128
+农村	nong cun	124
+女孩子	nv hai zi	120
+女生	nv sheng	128
+哦哦	o o	124
+拍照	pai zhao	124
+旁边	pang bian	132
+跑步	pao bu	132
+跑步机	pao bu ji	120
+配置	pei zhi	124
+朋友圈	peng you quan	128
+皮肤	pi fu	124
+匹配	pi pei	124
+披萨	pi sa	128
+便宜	pian yi	128
+票据	piao ju	128
+漂亮	piao liang	128
+拼写	pin xie	124
+拼音输入法	pin yin shu ru fa	124
+平安	ping an	128
+平板	ping ban	124
+平板电脑	ping ban dian nao	124
+屏保	ping bao	120
+屏幕截图	ping mu jie tu	124
+乒乓球	ping pang qiu	124
+平时	ping shi	132
+葡萄	pu tao	128
+汽车	qi che	128
+起床了	qi chuang le	124
+起来	qi lai	137
+其实	qi shi	137
+其实是	qi shi shi	132
+其他	qi ta	137
+其他人	qi ta ren	137
+气温	qi wen	128
+企业	qi ye	124
+企业版	qi ye ban	120
+七月份	qi yue fen	120
+其中	qi zhong	132
+妻子	qi zi	128
+签到	qian dao	124
+前端	qian duan	120
+前后	qian hou	120
+前几天	qian ji tian	128
+前面	qian mian	132
+签名	qian ming	124
+浅色	qian se	124
+签字	qian zi	124
+巧克力	qiao ke li	128
+切换	qie huan	124
+亲爱的	qin ai de	128
+亲朋好友	qin peng hao you	120
+亲戚	qin qi	128
+亲人	qin ren	128
+青菜	qing cai	128
+请查收	qing cha shou	124
+清晨	qing chen	128
+清楚了	qing chu le	132
+青岛	qing dao	124
+请多关照	qing duo guan zhao	120
+青海	qing hai	124
+请假	qing jia	124
+请假条	qing jia tiao	124
+请客	qing ke	132
+清空	qing kong	124
+情况	qing kuang	132
+清理	qing li	124
+清明节	qing ming jie	128
+请确认	qing que ren	124
+情人节	qing ren jie	128
+请稍等	qing shao deng	132
+请稍等一下	qing shao deng yi xia	132
+请稍后	qing shao hou	132
+晴天	qing tian	128
+请问一下	qing wen yi xia	124
+情绪	qing xu	132
+请注意	qing zhu yi	120
+秋天	qiu tian	128
+去吧	qu ba	137
+区别	qu bie	132
+取件码	qu jian ma	120
+去了	qu le	137
+去哪	qu na	132
+去哪里	qu na li	132
+去年	qu nian	132
+去上班	qu shang ban	124
+全部	quan bu	128
+全国	quan guo	128
+全键	quan jian	124
+全键盘	quan jian pan	124
+全拼	quan pin	124
+权限	quan xian	124
+全选	quan xuan	124
+泉州	quan zhou	124
+确定	que ding	137
+确定了	que ding le	124
+确认密码	que ren mi ma	124
+确认一下	que ren yi xia	128
+确实	que shi	137
+群里	qun li	128
+群聊	qun liao	128
+群消息	qun xiao xi	124
+然而	ran er	137
+让我看看	rang wo kan kan	132
+让我想想	rang wo xiang xiang	132
+热点	re dian	124
+热门	re men	124
+热水	re shui	128
+热水器	re shui qi	120
+人工智能	ren gong zhi neng	124
+任何	ren he	120
+人生	ren sheng	120
+认识	ren shi	132
+任务	ren wu	124
+人员	ren yuan	120
+认真	ren zhen	132
+认真学习	ren zhen xue xi	120
+日本	ri ben	124
+日常生活	ri chang sheng huo	120
+日常用品	ri chang yong pin	120
+日历	ri li	128
+日期	ri qi	128
+日期时间	ri qi shi jian	120
+日子	ri zi	128
+如果有问题	ru guo you wen ti	124
+如何	ru he	137
+入口	ru kou	128
+入职	ru zhi	124
+软件包	ruan jian bao	124
+软件更新	ruan jian geng xin	120
+软件工程	ruan jian gong cheng	120
+软件开发	ruan jian kai fa	124
+散步	san bu	124
+三个人	san ge ren	120
+三个小时	san ge xiao shi	128
+三亚	san ya	124
+三月份	san yue fen	120
+扫码	sao ma	128
+删除记录	shan chu ji lu	124
+删除数据	shan chu shu ju	120
+山东	shan dong	124
+山西	shan xi	124
+陕西	shan xi	124
+上班了	shang ban le	124
+上报	shang bao	120
+商场	shang chang	128
+上车	shang che	128
+上传文件	shang chuan wen jian	124
+商店	shang dian	128
+上个月	shang ge yue	128
+上海市	shang hai shi	124
+上课	shang ke	124
+上来	shang lai	137
+上面	shang mian	132
+商品	shang pin	128
+上去	shang qu	132
+上网	shang wang	124
+上下	shang xia	120
+上线	shang xian	124
+伤心	shang xin	128
+上学	shang xue	128
+上一个	shang yi ge	120
+上周	shang zhou	128
+稍后回复	shao hou hui fu	124
+稍后再试	shao hou zai shi	124
+烧烤	shao kao	128
+绍兴	shao xing	124
+设备	she bei	124
+设备信息	she bei xin xi	120
+舍不得	she bu de	128
+社会	she hui	120
+设计	she ji	124
+设计师	she ji shi	124
+社区	she qu	124
+设置好	she zhi hao	124
+设置里面	she zhi li mian	124
+设置密码	she zhi mi ma	124
+身边	shen bian	132
+身份	shen fen	120
+审核	shen he	124
+什么情况	shen me qing kuang	132
+什么事	shen me shi	137
+什么时候到	shen me shi hou dao	132
+什么时候来	shen me shi hou lai	132
+什么时候去	shen me shi hou qu	132
+什么时候下班	shen me shi hou xia ban	132
+什么时候有空	shen me shi hou you kong	137
+审批	shen pi	124
+申请	shen qing	124
+深色	shen se	124
+身体	shen ti	128
+身体健康	shen ti jian kang	128
+沈阳	shen yang	124
+甚至	shen zhi	132
+生病	sheng bing	128
+省份	sheng fen	124
+生活方式	sheng huo fang shi	124
+升级	sheng ji	124
+生气	sheng qi	128
+生日	sheng ri	128
+生日快乐啊	sheng ri kuai le a	120
+是啊	shi a	137
+失败	shi bai	128
+是不是	shi bu shi	137
+市场	shi chang	128
+是的	shi de	137
+是的是的	shi de shi de	124
+十二月份	shi er yue fen	120
+十分钟	shi fen zhong	128
+是否	shi fou	128
+是否确定	shi fou que ding	124
+师傅	shi fu	128
+时候	shi hou	137
+实际	shi ji	128
+石家庄	shi jia zhuang	124
+时间表	shi jian biao	128
+时间段	shi jian duan	124
+世界上	shi jie shang	120
+时刻	shi ke	120
+是吗	shi ma	137
+适配	shi pei	124
+视频	shi pin	124
+视频号	shi pin hao	124
+视频会议	shi pin hui yi	124
+视频聊天	shi pin liao tian	124
+视频通话	shi pin tong hua	124
+市区	shi qu	124
+是什么	shi shen me	137
+事实	shi shi	128
+事实上	shi shi shang	128
+食堂	shi tang	120
+食物	shi wu	120
+十五分钟	shi wu fen zhong	128
+实现	shi xian	128
+十一月份	shi yi yue fen	120
+使用方法	shi yong fang fa	124
+使用说明	shi yong shuo ming	124
+使用体验	shi yong ti yan	124
+使用中	shi yong zhong	120
+十月份	shi yue fen	120
+是这样的	shi zhe yang de	132
+市中心	shi zhong xin	124
+首次	shou ci	132
+收到了吗	shou dao le ma	132
+收到请回复	shou dao qing hui fu	124
+收到谢谢	shou dao xie xie	132
+手动	shou dong	124
+售后	shou hou	128
+收货	shou huo	128
+收货地址	shou huo di zhi	128
+手机号	shou ji hao	124
+手机没电	shou ji mei dian	120
+手机没电了	shou ji mei dian le	124
+手机系统	shou ji xi tong	124
+收件人	shou jian ren	128
+收款	shou kuan	120
+收起	shou qi	120
+收入	shou ru	124
+首先	shou xian	137
+手写	shou xie	124
+手写输入	shou xie shu ru	124
+首选	shou xuan	120
+首页	shou ye	124
+首字母	shou zi mu	120
+书包	shu bao	124
+书本	shu ben	124
+鼠标	shu biao	124
+蔬菜	shu cai	128
+书店	shu dian	124
+舒服	shu fu	128
+暑假	shu jia	124
+数据安全	shu ju an quan	124
+数据保护	shu ju bao hu	124
+数据分析	shu ju fen xi	120
+数据库	shu ju ku	124
+竖屏	shu ping	124
+输入方式	shu ru fang shi	124
+输入框	shu ru kuang	124
+输入内容	shu ru nei rong	120
+叔叔	shu shu	132
+薯条	shu tiao	128
+数学	shu xue	124
+数字	shu zi	124
+双击	shuang ji	124
+双拼	shuang pin	124
+睡不着	shui bu zhao	128
+水饺	shui jiao	120
+睡了	shui le	137
+睡了吗	shui le ma	132
+顺利	shun li	128
+说不定	shuo bu ding	137
+说的	shuo de	132
+说明	shuo ming	128
+说明一下	shuo ming yi xia	124
+说什么	shuo shen me	132
+说完	shuo wan	120
+说一声	shuo yi sheng	124
+说一下	shuo yi xia	132
+说一下吧	shuo yi xia ba	128
+四川	si chuan	124
+似乎	si hu	120
+司机	si ji	128
+四月份	si yue fen	120
+搜索	sou suo	124
+搜索结果	sou suo jie guo	124
+速度	su du	124
+宿舍	su she	124
+苏州	su zhou	124
+算了	suan le	132
+算了吧	suan le ba	132
+酸奶	suan nai	128
+随便	sui bian	120
+随便吧	sui bian ba	132
+随便看看	sui bian kan kan	120
+随便你	sui bian ni	120
+虽然	sui ran	137
+虽然说	sui ran shuo	120
+随时	sui shi	120
+随时都可以	sui shi dou ke yi	120
+随时联系	sui shi lian xi	120
+所以说	suo yi shuo	132
+所有	suo you	137
+所有人	suo you ren	137
+他的	ta de	137
+她的	ta de	137
+他呢	ta ne	137
+太棒了	tai bang le	137
+台北	tai bei	124
+太多	tai duo	137
+台风	tai feng	128
+太感谢了	tai gan xie le	124
+泰国	tai guo	124
+太好了	tai hao le	137
+太好了吧	tai hao le ba	120
+太客气了	tai ke qi le	132
+太忙了	tai mang le	120
+太热了	tai re le	128
+台湾	tai wan	124
+太晚了	tai wan le	137
+太阳	tai yang	128
+太原	tai yuan	124
+讨论	tao lun	128
+讨论一下	tao lun yi xia	124
+桃子	tao zi	128
+特别	te bie	137
+特殊	te shu	120
+提供	ti gong	128
+体检	ti jian	120
+提交	ti jiao	124
+提交成功	ti jiao cheng gong	120
+提示	ti shi	124
+提示音	ti shi yin	124
+提醒	ti xing	124
+体验	ti yan	124
+天安门	tian an men	124
+添加好友	tian jia hao you	124
+天津	tian jin	124
+天津市	tian jin shi	124
+天空	tian kong	128
+天气冷	tian qi leng	120
+天气预报	tian qi yu bao	128
+天气怎么样	tian qi zen me yang	132
+天气真好	tian qi zhen hao	120
+天天向上	tian tian xiang shang	120
+填写	tian xie	128
+条件	tiao jian	120
+跳绳	tiao sheng	124
+调试	tiao shi	124
+跳舞	tiao wu	124
+调整	tiao zheng	124
+停车	ting che	128
+停车场	ting che chang	128
+听歌	ting ge	124
+挺好的	ting hao de	120
+听课	ting ke	124
+听说	ting shuo	132
+同伴	tong ban	128
+同步	tong bu	124
+通常	tong chang	128
+通过	tong guo	128
+通过了	tong guo le	124
+统计	tong ji	124
+同事	tong shi	132
+同时	tong shi	135
+同学	tong xue	132
+同学们	tong xue men	128
+通讯录	tong xun lu	120
+同样	tong yang	132
+同样的	tong yang de	128
+同样是	tong yang shi	128
+同意	tong yi	132
+同一个	tong yi ge	128
+同志	tong zhi	128
+通知一下	tong zhi yi xia	124
+同桌	tong zhuo	128
+头发	tou fa	128
+头疼	tou teng	128
+头痛	tou tong	120
+头像	tou xiang	124
+图表	tu biao	124
+图标	tu biao	132
+土豆	tu dou	128
+突然	tu ran	137
+突然想起	tu ran xiang qi	120
+图书	tu shu	124
+图书馆	tu shu guan	124
+团队	tuan dui	124
+退出	tui chu	128
+退货	tui huo	128
+推荐	tui jian	124
+退款	tui kuan	128
+外出	wai chu	120
+外公	wai gong	128
+外卖到了	wai mai dao le	120
+外面	wai mian	132
+外婆	wai po	128
+晚安好梦	wan an hao meng	124
+晚安啦	wan an la	137
+晚餐	wan can	128
+完成	wan cheng	128
+晚点	wan dian	137
+晚点到	wan dian dao	128
+晚点见	wan dian jian	137
+晚点聊	wan dian liao	132
+晚点再说	wan dian zai shuo	132
+晚饭吃了吗	wan fan chi le ma	132
+完全	wan quan	132
+晚上吃什么	wan shang chi shen me	132
+晚上睡觉	wan shang shui jiao	120
+万事如意	wan shi ru yi	128
+晚一点	wan yi dian	128
+完整	wan zheng	124
+忘记	wang ji	132
+忘记密码	wang ji mi ma	128
+忘了	wang le	137
+网络安全	wang luo an quan	124
+网络连接	wang luo lian jie	124
+网盘	wang pan	124
+往上	wang shang	120
+网速	wang su	124
+往下	wang xia	120
+网页	wang ye	124
+网约车	wang yue che	128
+网站	wang zhan	124
+网址	wang zhi	124
+为何	wei he	137
+未接来电	wei jie lai dian	124
+围巾	wei jin	120
+未来	wei lai	132
+为了	wei le	132
+为什么会这样	wei shen me hui zhe yang	132
+卫生间	wei sheng jian	128
+微信号	wei xin hao	124
+微信群	wei xin qun	124
+微信支付	wei xin zhi fu	128
+位置	wei zhi	128
+文本	wen ben	124
+文本编辑	wen ben bian ji	120
+问答	wen da	124
+文档	wen dang	124
+温度	wen du	128
+文化	wen hua	124
+文件大小	wen jian da xiao	120
+文件管理	wen jian guan li	124
+文件夹	wen jian jia	124
+文件名	wen jian ming	124
+温暖	wen nuan	120
+问题解决了	wen ti jie jue le	120
+问一下	wen yi xia	124
+文章	wen zhang	124
+温州	wen zhou	124
+我爱你们	wo ai ni men	132
+我不懂	wo bu dong	132
+我不会	wo bu hui	132
+我不确定	wo bu que ding	132
+我不想	wo bu xiang	132
+我不知道	wo bu zhi dao	137
+我到了再联系你	wo dao le zai lian xi ni	132
+我到楼下了	wo dao lou xia le	132
+我的	wo de	137
+我的天	wo de tian	120
+我的天啊	wo de tian a	120
+我等你	wo deng ni	132
+我都可以	wo dou ke yi	132
+我发给你	wo fa gei ni	132
+我跟你说	wo gen ni shuo	132
+我还	wo hai	137
+我还没到	wo hai mei dao	132
+我还以为	wo hai yi wei	132
+我和	wo he	137
+我会	wo hui	137
+我就	wo jiu	137
+我觉得可以	wo jue de ke yi	132
+我看	wo kan	137
+我看看	wo kan kan	137
+我可以	wo ke yi	137
+我来	wo lai	137
+我来了	wo lai le	132
+我马上回来	wo ma shang hui lai	132
+我马上就到	wo ma shang jiu dao	132
+我马上来	wo ma shang lai	120
+我没看到	wo mei kan dao	132
+我没事	wo mei shi	132
+我没有	wo mei you	137
+我们的	wo men de	137
+我们家	wo men jia	137
+我明白了	wo ming bai le	137
+我呢	wo ne	137
+我能	wo neng	137
+我去	wo qu	137
+我去看看	wo qu kan kan	120
+我是	wo shi	137
+卧室	wo shi	128
+我试试	wo shi shi	120
+我试一下	wo shi yi xia	120
+我说	wo shuo	137
+我喜欢你	wo xi huan ni	132
+我先去忙了	wo xian qu mang le	132
+我先睡了	wo xian shui le	132
+我先走了	wo xian zou le	132
+我想吃	wo xiang chi	120
+我想回家	wo xiang hui jia	120
+我想看看	wo xiang kan kan	132
+我想问一下	wo xiang wen yi xia	132
+我想知道	wo xiang zhi dao	132
+我要	wo yao	137
+我也	wo ye	137
+我也不知道啊	wo ye bu zhi dao a	132
+我也觉得	wo ye jue de	132
+我也是啊	wo ye shi a	120
+我也是这么想的	wo ye shi zhe me xiang de	132
+我也想去	wo ye xiang qu	120
+我有	wo you	137
+我在	wo zai	137
+我在家	wo zai jia	132
+我在路上	wo zai lu shang	132
+我在上班	wo zai shang ban	132
+我这里	wo zhe li	120
+我知道啦	wo zhi dao la	124
+我知道了	wo zhi dao le	137
+我自己	wo zi ji	137
+我走了	wo zou le	132
+五笔输入法	wu bi shu ru fa	124
+午餐	wu can	128
+无法	wu fa	124
+无法连接	wu fa lian jie	124
+无法使用	wu fa shi yong	124
+午饭时间	wu fan shi jian	120
+五分钟	wu fen zhong	128
+武汉	wu han	124
+午后	wu hou	128
+物理	wu li	124
+无聊	wu liao	128
+物流	wu liu	128
+乌鲁木齐	wu lu mu qi	124
+午睡	wu shui	128
+无所谓	wu suo wei	120
+无锡	wu xi	124
+午休	wu xiu	128
+五月份	wu yue fen	120
+西边	xi bian	132
+西瓜	xi gua	128
+西红柿	xi hong shi	128
+西湖	xi hu	124
+喜欢吃	xi huan chi	120
+喜欢你	xi huan ni	128
+西宁	xi ning	124
+洗手间	xi shou jian	128
+希望	xi wang	137
+希望大家	xi wang da jia	120
+希望你	xi wang ni	128
+嘻嘻	xi xi	124
+洗衣服	xi yi fu	128
+洗衣机	xi yi ji	120
+西藏	xi zang	124
+洗澡	xi zao	128
+下班了吗	xia ban le ma	132
+下班时间	xia ban shi jian	124
+下车	xia che	128
+下次再说	xia ci zai shuo	124
+下单	xia dan	128
+下个星期	xia ge xing qi	120
+下个月	xia ge yue	128
+夏季	xia ji	120
+下课	xia ke	124
+下来	xia lai	137
+厦门	xia men	124
+下面	xia mian	132
+下去	xia qu	132
+夏天	xia tian	128
+下午茶	xia wu cha	120
+下午好	xia wu hao	128
+下午见	xia wu jian	128
+下雪	xia xue	128
+下一个	xia yi ge	120
+下雨	xia yu	128
+下雨了	xia yu le	128
+下载地址	xia zai di zhi	124
+下载链接	xia zai lian jie	124
+下载失败	xia zai shi bai	124
+下载速度	xia zai su du	124
+下载完成	xia zai wan cheng	124
+下载中	xia zai zhong	120
+下周	xia zhou	128
+先回去	xian hui qu	120
+现金	xian jin	128
+先去	xian qu	137
+显示	xian shi	124
+显示器	xian shi qi	124
+现在几点	xian zai ji dian	132
+现在开始	xian zai kai shi	132
+现在可以吗	xian zai ke yi ma	124
+先这样	xian zhe yang	120
+先这样吧	xian zhe yang ba	120
+相册	xiang ce	124
+相处	xiang chu	120
+相当	xiang dang	120
+香港	xiang gang	124
+相关	xiang guan	128
+相关文章	xiang guan wen zhang	120
+相互	xiang hu	120
+相机	xiang ji	124
+项目	xiang mu	124
+项目管理	xiang mu guan li	120
+项目经理	xiang mu jing li	124
+项目组	xiang mu zu	124
+想你了	xiang ni le	120
+想起来	xiang qi lai	120
+详情	xiang qing	124
+像是	xiang shi	128
+相同	xiang tong	128
+详细	xiang xi	124
+详细信息	xiang xi xin xi	120
+相信	xiang xin	137
+相信你	xiang xin ni	128
+相信我	xiang xin wo	128
+相信自己	xiang xin zi ji	128
+响应	xiang ying	124
+小狗	xiao gou	120
+效果	xiao guo	124
+小孩	xiao hai	128
+小孩子	xiao hai zi	128
+小伙伴	xiao huo ban	120
+小路	xiao lu	128
+效率	xiao lv	124
+小猫	xiao mao	120
+小朋友	xiao peng you	128
+小区	xiao qu	128
+小时候	xiao shi hou	128
+小时前	xiao shi qian	124
+小写	xiao xie	120
+小心	xiao xin	137
+小心点	xiao xin dian	128
+小学	xiao xue	124
+小学生	xiao xue sheng	124
+小雨	xiao yu	128
+校园	xiao yuan	124
+谢啦	xie la	137
+谢谢啊	xie xie a	137
+谢谢关心	xie xie guan xin	124
+谢谢合作	xie xie he zuo	120
+谢谢啦	xie xie la	137
+谢谢老板	xie xie lao ban	120
+谢谢了	xie xie le	137
+谢谢理解	xie xie li jie	124
+谢谢你的帮助	xie xie ni de bang zhu	132
+谢谢你的关心	xie xie ni de guan xin	124
+谢谢你的支持	xie xie ni de zhi chi	120
+谢谢您	xie xie nin	132
+谢谢提醒	xie xie ti xing	132
+谢谢支持	xie xie zhi chi	124
+卸载	xie zai	124
+鞋子	xie zi	128
+写作业	xie zuo ye	124
+信号	xin hao	124
+新婚快乐	xin hun kuai le	128
+新加坡	xin jia po	124
+新疆	xin jiang	124
+辛苦	xin ku	137
+辛苦大家了	xin ku da jia le	120
+辛苦啦	xin ku la	128
+辛苦你了	xin ku ni le	137
+心里	xin li	132
+新年	xin nian	128
+新年好	xin nian hao	128
+新朋友	xin peng you	120
+心情	xin qing	132
+心疼	xin teng	128
+新闻	xin wen	124
+信息	xin xi	124
+信息安全	xin xi an quan	120
+心想事成	xin xiang shi cheng	128
+信用卡	xin yong ka	128
+行啊	xing a	132
+行吧	xing ba	137
+行不行	xing bu xing	132
+幸福	xing fu	128
+行了	xing le	137
+行吗	xing ma	137
+性能	xing neng	124
+星期二	xing qi er	128
+星期几	xing qi ji	120
+星期六	xing qi liu	128
+星期日	xing qi ri	128
+星期三	xing qi san	128
+星期四	xing qi si	128
+星期天	xing qi tian	128
+星期五	xing qi wu	128
+星期一	xing qi yi	128
+星星	xing xing	128
+兄弟	xiong di	132
+兄弟姐妹	xiong di jie mei	132
+兄妹	xiong mei	128
+修改	xiu gai	124
+休假	xiu jia	128
+休息	xiu xi	137
+休息日	xiu xi ri	128
+休息一下	xiu xi yi xia	120
+休闲	xiu xian	120
+许多	xu duo	120
+需求	xu qiu	124
+需求分析	xu qiu fen xi	120
+徐州	xu zhou	124
+选词	xuan ci	124
+选项	xuan xiang	124
+选中	xuan zhong	124
+学会	xue hui	120
+学期	xue qi	124
+学习能力	xue xi neng li	120
+学习一下	xue xi yi xia	124
+牙齿	ya chi	120
+牙刷	ya shua	120
+压缩	ya suo	120
+丫头	ya tou	128
+眼睛	yan jing	128
+眼镜	yan jing	120
+研究	yan jiu	124
+研究生	yan jiu sheng	124
+颜色	yan se	124
+烟台	yan tai	124
+演员	yan yuan	124
+阳光	yang guang	120
+羊肉	yang rou	128
+扬州	yang zhou	124
+要不	yao bu	137
+要不然	yao bu ran	137
+要不要	yao bu yao	137
+要求	yao qiu	124
+要是	yao shi	137
+页面	ye mian	124
+也是	ye shi	137
+夜晚	ye wan	120
+业务	ye wu	124
+夜宵	ye xiao	128
+也许	ye xu	137
+一般	yi ban	137
+一般来说	yi ban lai shuo	128
+一杯	yi bei	120
+一本	yi ben	120
+一边	yi bian	137
+一部分	yi bu fen	120
+异常	yi chang	124
+一次	yi ci	137
+意大利	yi da li	124
+一点	yi dian	137
+一点点	yi dian dian	137
+一定	yi ding	137
+一定会	yi ding hui	132
+一定可以	yi ding ke yi	120
+一定是	yi ding shi	128
+一定要	yi ding yao	128
+一定要记得	yi ding yao ji de	120
+一定要注意安全	yi ding yao zhu yi an quan	120
+移动	yi dong	120
+移动设备	yi dong she bei	120
+一段时间	yi duan shi jian	128
+一方面	yi fang mian	132
+一份	yi fen	120
+一分钟	yi fen zhong	137
+衣服	yi fu	128
+衣服鞋子	yi fu xie zi	120
+一个人	yi ge ren	137
+一个小时	yi ge xiao shi	128
+一个月	yi ge yue	137
+一共	yi gong	132
+衣柜	yi gui	128
+以后	yi hou	137
+以后再聊	yi hou zai liao	120
+以后再说	yi hou zai shuo	128
+一会	yi hui	137
+一会儿见	yi hui er jian	128
+一会儿就到	yi hui er jiu dao	120
+一会儿再说	yi hui er zai shuo	124
+一会见	yi hui jian	132
+一会就到	yi hui jiu dao	132
+一会再聊	yi hui zai liao	120
+以及	yi ji	137
+衣架	yi jia	120
+一件	yi jian	120
+一件事	yi jian shi	132
+已经到了	yi jing dao le	132
+已经完成	yi jing wan cheng	124
+一开始	yi kai shi	132
+医疗	yi liao	120
+一路上	yi lu shang	120
+一路顺风	yi lu shun feng	132
+一路顺利	yi lu shun li	128
+一年	yi nian	137
+一起吃饭	yi qi chi fan	132
+一起吃饭吧	yi qi chi fan ba	120
+一起出去玩	yi qi chu qu wan	120
+一起去	yi qi qu	137
+一起去吧	yi qi qu ba	132
+以前	yi qian	137
+一切	yi qie	132
+一切顺利	yi qie shun li	128
+医生	yi sheng	128
+一声	yi sheng	120
+已收到	yi shou dao	124
+意思	yi si	137
+一台	yi tai	120
+一天	yi tian	137
+一条	yi tiao	120
+已完成	yi wan cheng	124
+一下	yi xia	137
+一下就好	yi xia jiu hao	120
+一下子	yi xia zi	137
+一些	yi xie	137
+一样的	yi yang de	137
+医院	yi yuan	128
+一月份	yi yue fen	120
+一张	yi zhang	120
+一直	yi zhi	137
+一直在	yi zhi zai	128
+一周	yi zhou	128
+银川	yin chuan	124
+因此	yin ci	132
+银行卡	yin hang ka	128
+音量	yin liang	124
+饮料	yin liao	128
+隐私安全	yin si an quan	124
+隐私设置	yin si she zhi	120
+隐私政策	yin si zheng ce	124
+阴天	yin tian	128
+因为有你	yin wei you ni	120
+音效	yin xiao	124
+饮用水	yin yong shui	120
+应该是	ying gai shi	128
+英国	ying guo	124
+英文输入	ying wen shu ru	124
+影响	ying xiang	128
+应用程序	ying yong cheng xu	124
+应用商店	ying yong shang dian	124
+应用设置	ying yong she zhi	124
+英语	ying yu	124
+用户界面	yong hu jie mian	120
+有必要	you bi yao	128
+右边	you bian	132
+有道理	you dao li	132
+有的	you de	137
+有点	you dian	137
+有点忙	you dian mang	128
+有点事	you dian shi	132
+有关	you guan	128
+优化	you hua	124
+优惠	you hui	128
+优惠券	you hui quan	128
+有机会	you ji hui	128
+邮件	you jian	124
+邮件地址	you jian di zhi	124
+游客	you ke	128
+有空聊	you kong liao	132
+有空吗	you kong ma	132
+有空再聊	you kong zai liao	132
+有没有	you mei you	137
+有没有人	you mei you ren	132
+有没有时间	you mei you shi jian	132
+尤其	you qi	132
+有人	you ren	137
+有什么	you shen me	137
+有什么事	you shen me shi	132
+有什么事情	you shen me shi qing	132
+有什么问题	you shen me wen ti	124
+有事	you shi	137
+有时	you shi	132
+有时候	you shi hou	137
+有时间	you shi jian	137
+有事吗	you shi ma	132
+有问题	you wen ti	132
+有问题吗	you wen ti ma	124
+游戏	you xi	124
+有消息	you xiao xi	132
+有些	you xie	137
+有需要	you xu yao	120
+有一点	you yi dian	120
+有一个	you yi ge	120
+有一个问题	you yi ge wen ti	120
+有意思	you yi si	137
+游泳	you yong	124
+有用	you yong	128
+余额	yu e	128
+预览	yu lan	124
+羽毛球	yu mao qiu	124
+雨伞	yu san	128
+浴室	yu shi	128
+雨天	yu tian	128
+语文	yu wen	124
+预习	yu xi	124
+语音输入	yu yin shu ru	124
+语音通话	yu yin tong hua	124
+语音消息	yu yin xiao xi	124
+预约	yu yue	128
+源代码	yuan dai ma	124
+元旦	yuan dan	128
+原来	yuan lai	132
+源码	yuan ma	124
+元宵节	yuan xiao jie	128
+愿意	yuan yi	132
+月初	yue chu	128
+月底	yue di	128
+阅读	yue du	124
+月光	yue guang	128
+月亮	yue liang	128
+运动	yun dong	132
+运动会	yun dong hui	120
+云端	yun duan	124
+云南	yun nan	124
+运行	yun xing	124
+运行速度	yun xing su du	124
+允许	yun xu	124
+运营	yun ying	124
+运营商	yun ying shang	124
+在不在	zai bu zai	124
+在的	zai de	137
+在干嘛	zai gan ma	137
+在干啥	zai gan sha	132
+在干什么	zai gan shen me	137
+在工作	zai gong zuo	132
+在家	zai jia	137
+在家吗	zai jia ma	132
+再看看	zai kan kan	132
+再来	zai lai	132
+再联系	zai lian xi	132
+在吗	zai ma	137
+在哪	zai na	137
+在那	zai na	120
+在哪儿	zai na er	132
+在上班	zai shang ban	132
+再试一次	zai shi yi ci	124
+再说	zai shuo	132
+再说吧	zai shuo ba	120
+在线	zai xian	124
+在一起	zai yi qi	137
+在这	zai zhe	120
+在这里	zai zhe li	120
+在做什么	zai zuo shen me	132
+暂时	zan shi	120
+暂停	zan ting	120
+早餐	zao can	128
+早餐店	zao can dian	120
+早晨	zao chen	128
+早点	zao dian	137
+早点回来	zao dian hui lai	132
+早点睡	zao dian shui	132
+早点睡吧	zao dian shui ba	132
+早点睡觉	zao dian shui jiao	120
+早点下班	zao dian xia ban	120
+早点休息	zao dian xiu xi	137
+早饭吃了吗	zao fan chi le ma	137
+早就	zao jiu	132
+早就知道	zao jiu zhi dao	120
+早起	zao qi	120
+早上好啊	zao shang hao a	124
+早睡早起	zao shui zao qi	120
+早一点	zao yi dian	128
+早知道	zao zhi dao	120
+责任	ze ren	124
+怎么办啊	zen me ban a	132
+怎么回事啊	zen me hui shi a	132
+怎么回事儿	zen me hui shi er	132
+怎么可能	zen me ke neng	132
+怎么啦	zen me la	137
+怎么了	zen me le	137
+怎么弄	zen me nong	132
+怎么去	zen me qu	120
+怎么说	zen me shuo	137
+怎么样了	zen me yang le	120
+怎么用	zen me yong	132
+怎么走	zen me zou	120
+怎么做	zen me zuo	137
+怎样	zen yang	137
+增加	zeng jia	128
+增长	zeng zhang	120
+展开	zhan kai	120
+站台	zhan tai	128
+丈夫	zhang fu	128
+账号	zhang hao	128
+账号密码	zhang hao mi ma	124
+账户	zhang hu	128
+找不到	zhao bu dao	137
+找到	zhao dao	137
+找到了	zhao dao le	137
+照片	zhao pian	124
+招聘	zhao pin	124
+这边	zhe bian	132
+这次	zhe ci	120
+这次是	zhe ci shi	120
+这儿	zhe er	132
+这个时候	zhe ge shi hou	120
+这个星期	zhe ge xing qi	120
+这个月	zhe ge yue	128
+这几个月	zhe ji ge yue	120
+这几天	zhe ji tian	128
+这几天怎么样	zhe ji tian zen me yang	120
+这件事	zhe jian shi	132
+浙江	zhe jiang	124
+这就来	zhe jiu lai	132
+这两天	zhe liang tian	128
+这两天有点忙	zhe liang tian you dian mang	132
+这么	zhe me	137
+这么多	zhe me duo	137
+这么久	zhe me jiu	132
+这么快	zhe me kuai	120
+这么晚了	zhe me wan le	132
+这么早	zhe me zao	120
+这是	zhe shi	120
+这是什么	zhe shi shen me	132
+这是什么东西	zhe shi shen me dong xi	132
+这些	zhe xie	137
+这样	zhe yang	137
+这样啊	zhe yang a	137
+这样吧	zhe yang ba	137
+这样子	zhe yang zi	137
+这一点	zhe yi dian	132
+这一年	zhe yi nian	120
+这周	zhe zhou	128
+真不错	zhen bu cuo	120
+真的	zhen de	137
+真的很好	zhen de hen hao	120
+真的假的	zhen de jia de	132
+真的么	zhen de me	137
+震动	zhen dong	124
+振动	zhen dong	124
+真好	zhen hao	137
+真是	zhen shi	137
+真心	zhen xin	120
+真正的	zhen zheng de	120
+正常	zheng chang	128
+正常使用	zheng chang shi yong	124
+整个	zheng ge	128
+正好	zheng hao	128
+正好是	zheng hao shi	120
+证明	zheng ming	128
+正确	zheng que	124
+正是	zheng shi	128
+正式	zheng shi	134
+正式版	zheng shi ban	124
+整体	zheng ti	128
+正在开会	zheng zai kai hui	124
+正在路上	zheng zai lu shang	120
+正在上班	zheng zai shang ban	124
+正在输入	zheng zai shu ru	124
+郑州	zheng zhou	124
+支持一下	zhi chi yi xia	124
+知道	zhi dao	137
+支付	zhi fu	128
+支付宝	zhi fu bao	128
+之后	zhi hou	137
+直接	zhi jie	137
+质量	zhi liang	128
+智能	zhi neng	124
+智能手机	zhi neng shou ji	120
+之前	zhi qian	137
+只是	zhi shi	137
+知识	zhi shi	124
+植物	zhi wu	120
+只要	zhi yao	137
+只要是	zhi yao shi	128
+只有	zhi you	137
+中国人民	zhong guo ren min	124
+中华	zhong hua	124
+中间	zhong jian	132
+中考	zhong kao	124
+中秋节	zhong qiu jie	128
+中秋快乐	zhong qiu kuai le	128
+中山	zhong shan	124
+中文输入法	zhong wen shu ru fa	124
+中午吃什么	zhong wu chi shen me	132
+中午好	zhong wu hao	128
+中午见	zhong wu jian	128
+中心	zhong xin	120
+中学	zhong xue	124
+中学生	zhong xue sheng	124
+中英文	zhong ying wen	124
+终于	zhong yu	137
+终于到了	zhong yu dao le	132
+周边	zhou bian	128
+周二	zhou er	128
+周几	zhou ji	120
+周几见	zhou ji jian	132
+周六	zhou liu	128
+周末见	zhou mo jian	128
+周末快乐	zhou mo kuai le	128
+周末去玩	zhou mo qu wan	124
+周末有空吗	zhou mo you kong ma	120
+周末愉快	zhou mo yu kuai	128
+周年	zhou nian	128
+周日	zhou ri	128
+周三	zhou san	128
+周四	zhou si	128
+周围	zhou wei	128
+周五	zhou wu	128
+周一	zhou yi	128
+注册	zhu ce	128
+祝大家	zhu da jia	120
+祝福	zhu fu	128
+珠海	zhu hai	124
+祝你	zhu ni	120
+祝你好运	zhu ni hao yun	124
+祝你生日快乐	zhu ni sheng ri kuai le	128
+祝你幸福	zhu ni xing fu	124
+猪肉	zhu rou	128
+主要	zhu yao	137
+主要是	zhu yao shi	128
+主要原因	zhu yao yuan yin	132
+主页	zhu ye	124
+注意	zhu yi	137
+注意保暖	zhu yi bao nuan	128
+注意身体	zhu yi shen ti	137
+注意事项	zhu yi shi xiang	128
+注意休息	zhu yi xiu xi	132
+转账	zhuan zhang	128
+状态	zhuang tai	124
+状态栏	zhuang tai lan	124
+状态正常	zhuang tai zheng chang	120
+准时	zhun shi	132
+自从	zi cong	132
+自定义	zi ding yi	124
+自动	zi dong	124
+自动保存	zi dong bao cun	120
+自动更新	zi dong geng xin	124
+自动下载	zi dong xia zai	124
+字符	zi fu	124
+字号	zi hao	124
+自己	zi ji	137
+自己的	zi ji de	137
+自己人	zi ji ren	128
+自己做	zi ji zuo	120
+资料	zi liao	124
+资料库	zi liao ku	124
+字母	zi mu	124
+自然	zi ran	132
+字体	zi ti	124
+自行车	zi xing che	128
+咨询	zi xun	124
+自由	zi you	132
+总结	zong jie	124
+总结一下	zong jie yi xia	124
+总经理	zong jing li	120
+总之	zong zhi	128
+走吧	zou ba	137
+走到	zou dao	128
+走了	zou le	137
+走路	zou lu	132
+足球	zu qiu	124
+组织	zu zhi	120
+最初	zui chu	132
+最好	zui hao	132
+最后	zui hou	137
+最近怎么样	zui jin zen me yang	132
+最新	zui xin	124
+最新版	zui xin ban	124
+最新版本	zui xin ban ben	124
+最终	zui zhong	124
+左边	zuo bian	132
+做菜	zuo cai	120
+坐地铁	zuo di tie	128
+做饭	zuo fan	120
+做好	zuo hao	128
+做好饭	zuo hao fan	120
+做什么	zuo shen me	132
+做事	zuo shi	132
+昨天下午	zuo tian xia wu	128
+昨晚	zuo wan	128
+作文	zuo wen	124
+作业	zuo ye	124
+作用	zuo yong	128
+左右	zuo you	120
+埃	ai	89
+皑	ai	89
+蔼	ai	89
+隘	ai	89
+鞍	an	89
+氨	an	89
+胺	an	89
+肮	ang	89
+盎	ang	89
+翱	ao	89
+懊	ao	89
+芭	ba	89
+捌	ba	89
+扒	ba	89
+笆	ba	89
+疤	ba	89
+跋	ba	89
+靶	ba	89
+耙	ba	89
+坝	ba	89
+佰	bai	89
+稗	bai	89
+斑	ban	103
+搬	ban	103
+扮	ban	103
+拌	ban	103
+阪	ban	96
+扳	ban	89
+颁	ban	89
+瓣	ban	89
+绊	ban	89
+榜	bang	103
+梆	bang	89
+膀	bang	89
+磅	bang	89
+蚌	bang	89
+镑	bang	89
+谤	bang	89
+苞	bao	89
+褒	bao	89
+雹	bao	89
+剥	bao	82
+卑	bei	89
+钡	bei	89
+狈	bei	89
+惫	bei	89
+焙	bei	89
+苯	ben	89
+崩	beng	89
+绷	beng	89
+甭	beng	89
+泵	beng	89
+蹦	beng	89
+迸	beng	89
+蚌	beng	82
+鄙	bi	89
+蓖	bi	89
+蔽	bi	89
+毙	bi	89
+毖	bi	89
+庇	bi	89
+痹	bi	89
+敝	bi	89
+陛	bi	89
+辟	bi	82
+贬	bian	89
+卞	bian	89
+辫	bian	89
+膘	biao	89
+瘪	bie	89
+濒	bin	89
+摈	bin	89
+柄	bing	89
+秉	bing	89
+炳	bing	89
+卜	bo	103
+菠	bo	89
+钵	bo	89
+铂	bo	89
+箔	bo	89
+帛	bo	89
+舶	bo	89
+膊	bo	89
+渤	bo	89
+哺	bu	89
+簿	bu	89
+埔	bu	89
+卜	bu	82
+睬	cai	89
+踩	cai	89
+蚕	can	89
+惭	can	89
+沧	cang	89
+参	cen	82
+茬	cha	89
+碴	cha	89
+搽	cha	89
+诧	cha	89
+豺	chai	89
+搀	chan	89
+掺	chan	89
+谗	chan	89
+铲	chan	89
+阐	chan	89
+颤	chan	89
+单	chan	82
+尝	chang	103
+肠	chang	103
+畅	chang	103
+猖	chang	89
+偿	chang	89
+敞	chang	89
+倡	chang	89
+嘲	chao	89
+掣	che	89
+澈	che	89
+郴	chen	89
+忱	chen	89
+澄	cheng	89
+逞	cheng	89
+骋	cheng	89
+秤	cheng	89
+弛	chi	89
+驰	chi	89
+耻	chi	89
+侈	chi	89
+炽	chi	89
+匙	chi	82
+涌	chong	82
+畴	chou	89
+踌	chou	89
+稠	chou	89
+绸	chou	89
+瞅	chou	89
+橱	chu	89
+躇	chu	89
+锄	chu	89
+雏	chu	89
+滁	chu	89
+矗	chu	89
+搐	chu	89
+揣	chuai	89
+椽	chuan	89
+喘	chuan	89
+疮	chuang	89
+幢	chuang	89
+闯	chuang	89
+炊	chui	89
+捶	chui	89
+锤	chui	89
+椎	chui	89
+椿	chun	89
+醇	chun	89
+淳	chun	89
+绰	chuo	89
+疵	ci	89
+茨	ci	89
+雌	ci	89
+赐	ci	89
+伺	ci	89
+差	ci	82
+葱	cong	89
+囱	cong	89
+凑	cou	89
+醋	cu	89
+簇	cu	89
+蹿	cuan	89
+篡	cuan	89
+瘁	cui	89
+粹	cui	89
+淬	cui	89
+磋	cuo	89
+撮	cuo	89
+瘩	da	89
+歹	dai	89
+傣	dai	89
+殆	dai	89
+逮	dai	89
+怠	dai	89
+大	dai	82
+儋	dan	96
+耽	dan	89
+郸	dan	89
+掸	dan	89
+氮	dan	89
+惮	dan	89
+诞	dan	89
+捣	dao	89
+蹈	dao	89
+祷	dao	89
+蹬	deng	89
+瞪	deng	89
+堤	di	89
+狄	di	89
+涤	di	89
+翟	di	89
+嫡	di	89
+缔	di	89
+掂	dian	89
+滇	dian	89
+碘	dian	89
+靛	dian	89
+佃	dian	89
+甸	dian	89
+惦	dian	89
+奠	dian	89
+淀	dian	89
+碉	diao	89
+叼	diao	89
+凋	diao	89
+刁	diao	89
+吊	diao	89
+钓	diao	89
+碟	die	89
+蝶	die	89
+迭	die	89
+谍	die	89
+叮	ding	89
+锭	ding	89
+侗	dong	89
+恫	dong	89
+兜	dou	89
+陡	dou	89
+痘	dou	89
+犊	du	89
+睹	du	89
+镀	du	89
+妒	du	89
+缎	duan	89
+墩	dun	89
+囤	dun	89
+钝	dun	89
+遁	dun	89
+掇	duo	89
+哆	duo	89
+垛	duo	89
+跺	duo	89
+舵	duo	89
+剁	duo	89
+惰	duo	89
+蛾	e	89
+峨	e	89
+讹	e	89
+娥	e	89
+厄	e	89
+扼	e	89
+遏	e	89
+洱	er	89
+贰	er	89
+筏	fa	89
+阀	fa	89
+珐	fa	89
+藩	fan	89
+帆	fan	89
+樊	fan	89
+矾	fan	89
+钒	fan	89
+贩	fan	89
+肪	fang	89
+妨	fang	89
+匪	fei	89
+诽	fei	89
+吠	fei	89
+沸	fei	89
+酚	fen	89
+吩	fen	89
+氛	fen	89
+坟	fen	89
+焚	fen	89
+汾	fen	89
+忿	fen	89
+粪	fen	89
+枫	feng	89
+烽	feng	89
+缝	feng	89
+讽	feng	89
+敷	fu	89
+孵	fu	89
+拂	fu	89
+辐	fu	89
+氟	fu	89
+伏	fu	89
+俘	fu	89
+涪	fu	89
+袱	fu	89
+弗	fu	89
+甫	fu	89
+抚	fu	89
+俯	fu	89
+釜	fu	89
+斧	fu	89
+腑	fu	89
+腐	fu	89
+赋	fu	89
+阜	fu	89
+讣	fu	89
+缚	fu	89
+咐	fu	89
+佛	fu	82
+脯	fu	82
+噶	ga	89
+咖	ga	82
+钙	gai	89
+溉	gai	89
+杆	gan	89
+柑	gan	89
+竿	gan	89
+肝	gan	89
+秆	gan	89
+赣	gan	89
+乾	gan	82
+冈	gang	89
+肛	gang	89
+杠	gang	89
+篙	gao	89
+皋	gao	89
+羔	gao	89
+镐	gao	89
+搁	ge	89
+戈	ge	89
+鸽	ge	89
+胳	ge	89
+疙	ge	89
+铬	ge	89
+咯	ge	89
+蛤	ge	82
+合	ge	82
+庚	geng	89
+羹	geng	89
+埂	geng	89
+耿	geng	89
+梗	geng	89
+颈	geng	82
+龚	gong	89
+巩	gong	89
+汞	gong	89
+拱	gong	89
+钩	gou	89
+勾	gou	89
+苟	gou	89
+垢	gou	89
+辜	gu	89
+菇	gu	89
+咕	gu	89
+箍	gu	89
+沽	gu	89
+蛊	gu	89
+剐	gua	89
+褂	gua	89
+拐	guai	89
+棺	guan	89
+灌	guan	89
+瑰	gui	89
+圭	gui	89
+硅	gui	89
+闺	gui	89
+诡	gui	89
+癸	gui	89
+跪	gui	89
+刽	gui	89
+辊	gun	89
+棍	gun	89
+蛤	ha	89
+骸	hai	89
+氦	hai	89
+亥	hai	89
+骇	hai	89
+酣	han	89
+憨	han	89
+邯	han	89
+翰	han	89
+撼	han	89
+捍	han	89
+旱	han	89
+憾	han	89
+悍	han	89
+夯	hang	89
+壕	hao	89
+嚎	hao	89
+貉	hao	89
+阖	he	96
+菏	he	89
+禾	he	89
+阂	he	89
+涸	he	89
+褐	he	89
+貉	he	82
+吓	he	82
+痕	hen	89
+哼	heng	89
+亨	heng	89
+衡	heng	89
+哄	hong	89
+烘	hong	89
+弘	hong	89
+瑚	hu	89
+葫	hu	89
+蝴	hu	89
+弧	hu	89
+唬	hu	89
+和	hu	82
+哗	hua	89
+猾	hua	89
+槐	huai	89
+徊	huai	89
+淮	huai	89
+桓	huan	89
+缓	huan	89
+患	huan	89
+唤	huan	89
+痪	huan	89
+豢	huan	89
+焕	huan	89
+涣	huan	89
+宦	huan	89
+幻	huan	89
+磺	huang	89
+蝗	huang	89
+簧	huang	89
+凰	huang	89
+惶	huang	89
+煌	huang	89
+幌	huang	89
+恍	huang	89
+谎	huang	89
+蛔	hui	89
+卉	hui	89
+晦	hui	89
+秽	hui	89
+烩	hui	89
+讳	hui	89
+诲	hui	89
+荤	hun	89
+昏	hun	89
+浑	hun	89
+豁	huo	89
+惑	huo	89
+霍	huo	89
+矶	ji	96
+圾	ji	89
+畸	ji	89
+箕	ji	89
+肌	ji	89
+饥	ji	89
+讥	ji	89
+姬	ji	89
+缉	ji	89
+棘	ji	89
+汲	ji	89
+嫉	ji	89
+脊	ji	89
+冀	ji	89
+伎	ji	89
+悸	ji	89
+忌	ji	89
+妓	ji	89
+藉	ji	89
+枷	jia	89
+荚	jia	89
+颊	jia	89
+钾	jia	89
+稼	jia	89
+茄	jia	82
+歼	jian	89
+笺	jian	89
+艰	jian	89
+奸	jian	89
+缄	jian	89
+茧	jian	89
+柬	jian	89
+碱	jian	89
+硷	jian	89
+拣	jian	89
+俭	jian	89
+贱	jian	89
+饯	jian	89
+溅	jian	89
+涧	jian	89
+槛	jian	82
+僵	jiang	89
+桨	jiang	89
+匠	jiang	89
+椒	jiao	89
+礁	jiao	89
+浇	jiao	89
+搅	jiao	89
+铰	jiao	89
+矫	jiao	89
+侥	jiao	89
+狡	jiao	89
+绞	jiao	89
+剿	jiao	89
+酵	jiao	89
+轿	jiao	89
+窖	jiao	89
+嚼	jiao	82
+揭	jie	89
+秸	jie	89
+睫	jie	89
+竭	jie	89
+芥	jie	89
+疥	jie	89
+诫	jie	89
+桔	jie	82
+藉	jie	82
+筋	jin	89
+襟	jin	89
+谨	jin	89
+靳	jin	89
+晋	jin	89
+烬	jin	89
+浸	jin	89
+荆	jing	89
+兢	jing	89
+茎	jing	89
+鲸	jing	89
+粳	jing	89
+颈	jing	89
+径	jing	89
+痉	jing	89
+靖	jing	89
+炯	jiong	89
+揪	jiu	89
+玖	jiu	89
+韭	jiu	89
+灸	jiu	89
+厩	jiu	89
+臼	jiu	89
+咎	jiu	89
+疚	jiu	89
+橘	ju	96
+桔	ju	89
+鞠	ju	89
+狙	ju	89
+疽	ju	89
+驹	ju	89
+咀	ju	89
+沮	ju	89
+踞	ju	89
+锯	ju	89
+俱	ju	89
+惧	ju	89
+炬	ju	89
+鹃	juan	89
+眷	juan	89
+绢	juan	89
+圈	juan	82
+嚼	jue	89
+撅	jue	89
+攫	jue	89
+抉	jue	89
+掘	jue	89
+倔	jue	89
+爵	jue	89
+诀	jue	89
+钧	jun	89
+峻	jun	89
+竣	jun	89
+浚	jun	89
+骏	jun	89
+喀	ka	89
+咯	ka	82
+揩	kai	89
+槛	kan	89
+堪	kan	89
+勘	kan	89
+坎	kan	89
+慷	kang	89
+糠	kang	89
+扛	kang	89
+亢	kang	89
+炕	kang	89
+拷	kao	89
+坷	ke	89
+苛	ke	89
+磕	ke	89
+咳	ke	89
+垦	ken	89
+恳	ken	89
+吭	keng	89
+控	kong	103
+窟	ku	89
+垮	kua	89
+挎	kua	89
+胯	kua	89
+筷	kuai	89
+侩	kuai	89
+匡	kuang	89
+筐	kuang	89
+眶	kuang	89
+旷	kuang	89
+盔	kui	89
+岿	kui	89
+窥	kui	89
+葵	kui	89
+奎	kui	89
+魁	kui	89
+傀	kui	89
+溃	kui	89
+坤	kun	89
+捆	kun	89
+括	kuo	89
+廓	kuo	89
+垃	la	103
+喇	la	89
+蜡	la	89
+腊	la	89
+落	la	82
+莱	lai	89
+婪	lan	89
+阑	lan	89
+澜	lan	89
+谰	lan	89
+揽	lan	89
+缆	lan	89
+滥	lan	89
+琅	lang	89
+榔	lang	89
+廊	lang	89
+朗	lang	89
+佬	lao	89
+酪	lao	89
+烙	lao	89
+涝	lao	89
+潦	lao	89
+落	lao	82
+肋	le	89
+勒	le	82
+勒	lei	89
+镭	lei	89
+儡	lei	89
+垒	lei	89
+擂	lei	89
+肋	lei	82
+棱	leng	89
+楞	leng	89
+厘	li	89
+犁	li	89
+篱	li	89
+狸	li	89
+漓	li	89
+鲤	li	89
+荔	li	89
+吏	li	89
+栗	li	89
+砾	li	89
+傈	li	89
+俐	li	89
+痢	li	89
+沥	li	89
+隶	li	89
+哩	li	89
+莲	lian	89
+镰	lian	89
+廉	lian	89
+怜	lian	89
+涟	lian	89
+帘	lian	89
+敛	lian	89
+炼	lian	89
+粮	liang	89
+梁	liang	89
+粱	liang	89
+良	liang	89
+辆	liang	89
+晾	liang	89
+谅	liang	89
+僚	liao	103
+撩	liao	89
+燎	liao	89
+寥	liao	89
+撂	liao	89
+镣	liao	89
+潦	liao	82
+劣	lie	89
+猎	lie	89
+琳	lin	89
+磷	lin	89
+霖	lin	89
+鳞	lin	89
+淋	lin	89
+凛	lin	89
+赁	lin	89
+吝	lin	89
+拎	lin	89
+玲	ling	89
+菱	ling	89
+龄	ling	89
+铃	ling	89
+伶	ling	89
+羚	ling	89
+凌	ling	89
+陵	ling	89
+岭	ling	89
+令	ling	89
+溜	liu	89
+琉	liu	89
+榴	liu	89
+硫	liu	89
+馏	liu	89
+瘤	liu	89
+柳	liu	89
+陆	liu	82
+咯	lo	82
+聋	long	89
+咙	long	89
+笼	long	89
+窿	long	89
+垄	long	89
+拢	long	89
+陇	long	89
+弄	long	82
+喽	lou	96
+娄	lou	89
+搂	lou	89
+篓	lou	89
+陋	lou	89
+六	lu	96
+泸	lu	96
+芦	lu	89
+颅	lu	89
+庐	lu	89
+掳	lu	89
+卤	lu	89
+虏	lu	89
+麓	lu	89
+碌	lu	89
+赂	lu	89
+潞	lu	89
+禄	lu	89
+戮	lu	89
+峦	luan	89
+挛	luan	89
+孪	luan	89
+滦	luan	89
+卵	luan	89
+抡	lun	89
+伦	lun	89
+仑	lun	89
+沦	lun	89
+纶	lun	89
+萝	luo	89
+螺	luo	89
+逻	luo	89
+箩	luo	89
+骡	luo	89
+裸	luo	89
+骆	luo	89
+咯	luo	82
+驴	lv	89
+铝	lv	89
+屡	lv	89
+缕	lv	89
+氯	lv	89
+滤	lv	89
+掠	lve	89
+蚂	ma	89
+抹	ma	82
+迈	mai	89
+脉	mai	89
+瞒	man	89
+蛮	man	89
+蔓	man	89
+曼	man	89
+谩	man	89
+盲	mang	89
+氓	mang	89
+莽	mang	89
+茅	mao	89
+铆	mao	89
+卯	mao	89
+貌	mao	89
+酶	mei	89
+霉	mei	89
+镁	mei	89
+昧	mei	89
+寐	mei	89
+媚	mei	89
+萌	meng	89
+盟	meng	89
+锰	meng	89
+孟	meng	89
+咪	mi	96
+眯	mi	89
+醚	mi	89
+靡	mi	89
+糜	mi	89
+谜	mi	89
+觅	mi	89
+泌	mi	89
+幂	mi	89
+冕	mian	89
+勉	mian	89
+娩	mian	89
+缅	mian	89
+苗	miao	89
+瞄	miao	89
+藐	miao	89
+渺	miao	89
+庙	miao	89
+缪	miao	82
+蔑	mie	89
+抿	min	89
+皿	min	89
+悯	min	89
+螟	ming	89
+缪	miu	82
+摹	mo	89
+蘑	mo	89
+摩	mo	89
+抹	mo	89
+沫	mo	89
+寞	mo	89
+陌	mo	89
+没	mo	82
+牟	mou	89
+缪	mou	82
+拇	mu	89
+牡	mu	89
+姆	mu	89
+暮	mu	89
+募	mu	89
+慕	mu	89
+睦	mu	89
+姥	mu	82
+呐	na	89
+钠	na	89
+氖	nai	89
+奈	nai	89
+挠	nao	89
+淖	nao	89
+馁	nei	89
+妮	ni	89
+霓	ni	89
+倪	ni	89
+尼	ni	89
+匿	ni	89
+腻	ni	89
+溺	ni	89
+蔫	nian	89
+拈	nian	89
+碾	nian	89
+撵	nian	89
+捻	nian	89
+辗	nian	89
+酿	niang	89
+聂	nie	89
+孽	nie	89
+啮	nie	89
+镊	nie	89
+镍	nie	89
+狞	ning	89
+泞	ning	89
+纽	niu	89
+脓	nong	89
+浓	nong	89
+努	nu	89
+懦	nuo	89
+糯	nuo	89
+疟	nve	89
+鸥	ou	89
+殴	ou	89
+呕	ou	89
+沤	ou	89
+啪	pa	89
+帕	pa	89
+琶	pa	89
+耙	pa	82
+徘	pai	89
+湃	pai	89
+迫	pai	82
+番	pan	96
+磐	pan	89
+畔	pan	89
+叛	pan	89
+螃	pang	96
+庞	pang	89
+耪	pang	89
+磅	pang	82
+抛	pao	89
+咆	pao	89
+刨	pao	89
+袍	pao	89
+呸	pei	89
+胚	pei	89
+裴	pei	89
+赔	pei	89
+佩	pei	89
+沛	pei	89
+砰	peng	89
+抨	peng	89
+烹	peng	89
+澎	peng	89
+彭	peng	89
+蓬	peng	89
+棚	peng	89
+硼	peng	89
+篷	peng	89
+膨	peng	89
+鹏	peng	89
+辟	pi	89
+坯	pi	89
+砒	pi	89
+霹	pi	89
+劈	pi	89
+琵	pi	89
+毗	pi	89
+啤	pi	89
+脾	pi	89
+疲	pi	89
+痞	pi	89
+僻	pi	89
+譬	pi	89
+否	pi	82
+飘	piao	89
+瓢	piao	89
+朴	piao	82
+瞥	pie	89
+坪	ping	89
+鄱	po	96
+泼	po	89
+颇	po	89
+魄	po	89
+迫	po	89
+粕	po	89
+泊	po	82
+朴	po	82
+脯	pu	89
+仆	pu	89
+莆	pu	89
+菩	pu	89
+蒲	pu	89
+朴	pu	89
+圃	pu	89
+浦	pu	89
+曝	pu	89
+瀑	pu	89
+埔	pu	82
+堡	pu	82
+淇	qi	96
+欺	qi	89
+栖	qi	89
+凄	qi	89
+漆	qi	89
+柒	qi	89
+沏	qi	89
+歧	qi	89
+畦	qi	89
+崎	qi	89
+脐	qi	89
+祁	qi	89
+岂	qi	89
+乞	qi	89
+契	qi	89
+砌	qi	89
+迄	qi	89
+泣	qi	89
+讫	qi	89
+掐	qia	89
+洽	qia	89
+卡	qia	82
+扦	qian	89
+钎	qian	89
+铅	qian	89
+仟	qian	89
+黔	qian	89
+遣	qian	89
+谴	qian	89
+堑	qian	89
+嵌	qian	89
+呛	qiang	89
+腔	qiang	89
+羌	qiang	89
+蔷	qiang	89
+橇	qiao	89
+锹	qiao	89
+敲	qiao	89
+瞧	qiao	89
+侨	qiao	89
+鞘	qiao	89
+撬	qiao	89
+翘	qiao	89
+峭	qiao	89
+俏	qiao	89
+窍	qiao	89
+怯	qie	89
+钦	qin	89
+芹	qin	89
+擒	qin	89
+禽	qin	89
+沁	qin	89
+氢	qing	89
+擎	qing	89
+氰	qing	89
+顷	qing	89
+亲	qing	82
+琼	qiong	89
+丘	qiu	89
+邱	qiu	89
+囚	qiu	89
+酋	qiu	89
+泅	qiu	89
+衢	qu	96
+趋	qu	89
+蛆	qu	89
+躯	qu	89
+娶	qu	89
+龋	qu	89
+颧	quan	89
+醛	quan	89
+痊	quan	89
+劝	quan	89
+炔	que	89
+瘸	que	89
+鹊	que	89
+榷	que	89
+雀	que	89
+瓤	rang	89
+壤	rang	89
+攘	rang	89
+饶	rao	89
+惹	re	89
+壬	ren	89
+韧	ren	89
+妊	ren	89
+纫	ren	89
+扔	reng	89
+戎	rong	89
+茸	rong	89
+熔	rong	89
+溶	rong	89
+绒	rong	89
+冗	rong	89
+揉	rou	89
+茹	ru	89
+蠕	ru	89
+儒	ru	89
+孺	ru	89
+褥	ru	89
+阮	ruan	89
+蕊	rui	89
+闰	run	89
+腮	sai	89
+鳃	sai	89
+嗓	sang	89
+搔	sao	89
+骚	sao	89
+瑟	se	89
+莎	sha	89
+砂	sha	89
+煞	sha	89
+刹	sha	82
+杉	sha	82
+苫	shan	89
+杉	shan	89
+煽	shan	89
+赡	shan	89
+膳	shan	89
+汕	shan	89
+缮	shan	89
+掺	shan	82
+墒	shang	89
+晌	shang	89
+裳	shang	89
+梢	shao	89
+捎	shao	89
+芍	shao	89
+韶	shao	89
+奢	she	89
+赊	she	89
+赦	she	89
+慑	she	89
+折	she	82
+砷	shen	89
+呻	shen	89
+娠	shen	89
+绅	shen	89
+婶	shen	89
+肾	shen	89
+甥	sheng	89
+牲	sheng	89
+乘	sheng	82
+匙	shi	89
+狮	shi	89
+虱	shi	89
+蚀	shi	89
+矢	shi	89
+屎	shi	89
+拭	shi	89
+誓	shi	89
+逝	shi	89
+嗜	shi	89
+噬	shi	89
+仕	shi	89
+侍	shi	89
+氏	shi	89
+恃	shi	89
+殖	shi	82
+什	shi	82
+兽	shou	89
+枢	shu	89
+梳	shu	89
+抒	shu	89
+淑	shu	89
+疏	shu	89
+赎	shu	89
+孰	shu	89
+曙	shu	89
+蜀	shu	89
+黍	shu	89
+戍	shu	89
+墅	shu	89
+庶	shu	89
+漱	shu	89
+恕	shu	89
+衰	shuai	89
+甩	shuai	89
+拴	shuan	89
+霜	shuang	89
+税	shui	103
+说	shui	82
+吮	shun	89
+舜	shun	89
+朔	shuo	89
+烁	shuo	89
+数	shuo	82
+撕	si	89
+嘶	si	89
+肆	si	89
+嗣	si	89
+饲	si	89
+巳	si	89
+伺	si	82
+耸	song	89
+怂	song	89
+讼	song	89
+诵	song	89
+擞	sou	89
+嗽	sou	89
+酥	su	89
+粟	su	89
+僳	su	89
+溯	su	89
+蒜	suan	89
+隋	sui	89
+绥	sui	89
+髓	sui	89
+穗	sui	89
+遂	sui	89
+隧	sui	89
+祟	sui	89
+蓑	suo	89
+梭	suo	89
+唆	suo	89
+琐	suo	89
+塌	ta	89
+獭	ta	89
+挞	ta	89
+蹋	ta	89
+苔	tai	89
+酞	tai	89
+汰	tai	89
+坍	tan	89
+摊	tan	89
+瘫	tan	89
+檀	tan	89
+痰	tan	89
+潭	tan	89
+毯	tan	89
+袒	tan	89
+炭	tan	89
+搪	tang	89
+棠	tang	89
+膛	tang	89
+倘	tang	89
+淌	tang	89
+掏	tao	89
+滔	tao	89
+绦	tao	89
+藤	teng	89
+腾	teng	89
+誊	teng	89
+剔	ti	89
+锑	ti	89
+蹄	ti	89
+啼	ti	89
+嚏	ti	89
+惕	ti	89
+涕	ti	89
+剃	ti	89
+屉	ti	89
+恬	tian	89
+舔	tian	89
+腆	tian	89
+迢	tiao	89
+眺	tiao	89
+帖	tie	89
+烃	ting	89
+汀	ting	89
+廷	ting	89
+亭	ting	89
+艇	ting	89
+酮	tong	89
+瞳	tong	89
+彤	tong	89
+捅	tong	89
+透	tou	89
+凸	tu	89
+秃	tu	89
+屠	tu	89
+湍	tuan	89
+颓	tui	89
+褪	tui	89
+屯	tun	89
+臀	tun	89
+鸵	tuo	89
+陀	tuo	89
+驮	tuo	89
+驼	tuo	89
+椭	tuo	89
+拓	tuo	89
+唾	tuo	89
+蛙	wa	89
+洼	wa	89
+娃	wa	89
+瓦	wa	89
+袜	wa	89
+豌	wan	89
+顽	wan	89
+烷	wan	89
+挽	wan	89
+皖	wan	89
+惋	wan	89
+宛	wan	89
+婉	wan	89
+枉	wang	89
+妄	wang	89
+巍	wei	89
+韦	wei	89
+桅	wei	89
+惟	wei	89
+潍	wei	89
+苇	wei	89
+萎	wei	89
+纬	wei	89
+蔚	wei	89
+畏	wei	89
+胃	wei	89
+渭	wei	89
+尉	wei	89
+慰	wei	89
+瘟	wen	89
+蚊	wen	89
+吻	wen	89
+紊	wen	89
+嗡	weng	89
+瓮	weng	89
+挝	wo	89
+蜗	wo	89
+涡	wo	89
+斡	wo	89
+沃	wo	89
+巫	wu	89
+呜	wu	89
+钨	wu	89
+诬	wu	89
+芜	wu	89
+梧	wu	89
+吾	wu	89
+毋	wu	89
+捂	wu	89
+侮	wu	89
+坞	wu	89
+戊	wu	89
+晤	wu	89
+昔	xi	89
+熙	xi	89
+硒	xi	89
+矽	xi	89
+晰	xi	89
+牺	xi	89
+膝	xi	89
+熄	xi	89
+烯	xi	89
+汐	xi	89
+犀	xi	89
+檄	xi	89
+媳	xi	89
+铣	xi	89
+瞎	xia	89
+匣	xia	89
+辖	xia	89
+暇	xia	89
+侠	xia	89
+掀	xian	89
+锨	xian	89
+纤	xian	89
+衔	xian	89
+舷	xian	89
+涎	xian	89
+弦	xian	89
+嫌	xian	89
+腺	xian	89
+馅	xian	89
+镶	xiang	89
+襄	xiang	89
+翔	xiang	89
+巷	xiang	82
+硝	xiao	89
+霄	xiao	89
+哮	xiao	89
+嚣	xiao	89
+淆	xiao	89
+啸	xiao	89
+偕	xie	96
+楔	xie	89
+蝎	xie	89
+挟	xie	89
+胁	xie	89
+谐	xie	89
+械	xie	89
+蟹	xie	89
+懈	xie	89
+泻	xie	89
+屑	xie	89
+锌	xin	89
+忻	xin	89
+衅	xin	89
+腥	xing	89
+猩	xing	89
+惺	xing	89
+邢	xing	89
+杏	xing	89
+凶	xiong	89
+匈	xiong	89
+汹	xiong	89
+雄	xiong	89
+羞	xiu	89
+朽	xiu	89
+嗅	xiu	89
+锈	xiu	89
+袖	xiu	89
+绣	xiu	89
+墟	xu	89
+戌	xu	89
+嘘	xu	89
+酗	xu	89
+恤	xu	89
+絮	xu	89
+婿	xu	89
+畜	xu	82
+喧	xuan	89
+癣	xuan	89
+眩	xuan	89
+绚	xuan	89
+靴	xue	89
+薛	xue	89
+削	xue	82
+勋	xun	89
+熏	xun	89
+循	xun	89
+旬	xun	89
+驯	xun	89
+巡	xun	89
+殉	xun	89
+汛	xun	89
+逊	xun	89
+押	ya	89
+鸦	ya	89
+鸭	ya	89
+芽	ya	89
+蚜	ya	89
+崖	ya	89
+衙	ya	89
+涯	ya	89
+雅	ya	89
+哑	ya	89
+讶	ya	89
+焉	yan	89
+阉	yan	89
+淹	yan	89
+蜒	yan	89
+阎	yan	89
+奄	yan	89
+掩	yan	89
+衍	yan	89
+堰	yan	89
+厌	yan	89
+砚	yan	89
+唁	yan	89
+彦	yan	89
+焰	yan	89
+谚	yan	89
+殃	yang	89
+鸯	yang	89
+秧	yang	89
+佯	yang	89
+疡	yang	89
+痒	yang	89
+漾	yang	89
+妖	yao	89
+尧	yao	89
+窑	yao	89
+舀	yao	89
+噎	ye	89
+冶	ye	89
+掖	ye	89
+曳	ye	89
+腋	ye	89
+咽	ye	82
+壹	yi	89
+揖	yi	89
+铱	yi	89
+颐	yi	89
+夷	yi	89
+胰	yi	89
+沂	yi	89
+彝	yi	89
+蚁	yi	89
+倚	yi	89
+乙	yi	89
+矣	yi	89
+抑	yi	89
+邑	yi	89
+屹	yi	89
+役	yi	89
+臆	yi	89
+肄	yi	89
+疫	yi	89
+裔	yi	89
+毅	yi	89
+溢	yi	89
+诣	yi	89
+谊	yi	89
+翌	yi	89
+绎	yi	89
+茵	yin	89
+荫	yin	89
+殷	yin	89
+吟	yin	89
+淫	yin	89
+寅	yin	89
+樱	ying	89
+婴	ying	89
+缨	ying	89
+莹	ying	89
+萤	ying	89
+荧	ying	89
+蝇	ying	89
+颖	ying	89
+佣	yong	89
+臃	yong	89
+痈	yong	89
+雍	yong	89
+踊	yong	89
+蛹	yong	89
+咏	yong	89
+涌	yong	89
+恿	yong	89
+呦	you	96
+悠	you	89
+铀	you	89
+酉	you	89
+佑	you	89
+釉	you	89
+诱	you	89
+禺	yu	96
+迂	yu	89
+淤	yu	89
+盂	yu	89
+榆	yu	89
+虞	yu	89
+愚	yu	89
+舆	yu	89
+俞	yu	89
+逾	yu	89
+渝	yu	89
+隅	yu	89
+屿	yu	89
+禹	yu	89
+芋	yu	89
+郁	yu	89
+吁	yu	89
+峪	yu	89
+狱	yu	89
+誉	yu	89
+寓	yu	89
+豫	yu	89
+驭	yu	89
+鸳	yuan	89
+渊	yuan	89
+冤	yuan	89
+垣	yuan	89
+援	yuan	89
+辕	yuan	89
+猿	yuan	89
+苑	yuan	89
+曰	yue	89
+粤	yue	89
+钥	yue	82
+耘	yun	89
+郧	yun	89
+匀	yun	89
+陨	yun	89
+蕴	yun	89
+酝	yun	89
+匝	za	89
+咋	za	89
+扎	za	82
+栽	zai	89
+哉	zai	89
+攒	zan	89
+赃	zang	89
+葬	zang	89
+凿	zao	89
+藻	zao	89
+枣	zao	89
+蚤	zao	89
+躁	zao	89
+噪	zao	89
+皂	zao	89
+憎	zeng	89
+赠	zeng	89
+喳	zha	89
+札	zha	89
+轧	zha	89
+铡	zha	89
+闸	zha	89
+眨	zha	89
+栅	zha	89
+榨	zha	89
+乍	zha	89
+诈	zha	89
+柞	zha	89
+斋	zhai	89
+宅	zhai	89
+寨	zhai	89
+翟	zhai	82
+瞻	zhan	89
+毡	zhan	89
+詹	zhan	89
+沾	zhan	89
+盏	zhan	89
+斩	zhan	89
+崭	zhan	89
+蘸	zhan	89
+栈	zhan	89
+湛	zhan	89
+绽	zhan	89
+辗	zhan	82
+颤	zhan	82
+樟	zhang	89
+彰	zhang	89
+漳	zhang	89
+杖	zhang	89
+仗	zhang	89
+胀	zhang	89
+瘴	zhang	89
+沼	zhao	89
+罩	zhao	89
+肇	zhao	89
+爪	zhao	89
+蛰	zhe	89
+辙	zhe	89
+锗	zhe	89
+蔗	zhe	89
+著	zhe	82
+斟	zhen	89
+甄	zhen	89
+砧	zhen	89
+臻	zhen	89
+贞	zhen	89
+疹	zhen	89
+挣	zheng	89
+狰	zheng	89
+怔	zheng	89
+拯	zheng	89
+芝	zhi	89
+吱	zhi	89
+蜘	zhi	89
+肢	zhi	89
+脂	zhi	89
+殖	zhi	89
+侄	zhi	89
+趾	zhi	89
+旨	zhi	89
+挚	zhi	89
+掷	zhi	89
+帜	zhi	89
+峙	zhi	89
+秩	zhi	89
+稚	zhi	89
+炙	zhi	89
+痔	zhi	89
+滞	zhi	89
+窒	zhi	89
+识	zhi	82
+盅	zhong	89
+衷	zhong	89
+肿	zhong	89
+诌	zhou	89
+肘	zhou	89
+帚	zhou	89
+咒	zhou	89
+皱	zhou	89
+宙	zhou	89
+昼	zhou	89
+骤	zhou	89
+株	zhu	89
+蛛	zhu	89
+诸	zhu	89
+诛	zhu	89
+烛	zhu	89
+拄	zhu	89
+瞩	zhu	89
+嘱	zhu	89
+柱	zhu	89
+蛀	zhu	89
+贮	zhu	89
+铸	zhu	89
+爪	zhua	82
+撰	zhuan	89
+篆	zhuan	89
+桩	zhuang	89
+妆	zhuang	89
+锥	zhui	89
+赘	zhui	89
+椎	zhui	82
+谆	zhun	89
+拙	zhuo	89
+茁	zhuo	89
+酌	zhuo	89
+啄	zhuo	89
+灼	zhuo	89
+浊	zhuo	89
+琢	zhuo	82
+兹	zi	89
+淄	zi	89
+孜	zi	89
+籽	zi	89
+滓	zi	89
+渍	zi	89
+仔	zi	82
+鬃	zong	89
+踪	zong	89
+综	zong	89
+纵	zong	89
+邹	zou	89
+揍	zou	89
+诅	zu	89
+纂	zuan	89
+醉	zui	89
+遵	zun	89
+琢	zuo	89
+柞	zuo	82
+爱好	ai hao	128
+埃及	ai ji	119
+爱你哦	ai ni o	132
+爱情	ai qing	119
+哎呀	ai ya	132
+哎呀呀	ai ya ya	119
+哎哟	ai yo	132
+哎呦	ai you	132
+安徽省	an hui sheng	119
+安检	an jian	124
+安庆	an qing	119
+暗色模式	an se mo shi	123
+鞍山	an shan	119
+按时	an shi	130
+安顺	an shun	119
+安阳	an yang	119
+安装方式	an zhuang fang shi	123
+安装完成	an zhuang wan cheng	122
+安装中	an zhuang zhong	122
+安卓系统	an zhuo xi tong	123
+澳门特别行政区	ao men te bie xing zheng qu	119
+巴基斯坦	ba ji si tan	119
+巴黎	ba li	119
+巴西	ba xi	119
+白酒	bai jiu	124
+百色	bai se	119
+白天	bai tian	124
+白头偕老	bai tou xie lao	119
+拜托	bai tuo	128
+白云	bai yun	124
+白云区	bai yun qu	119
+版本更新	ban ben geng xin	122
+版本管理	ban ben guan li	123
+办不到	ban bu dao	130
+半个月	ban ge yue	124
+办公楼	ban gong lou	122
+办公时间	ban gong shi jian	119
+办公用品	ban gong yong pin	122
+班级群	ban ji qun	122
+半角	ban jiao	123
+伴娘	ban niang	119
+办事	ban shi	128
+办完了	ban wan le	128
+班长	ban zhang	122
+帮帮忙	bang bang mang	130
+绑定手机	bang ding shou ji	122
+帮个忙	bang ge mang	128
+帮忙带一下	bang mang dai yi xia	124
+帮忙看一下	bang mang kan yi xia	122
+帮忙转发	bang mang zhuan fa	128
+帮我发一下	bang wo fa yi xia	123
+帮我拿一下	bang wo na yi xia	132
+帮我一下	bang wo yi xia	123
+宝安	bao an	119
+宝贝	bao bei	119
+宝贝儿	bao bei er	119
+保持	bao chi	130
+保持联系	bao chi lian xi	132
+保持联系啊	bao chi lian xi a	128
+保存成功	bao cun cheng gong	122
+保存到相册	bao cun dao xiang ce	122
+保存失败	bao cun shi bai	122
+保存图片	bao cun tu pian	122
+保定	bao ding	119
+报告书	bao gao shu	122
+保管	bao guan	128
+保护	bao hu	130
+保护个人隐私	bao hu ge ren yin si	122
+保护膜	bao hu mo	122
+宝鸡	bao ji	119
+报价	bao jia	124
+包间	bao jian	124
+报考	bao kao	122
+包括	bao kuo	130
+包括在内	bao kuo zai nei	130
+保留	bao liu	128
+抱歉打扰了	bao qian da rao le	128
+包头	bao tou	119
+暴雨	bao yu	124
+保证	bao zheng	130
+保重	bao zhong	132
+包装	bao zhuang	124
+包装盒	bao zhuang he	124
+包子铺	bao zi pu	124
+北海	bei hai	119
+背景	bei jing	122
+北京大学	bei jing da xue	119
+北京烤鸭	bei jing kao ya	124
+北京南站	bei jing nan zhan	119
+背景色	bei jing se	122
+北京时间	bei jing shi jian	119
+北京西站	bei jing xi zhan	119
+北美	bei mei	119
+北美洲	bei mei zhou	119
+北门	bei men	124
+被套	bei tao	124
+被子	bei zi	124
+杯子	bei zi	124
+本地词典	ben di ci dian	123
+本地存储	ben di cun chu	122
+本地模式	ben di mo shi	122
+本地人	ben di ren	119
+本地文件夹	ben di wen jian jia	123
+本地运行	ben di yun xing	123
+本年度	ben nian du	124
+本身就是	ben shen jiu shi	130
+本市	ben shi	119
+本溪	ben xi	119
+本月	ben yue	124
+本周末	ben zhou mo	124
+蚌埠	beng bu	119
+比方说	bi fang shuo	130
+笔记	bi ji	123
+比较大	bi jiao da	123
+比较多	bi jiao duo	130
+比较好	bi jiao hao	130
+比较开心	bi jiao kai xin	123
+比较忙	bi jiao mang	130
+比较容易	bi jiao rong yi	130
+比较喜欢	bi jiao xi huan	123
+毕节	bi jie	119
+毕竟	bi jing	130
+比例	bi li	130
+避免	bi mian	130
+比起	bi qi	130
+必要	bi yao	130
+毕业快乐	bi ye kuai le	122
+毕业论文	bi ye lun wen	122
+毕业证	bi ye zheng	122
+壁纸图片	bi zhi tu pian	122
+变成	bian cheng	130
+编程语言	bian cheng yu yan	123
+变得	bian de	130
+变更	bian geng	130
+变化	bian hua	130
+变化很大	bian hua hen da	130
+编译	bian yi	123
+编译成功	bian yi cheng gong	123
+编译器	bian yi qi	123
+编译失败	bian yi shi bai	123
+表达方式	biao da fang shi	130
+表弟	biao di	119
+标点符号	biao dian fu hao	123
+表哥	biao ge	119
+表姐	biao jie	119
+表妹	biao mei	119
+表情符号	biao qing fu hao	122
+表现	biao xian	130
+表兄弟	biao xiong di	119
+标准	biao zhun	130
+标准答案	biao zhun da an	122
+别客气了	bie ke qi le	119
+别难过	bie nan guo	119
+别生气	bie sheng qi	132
+别太累了	bie tai lei le	132
+别忘了啊	bie wang le a	132
+滨江	bin jiang	119
+滨州	bin zhou	119
+并不	bing bu	130
+并不是	bing bu shi	130
+冰岛	bing dao	119
+并非	bing fei	128
+饼干	bing gan	124
+冰激凌	bing ji ling	124
+病假	bing jia	122
+冰块	bing kuai	124
+并没有	bing mei you	130
+冰淇淋	bing qi lin	124
+并且	bing qie	130
+病情	bing qing	122
+病人	bing ren	122
+冰水	bing shui	124
+并无	bing wu	130
+饼子	bing zi	124
+拨打	bo da	128
+玻璃	bo li	124
+玻璃杯	bo li bei	124
+菠萝	bo luo	124
+不得不	bu de bu	130
+不得不说	bu de bu shuo	123
+补丁	bu ding	123
+不动产	bu dong chan	119
+不断	bu duan	130
+不方便说	bu fang bian shuo	130
+不管怎么样	bu guan zen me yang	130
+不好确定	bu hao que ding	130
+不好受	bu hao shou	119
+不好说啊	bu hao shuo a	128
+不好意思打扰一下	bu hao yi si da rao yi xia	123
+不好意思麻烦你了	bu hao yi si ma fan ni le	119
+不会吧	bu hui ba	130
+不仅	bu jin	130
+不可能吧	bu ke neng ba	128
+不客气啦	bu ke qi la	132
+不联网	bu lian wang	122
+不论	bu lun	130
+不麻烦	bu ma fan	132
+部门	bu men	122
+不确定	bu que ding	130
+不然	bu ran	130
+不如	bu ru	130
+不少人	bu shao ren	130
+不是啊	bu shi a	132
+不适合	bu shi he	130
+不是说了吗	bu shi shuo le ma	123
+不是所有	bu shi suo you	130
+不是特别	bu shi te bie	123
+不是这个	bu shi zhe ge	132
+不是这样的	bu shi zhe yang de	132
+不太可能	bu tai ke neng	123
+不太喜欢	bu tai xi huan	130
+不喜欢	bu xi huan	130
+不希望	bu xi wang	130
+不想去	bu xiang qu	130
+不行吗	bu xing ma	132
+不需要了	bu xu yao le	130
+不要紧	bu yao jin	119
+不要辣	bu yao la	124
+不要生气	bu yao sheng qi	119
+不要忘记	bu yao wang ji	128
+不要着急	bu yao zhao ji	132
+不一定吧	bu yi ding ba	123
+不一定是	bu yi ding shi	130
+不应该	bu ying gai	130
+不用担心了	bu yong dan xin le	132
+不用等我	bu yong deng wo	132
+不用麻烦	bu yong ma fan	132
+不用着急	bu yong zhao ji	132
+不远	bu yuan	119
+不愿意	bu yuan yi	128
+不允许	bu yun xu	123
+不在乎	bu zai hu	128
+不怎么	bu zen me	123
+不怎么好	bu zen me hao	123
+不着急的	bu zhao ji de	123
+不止	bu zhi	128
+不知不觉	bu zhi bu jue	123
+不知道呢	bu zhi dao ne	128
+不知道是不是	bu zhi dao shi bu shi	130
+不知道有没有	bu zhi dao you mei you	130
+不知道怎么回事	bu zhi dao zen me hui shi	130
+不知道怎么说	bu zhi dao zen me shuo	123
+不足	bu zu	128
+擦桌子	ca zhuo zi	124
+菜单栏	cai dan lan	122
+采购	cai gou	124
+材料	cai liao	130
+才能	cai neng	128
+采用	cai yong	130
+参观	can guan	124
+参加会议	can jia hui yi	122
+餐具	can ju	124
+参考一下	can kao yi xia	122
+餐饮	can yin	124
+参与	can yu	128
+参照	can zhao	128
+餐桌	can zhuo	124
+仓库地址	cang ku di zhi	123
+沧州	cang zhou	119
+草地	cao di	124
+草原	cao yuan	124
+操作步骤	cao zuo bu zhou	122
+操作成功	cao zuo cheng gong	122
+操作方法	cao zuo fang fa	123
+操作记录	cao zuo ji lu	123
+操作失败	cao zuo shi bai	122
+操作指南	cao zuo zhi nan	123
+测试环境	ce shi huan jing	123
+测试结果	ce shi jie guo	123
+曾经有	ceng jing you	130
+茶杯	cha bei	124
+差不多吧	cha bu duo ba	123
+差不多了	cha bu duo le	123
+查到	cha dao	128
+差价	cha jia	124
+插件	cha jian	123
+差距	cha ju	130
+查快递	cha kuai di	124
+茶水	cha shui	124
+查询结果	cha xun jie guo	123
+茶叶	cha ye	124
+查一下	cha yi xia	123
+查阅	cha yue	128
+产品质量	chan pin zhi liang	130
+产生影响	chan sheng ying xiang	130
+产业	chan ye	119
+长按复制	chang an fu zhi	122
+长按识别	chang an shi bie	122
+长春市	chang chun shi	119
+常德	chang de	119
+长度	chang du	123
+昌吉	chang ji	119
+常见	chang jian	128
+长江流域	chang jiang liu yu	119
+长江三角洲	chang jiang san jiao zhou	119
+常联系	chang lian xi	132
+长沙市	chang sha shi	119
+常熟	chang shu	119
+长治	chang zhi	119
+常住地址	chang zhu di zhi	119
+炒菜	chao cai	124
+炒饭	chao fan	124
+炒鸡蛋	chao ji dan	124
+炒面	chao mian	124
+朝阳区	chao yang qu	119
+潮州	chao zhou	119
+车次	che ci	124
+车道	che dao	124
+车到了	che dao le	124
+车费	che fei	124
+撤回	che hui	122
+车库	che ku	124
+车辆	che liang	119
+车辆管理	che liang guan li	119
+车门	che men	119
+车牌号	che pai hao	124
+车票改签	che piao gai qian	124
+车位	che wei	124
+撤销	che xiao	123
+郴州	chen zhou	119
+成本	cheng ben	124
+乘车码	cheng che ma	119
+承德	cheng de	119
+成都市	cheng du shi	119
+乘法	cheng fa	122
+城际	cheng ji	124
+成绩单	cheng ji dan	122
+乘客	cheng ke	124
+成立	cheng li	128
+承认	cheng ren	128
+城市生活	cheng shi sheng huo	119
+城市中心	cheng shi zhong xin	119
+成为	cheng wei	128
+成语	cheng yu	122
+成长	cheng zhang	128
+城镇	cheng zhen	119
+橙汁	cheng zhi	124
+乘坐	cheng zuo	124
+迟到	chi dao	128
+吃饭了	chi fan le	132
+赤峰	chi feng	119
+持续	chi xu	130
+持续时间	chi xu shi jian	130
+迟早	chi zao	128
+池州	chi zhou	119
+充电宝	chong dian bao	122
+充分	chong fen	130
+充分利用	chong fen li yong	130
+充分准备	chong fen zhun bei	128
+重复	chong fu	128
+重建	chong jian	128
+重来	chong lai	128
+充满电	chong man dian	122
+重启手机	chong qi shou ji	122
+重试	chong shi	123
+宠物店	chong wu dian	124
+重新打开	chong xin da kai	122
+重新登录	chong xin deng lu	122
+重新发一下	chong xin fa yi xia	122
+重新加载	chong xin jia zai	122
+重新连接	chong xin lian jie	123
+重新试试	chong xin shi shi	123
+重新运行	chong xin yun xing	123
+充值	chong zhi	124
+重置密码	chong zhi mi ma	122
+初步	chu bu	130
+出差申请	chu chai shen qing	122
+出厂设置	chu chang she zhi	122
+除此之外	chu ci zhi wai	130
+储存	chu cun	122
+初二	chu er	122
+除法	chu fa	122
+出发地	chu fa di	124
+出发时间	chu fa shi jian	124
+除非	chu fei	130
+出国	chu guo	119
+出来了吗	chu lai le ma	132
+除了	chu le	130
+处理方法	chu li fang fa	122
+处理好了	chu li hao le	122
+处理结果	chu li jie guo	122
+处理能力	chu li neng li	123
+出门旅游	chu men lv you	124
+初三	chu san	122
+出生	chu sheng	128
+出生日期	chu sheng ri qi	119
+出售	chu shou	124
+出太阳了	chu tai yang le	124
+出现	chu xian	128
+储蓄卡	chu xu ka	124
+初一	chu yi	122
+处于	chu yu	128
+出院	chu yuan	122
+出站口	chu zhan kou	124
+滁州	chu zhou	119
+出租车司机	chu zu che si ji	124
+出租房	chu zu fang	124
+床单	chuang dan	124
+床垫	chuang dian	124
+窗户	chuang hu	124
+窗帘	chuang lian	124
+创新	chuang xin	130
+创造	chuang zao	130
+创作	chuang zuo	130
+春风	chun feng	124
+春雨	chun yu	124
+词汇	ci hui	122
+词库更新	ci ku geng xin	122
+词库文件	ci ku wen jian	122
+词库下载	ci ku xia zai	122
+词频	ci pin	122
+此外	ci wai	128
+慈溪	ci xi	119
+从没	cong mei	130
+从哪里来	cong na li lai	132
+从头	cong tou	130
+促进	cu jin	130
+存储卡	cun chu ka	122
+存储空间	cun chu kong jian	122
+存款	cun kuan	124
+村委会	cun wei hui	119
+错过	cuo guo	128
+错误的	cuo wu de	130
+大阪	da ban	119
+大半天	da ban tian	124
+打包带走	da bao dai zou	124
+打包发布	da bao fa bu	123
+大部分人	da bu fen ren	130
+打不开	da bu kai	122
+打不通	da bu tong	122
+打车软件	da che ruan jian	124
+达成	da cheng	130
+大城市	da cheng shi	119
+大床房	da chuang fang	124
+达到	da dao	130
+大道	da dao	124
+达到目的	da dao mu de	130
+大风	da feng	124
+大概多久	da gai duo jiu	128
+大概是	da gai shi	130
+打个招呼	da ge zhao hu	128
+大家都知道	da jia dou zhi dao	123
+大家可以	da jia ke yi	130
+大家一起	da jia yi qi	130
+大街	da jie	124
+大姐	da jie	119
+打开设置	da kai she zhi	122
+大理	da li	119
+大连市	da lian shi	119
+大量的	da liang de	130
+大米饭	da mi fan	124
+大娘	da niang	119
+大庆	da qing	119
+打扰	da rao	128
+打扰您了	da rao nin le	123
+打扫房间	da sao fang jian	124
+打扫卫生	da sao wei sheng	124
+大山	da shan	124
+大树	da shu	124
+大蒜	da suan	124
+大体	da ti	130
+大同	da tong	119
+大湾区	da wan qu	119
+大虾	da xia	124
+大小不同	da xiao bu tong	130
+大写字母	da xie zi mu	123
+大兄弟	da xiong di	119
+大雪	da xue	124
+大学老师	da xue lao shi	122
+大学生活	da xue sheng huo	122
+大洋洲	da yang zhou	119
+大爷	da ye	119
+打印出来	da yin chu lai	122
+打印文件	da yin wen jian	122
+答应	da ying	128
+打折	da zhe	124
+达州	da zhou	119
+打字	da zi	122
+打字速度	da zi su du	122
+待办	dai ban	122
+待办事项	dai ban shi xiang	122
+代表	dai biao	130
+带回	dai hui	128
+待会儿见	dai hui er jian	132
+待会再说	dai hui zai shuo	123
+贷款	dai kuan	124
+带来	dai lai	128
+代理	dai li	122
+代码审查	dai ma shen cha	123
+代码托管	dai ma tuo guan	123
+带着	dai zhe	128
+蛋炒饭	dan chao fan	124
+丹东	dan dong	119
+单独	dan du	128
+单价	dan jia	124
+丹麦	dan mai	119
+担任	dan ren	130
+单位名称	dan wei ming cheng	119
+丹阳	dan yang	119
+单元测试	dan yuan ce shi	123
+单元门	dan yuan men	124
+儋州	dan zhou	119
+当前的	dang qian de	130
+到场	dao chang	128
+到处	dao chu	128
+导出成功	dao chu cheng gong	122
+导出数据	dao chu shu ju	123
+到达时间	dao da shi jian	124
+到底怎么回事	dao di zen me hui shi	128
+到货	dao huo	124
+到机场	dao ji chang	124
+到了没	dao le mei	132
+到哪了啊	dao na le a	132
+导入成功	dao ru cheng gong	122
+到时再说	dao shi zai shuo	128
+倒序	dao xu	123
+导致	dao zhi	130
+得到	de dao	130
+的确	de que	128
+德阳	de yang	119
+德州	de zhou	119
+登不上	deng bu shang	122
+登不上去	deng bu shang qu	122
+等待	deng dai	128
+等到	deng dao	128
+等候	deng hou	128
+登记	deng ji	128
+登机	deng ji	124
+登机口	deng ji kou	124
+登机牌	deng ji pai	124
+登录成功	deng lu cheng gong	122
+登录密码	deng lu mi ma	122
+登录失败	deng lu shi bai	122
+等我看看	deng wo kan kan	132
+等我两分钟	deng wo liang fen zhong	132
+等我一会	deng wo yi hui	132
+等我一会吧	deng wo yi hui ba	132
+等下聊	deng xia liao	132
+等一下就好	deng yi xia jiu hao	132
+等一下再说	deng yi xia zai shuo	123
+等于	deng yu	122
+迪拜	di bai	119
+第二天	di er tian	130
+地球	di qiu	124
+第三方应用	di san fang ying yong	123
+地铁口	di tie kou	124
+地铁线路	di tie xian lu	124
+地下车库	di xia che ku	124
+地下室	di xia shi	124
+弟兄	di xiong	119
+地址信息	di zhi xin xi	124
+点菜	dian cai	124
+电池电量低	dian chi dian liang di	122
+电动汽车	dian dong qi che	119
+点儿	dian er	130
+电费	dian fei	124
+电话打不通	dian hua da bu tong	122
+电话联系我	dian hua lian xi wo	122
+电脑版	dian nao ban	123
+电脑端	dian nao duan	123
+电脑上网	dian nao shang wang	122
+电脑输入法	dian nao shu ru fa	122
+电视柜	dian shi gui	124
+电梯	dian ti	124
+点心	dian xin	124
+电子版	dian zi ban	122
+电子发票	dian zi fa piao	124
+调查	diao cha	130
+订单编号	ding dan bian hao	124
+定义	ding yi	130
+动车	dong che	124
+东城区	dong cheng qu	119
+东莞市	dong guan shi	119
+动画效果	dong hua xiao guo	123
+东京	dong jing	119
+栋楼	dong lou	124
+东门	dong men	124
+东南亚	dong nan ya	119
+冬日	dong ri	124
+董事	dong shi	122
+董事长	dong shi zhang	122
+洞庭湖	dong ting hu	119
+东亚	dong ya	119
+东营	dong ying	119
+都不是	dou bu shi	130
+豆腐	dou fu	124
+都没关系	dou mei guan xi	132
+都没问题	dou mei wen ti	132
+都是我	dou shi wo	128
+豆芽	dou ya	124
+都江堰	du jiang yan	119
+读音	du yin	122
+肚子疼	du zi teng	122
+锻炼	duan lian	122
+短文	duan wen	122
+端午安康	duan wu an kang	122
+短信验证码	duan xin yan zheng ma	122
+短袖	duan xiu	124
+对啊对啊	dui a dui a	123
+对比	dui bi	130
+对不对	dui bu dui	123
+对不起啊	dui bu qi a	119
+对外	dui wai	119
+对我	dui wo	130
+对我来说	dui wo lai shuo	130
+对我们来说	dui wo men lai shuo	130
+对应	dui ying	130
+敦煌	dun huang	119
+多长时间能到	duo chang shi jian neng dao	128
+多喝热水	duo he re shui	122
+多伦多	duo lun duo	119
+多少次	duo shao ci	130
+多少钱一个	duo shao qian yi ge	124
+多少钱一斤	duo shao qian yi jin	124
+多休息	duo xiu xi	132
+多云	duo yun	124
+鄂尔多斯	e er duo si	119
+饿了	e le	124
+峨眉山	e mei shan	119
+鄂州	e zhou	119
+嗯嗯好的	en en hao de	132
+嗯好	en hao	132
+嗯好的	en hao de	132
+恩施	en shi	119
+洱海	er hai	119
+二楼	er lou	124
+二年级	er nian ji	122
+而且是	er qie shi	130
+儿童	er tong	119
+儿童节快乐	er tong jie kuai le	122
+二维码图片	er wei ma tu pian	122
+发布版本	fa bu ban ben	123
+发出	fa chu	128
+发定位	fa ding wei	124
+发放	fa fang	128
+发个地址	fa ge di zhi	124
+法规	fa gui	119
+发挥	fa hui	130
+发货了	fa huo le	124
+法律	fa lv	119
+发你了	fa ni le	132
+发票号码	fa piao hao ma	124
+发票抬头	fa piao tai tou	124
+发生了什么	fa sheng le shen me	130
+发送成功	fa song cheng gong	122
+发送失败	fa song shi bai	122
+发送图片	fa song tu pian	122
+发送文件	fa song wen jian	122
+发送验证码	fa song yan zheng ma	122
+发信息	fa xin xi	122
+发音	fa yin	122
+发语音	fa yu yin	122
+发展方向	fa zhan fang xiang	130
+饭菜	fan cai	124
+反倒	fan dao	130
+饭盒	fan he	124
+返回键	fan hui jian	122
+返回上一级	fan hui shang yi ji	122
+返回首页	fan hui shou ye	122
+反馈一下	fan kui yi xia	122
+烦恼	fan nao	128
+繁体中文	fan ti zhong wen	123
+范围	fan wei	130
+范围内	fan wei nei	130
+反应	fan ying	130
+反映	fan ying	130
+反正就是	fan zheng jiu shi	130
+方案设计	fang an she ji	130
+方案修改	fang an xiu gai	130
+方便说话吗	fang bian shuo hua ma	132
+防城港	fang cheng gang	119
+房贷	fang dai	124
+方法如下	fang fa ru xia	122
+房卡	fang ka	124
+方面	fang mian	130
+方式方法	fang shi fang fa	130
+访问	fang wen	128
+访问权限	fang wen quan xian	122
+访问网络	fang wen wang luo	123
+方向键	fang xiang jian	123
+放心好了	fang xin hao le	123
+放学了	fang xue le	122
+放学时间	fang xue shi jian	122
+防止	fang zhi	130
+房租水电	fang zu shui dian	124
+非常不好意思	fei chang bu hao yi si	123
+非常感谢大家	fei chang gan xie da jia	123
+非常感谢您	fei chang gan xie nin	132
+非常感谢您的支持	fei chang gan xie nin de zhi chi	123
+非常好看	fei chang hao kan	128
+非常开心	fei chang kai xin	119
+非常喜欢你	fei chang xi huan ni	132
+非得	fei dei	130
+飞机票	fei ji piao	124
+菲律宾	fei lv bin	119
+飞行模式	fei xing mo shi	122
+非洲	fei zhou	119
+分辨率	fen bian lv	123
+分别	fen bie	130
+芬兰	fen lan	119
+分类	fen lei	123
+分析	fen xi	130
+分享给你	fen xiang gei ni	122
+分享链接	fen xiang lian jie	122
+分享一下	fen xiang yi xia	122
+分支	fen zhi	123
+分钟以后	fen zhong yi hou	128
+丰巢	feng chao	124
+风景区	feng jing qu	124
+蜂蜜	feng mi	124
+丰台区	feng tai qu	119
+风雨	feng yu	124
+佛山市	fo shan shi	119
+复旦大学	fu dan da xue	119
+辅导	fu dao	122
+覆盖安装	fu gai an zhuang	123
+符合	fu he	130
+符合要求	fu he yao qiu	130
+福建省	fu jian sheng	119
+付款成功	fu kuan cheng gong	124
+付款码	fu kuan ma	124
+夫妻	fu qi	119
+父亲节快乐	fu qin jie kuai le	122
+抚顺	fu shun	119
+福田	fu tian	119
+服务区	fu wu qu	124
+服务员你好	fu wu yuan ni hao	124
+服务质量	fu wu zhi liang	122
+阜阳	fu yang	119
+复印	fu yin	122
+复印件	fu yin jian	122
+复杂的	fu za de	130
+负责人姓名	fu ze ren xing ming	122
+复制成功	fu zhi cheng gong	122
+复制到剪贴板	fu zhi dao jian tie ban	123
+复制链接	fu zhi lian jie	122
+复制粘贴	fu zhi zhan tie	122
+抚州	fu zhou	119
+福州市	fu zhou shi	119
+服装	fu zhuang	124
+父子	fu zi	119
+改成	gai cheng	130
+改动	gai dong	130
+改进	gai jin	130
+改善	gai shan	130
+改天见	gai tian jian	132
+改天再聊	gai tian zai liao	132
+改为	gai wei	130
+该怎么办	gai zen me ban	130
+盖章	gai zhang	122
+赶到	gan dao	128
+干活	gan huo	128
+赶紧睡觉	gan jin shui jiao	132
+赶快去	gan kuai qu	128
+干嘛呢	gan ma ne	130
+感情	gan qing	119
+赶上	gan shang	128
+感受	gan shou	119
+甘肃省	gan su sheng	119
+感谢大家	gan xie da jia	132
+感谢大家的支持	gan xie da jia de zhi chi	119
+感谢分享	gan xie fen xiang	132
+感谢关注	gan xie guan zhu	132
+感谢老师	gan xie lao shi	122
+感谢您	gan xie nin	128
+感谢您的理解	gan xie nin de li jie	132
+感谢您的支持	gan xie nin de zhi chi	132
+感谢配合	gan xie pei he	132
+感兴趣	gan xing qu	128
+赣州	gan zhou	119
+刚才没听到	gang cai mei ting dao	132
+刚刚看到消息	gang gang kan dao xiao xi	132
+刚刚在忙	gang gang zai mang	132
+刚好是	gang hao shi	130
+刚看到	gang kan dao	132
+刚看见	gang kan jian	132
+岗位	gang wei	122
+告别	gao bie	128
+高度	gao du	130
+高二	gao er	122
+高级设置	gao ji she zhi	123
+高架	gao jia	124
+高清	gao qing	122
+搞清楚	gao qing chu	123
+高三	gao san	122
+高速	gao su	124
+高速公路	gao su gong lu	124
+高速路口	gao su lu kou	119
+高温	gao wen	124
+搞笑	gao xiao	119
+高新区	gao xin qu	119
+高雄	gao xiong	119
+高一	gao yi	122
+各个方面	ge ge fang mian	130
+个人简历	ge ren jian li	122
+个人设置	ge ren she zhi	123
+个人数据	ge ren shu ju	122
+个人姓名	ge ren xing ming	119
+个人中心	ge ren zhong xin	122
+各位好	ge wei hao	132
+各位晚安	ge wei wan an	132
+各位早上好	ge wei zao shang hao	132
+各种各样	ge zhong ge yang	130
+各自努力	ge zi nu li	128
+给我发个定位	gei wo fa ge ding wei	124
+给我回个电话	gei wo hui ge dian hua	132
+给我看看	gei wo kan kan	123
+跟进一下	gen jin yi xia	122
+跟踪	gen zong	128
+更多	geng duo	128
+更改密码	geng gai mi ma	122
+更改设置	geng gai she zhi	123
+更加	geng jia	130
+更新版本	geng xin ban ben	123
+更新日志	geng xin ri zhi	122
+更新软件	geng xin ruan jian	122
+更新中	geng xin zhong	122
+工厂	gong chang	122
+工程	gong cheng	122
+公公	gong gong	119
+公共服务	gong gong fu wu	119
+公交车站	gong jiao che zhan	124
+工具栏设置	gong ju lan she zhi	122
+公开课	gong kai ke	122
+公里数	gong li shu	124
+功能设置	gong neng she zhi	122
+功能性	gong neng xing	130
+公平	gong ping	130
+公司楼下	gong si lou xia	124
+公司名称	gong si ming cheng	122
+公司内部	gong si nei bu	122
+共同	gong tong	130
+共同努力	gong tong nu li	130
+恭喜恭喜	gong xi gong xi	119
+公园里	gong yuan li	124
+公众号	gong zhong hao	122
+工资待遇	gong zi dai yu	122
+工作地点	gong zuo di dian	122
+工作计划	gong zuo ji hua	122
+工作经验	gong zuo jing yan	122
+工作内容	gong zuo nei rong	130
+工作群	gong zuo qun	122
+工作总结	gong zuo zong jie	122
+购买	gou mai	124
+沟通一下	gou tong yi xia	122
+购物袋	gou wu dai	124
+狗子	gou zi	124
+故宫博物院	gu gong bo wu yuan	119
+鼓浪屿	gu lang yu	119
+古诗	gu shi	122
+观察	guan cha	128
+官方版	guan fang ban	123
+官方网站	guan fang wang zhan	123
+官方消息	guan fang xiao xi	123
+关键词	guan jian ci	123
+关键字	guan jian zi	123
+管理人员	guan li ren yuan	122
+关门	guan men	128
+官网	guan wang	123
+广安	guang an	119
+光标	guang biao	123
+广东省	guang dong sheng	119
+广西壮族自治区	guang xi zhuang zu zi zhi qu	119
+广元	guang yuan	119
+广州南站	guang zhou nan zhan	119
+广州市	guang zhou shi	119
+规定	gui ding	130
+规范	gui fan	130
+规范化	gui fan hua	130
+贵港	gui gang	119
+规划	gui hua	122
+桂林山水	gui lin shan shui	119
+桂林市	gui lin shi	119
+闺蜜	gui mi	119
+桂平	gui ping	119
+贵阳市	gui yang shi	119
+规则	gui ze	130
+贵州省	gui zhou sheng	119
+滚动	gun dong	123
+果茶	guo cha	124
+过程	guo cheng	130
+国家安全	guo jia an quan	119
+国家法律	guo jia fa lv	119
+过来吃饭	guo lai chi fan	123
+过马路	guo ma lu	124
+过去了	guo qu le	128
+哈尔滨市	ha er bin shi	119
+哈哈哈哈哈	ha ha ha ha ha	132
+哈哈好的	ha ha hao de	132
+哈喽	ha lou	132
+哈喽你好	ha lou ni hao	119
+哈密瓜	ha mi gua	124
+海边	hai bian	124
+还不错嘛	hai bu cuo ma	123
+还不睡	hai bu shui	132
+海带	hai dai	124
+海淀区	hai dian qu	119
+还可以吧	hai ke yi ba	132
+海口市	hai kou shi	119
+还没到家	hai mei dao jia	132
+还没看到	hai mei kan dao	132
+还没起床	hai mei qi chuang	132
+还没睡吗	hai mei shui ma	132
+海南省	hai nan sheng	119
+还能	hai neng	130
+海宁	hai ning	119
+还是不行	hai shi bu xing	123
+海水	hai shui	124
+海外	hai wai	119
+还需要	hai xu yao	130
+海洋	hai yang	124
+还要	hai yao	130
+还有多久	hai you duo jiu	132
+还有多久到	hai you duo jiu dao	123
+还有多远	hai you duo yuan	132
+还有没有	hai you mei you	130
+还有五分钟	hai you wu fen zhong	124
+还有一点	hai you yi dian	123
+还有一个问题	hai you yi ge wen ti	130
+还在处理	hai zai chu li	122
+海珠	hai zhu	119
+汉堡包	han bao bao	124
+邯郸	han dan	119
+寒风	han feng	124
+寒冷	han leng	124
+含义	han yi	122
+汉语拼音	han yu pin yin	122
+汉中	han zhong	119
+行业	hang ye	119
+杭州东站	hang zhou dong zhan	119
+杭州市	hang zhou shi	119
+好吧好吧	hao ba hao ba	132
+好不好吃	hao bu hao chi	124
+好不容易	hao bu rong yi	128
+好的可以	hao de ke yi	132
+好的明白	hao de ming bai	132
+好的呢	hao de ne	132
+好的辛苦了	hao de xin ku le	132
+好的呀	hao de ya	132
+好点了	hao dian le	123
+好饿	hao e	124
+好好吃饭好好睡觉	hao hao chi fan hao hao shui jiao	122
+好好照顾自己	hao hao zhao gu zi ji	132
+好喝	hao he	124
+好伙伴	hao huo ban	119
+好几个	hao ji ge	130
+好几天	hao ji tian	124
+好久不见啊	hao jiu bu jian a	119
+好久了	hao jiu le	128
+好久没有联系了	hao jiu mei you lian xi le	128
+好啦好啦	hao la hao la	132
+好了好了	hao le hao le	132
+好说	hao shuo	132
+毫无疑问	hao wu yi wen	123
+好想你	hao xiang ni	132
+好像是	hao xiang shi	119
+好幸福	hao xing fu	119
+好兄弟	hao xiong di	119
+好友	hao you	122
+好友列表	hao you lie biao	122
+好友申请	hao you shen qing	132
+河北省	he bei sheng	119
+何必	he bi	128
+核对	he dui	122
+合法	he fa	130
+合肥市	he fei shi	119
+呵呵呵	he he he	119
+阖家欢乐	he jia huan le	122
+阖家幸福	he jia xing fu	122
+荷兰	he lan	119
+合理	he li	130
+河流	he liu	124
+河南省	he nan sheng	119
+合适	he shi	130
+核桃	he tao	124
+合同编号	he tong bian hao	122
+合同书	he tong shu	119
+核心	he xin	130
+合影	he ying	124
+河源	he yuan	119
+菏泽	he ze	119
+合作方	he zuo fang	122
+合作关系	he zuo guan xi	122
+合作项目	he zuo xiang mu	122
+合作协议	he zuo xie yi	122
+黑暗模式	hei an mo shi	122
+黑龙江省	hei long jiang sheng	119
+很棒	hen bang	119
+很抱歉	hen bao qian	128
+很不错	hen bu cuo	130
+很长时间	hen chang shi jian	123
+很长一段时间	hen chang yi duan shi jian	123
+很高兴认识您	hen gao xing ren shi nin	132
+很好吃	hen hao chi	124
+很久没见	hen jiu mei jian	119
+很久以前	hen jiu yi qian	123
+很可爱	hen ke ai	119
+很可能	hen ke neng	130
+很难过	hen nan guo	119
+很有意思	hen you yi si	123
+衡水	heng shui	119
+衡阳	heng yang	119
+红茶	hong cha	124
+红酒	hong jiu	124
+红绿灯	hong lv deng	124
+红烧肉	hong shao rou	124
+后悔	hou hui	119
+候机室	hou ji shi	124
+喉咙	hou long	122
+喉咙痛	hou long tong	122
+后台	hou tai	123
+后台运行	hou tai yun xing	123
+后天见	hou tian jian	124
+后天早上	hou tian zao shang	124
+后续	hou xu	130
+后续跟进	hou xu gen jin	122
+候选词栏	hou xuan ci lan	123
+湖北省	hu bei sheng	119
+湖边	hu bian	124
+互动	hu dong	128
+呼和浩特市	hu he hao te shi	119
+户籍	hu ji	119
+户口	hu kou	119
+葫芦岛	hu lu dao	119
+呼伦贝尔	hu lun bei er	119
+胡萝卜	hu luo bo	124
+湖南省	hu nan sheng	119
+忽然	hu ran	128
+胡同	hu tong	124
+护眼模式	hu yan mo shi	122
+护照	hu zhao	124
+湖州	hu zhou	119
+花草	hua cao	124
+花店	hua dian	124
+花朵	hua duo	124
+话费	hua fei	124
+画画	hua hua	128
+画面	hua mian	122
+花钱	hua qian	124
+华山	hua shan	119
+花生	hua sheng	124
+华中	hua zhong	119
+淮安	huai an	119
+淮北	huai bei	119
+怀化	huai hua	119
+淮南	huai nan	119
+环保	huan bao	124
+缓存	huan cun	122
+换个时间	huan ge shi jian	130
+环境	huan jing	124
+换句话说	huan ju hua shuo	130
+还款	huan kuan	124
+换衣服	huan yi fu	124
+欢迎参加	huan ying can jia	122
+欢迎大家	huan ying da jia	128
+黄冈	huang gang	119
+黄瓜	huang gua	124
+黄鹤楼	huang he lou	119
+黄浦区	huang pu qu	119
+黄山	huang shan	119
+黄石	huang shi	119
+回拨	hui bo	122
+回答	hui da	128
+恢复出厂设置	hui fu chu chang she zhi	123
+恢复默认	hui fu mo ren	122
+回家了吗	hui jia le ma	132
+回见	hui jian	132
+回来了吗	hui lai le ma	132
+回老家	hui lao jia	124
+回老家了	hui lao jia le	119
+汇率	hui lv	124
+回头聊	hui tou liao	132
+回头再聊	hui tou zai liao	132
+会议纪要	hui yi ji yao	122
+会议通知	hui yi tong zhi	122
+惠州	hui zhou	119
+婚礼	hun li	119
+婚姻	hun yin	119
+火车票	huo che piao	124
+火龙果	huo long guo	124
+获取数据	huo qu shu ju	123
+货物	huo wu	124
+吉安	ji an	119
+基本	ji ben	130
+基本没有	ji ben mei you	130
+基本上	ji ben shang	130
+即便	ji bian	130
+机场大巴	ji chang da ba	124
+鸡翅膀	ji chi bang	124
+基础词	ji chu ci	122
+基础上	ji chu shang	130
+基础知识	ji chu zhi shi	130
+鸡蛋饼	ji dan bing	124
+鸡蛋面	ji dan mian	124
+几点关门	ji dian guan men	124
+几点开始	ji dian kai shi	124
+几点上班	ji dian shang ban	132
+几点下班	ji dian xia ban	132
+几点钟见	ji dian zhong jian	132
+机动车	ji dong che	119
+积分	ji fen	124
+几个小时	ji ge xiao shi	124
+几乎	ji hu	130
+激活	ji huo	123
+寄件	ji jian	124
+基金	ji jin	124
+寄快递	ji kuai di	124
+积累	ji lei	130
+吉林省	ji lin sheng	119
+吉林市	ji lin shi	119
+吉隆坡	ji long po	119
+记录下来	ji lu xia lai	123
+记录一下	ji lu yi xia	128
+济南市	ji nan shi	119
+纪念日	ji nian ri	119
+济宁	ji ning	119
+既然	ji ran	128
+记事本	ji shi ben	122
+及时处理	ji shi chu li	128
+及时沟通	ji shi gou tong	122
+技术人员	ji shu ren yuan	122
+计算	ji suan	122
+计算器	ji suan qi	122
+集团	ji tuan	122
+鸡胸肉	ji xiong rou	124
+鸡鸭	ji ya	124
+记忆	ji yi	128
+急诊	ji zhen	122
+记住	ji zhu	128
+家电	jia dian	124
+嘉定区	jia ding qu	119
+加法	jia fa	122
+价格表	jia ge biao	124
+价格多少	jia ge duo shao	124
+加个微信	jia ge wei xin	132
+架构	jia gou	123
+家具	jia ju	124
+家里有事	jia li you shi	119
+佳木斯	jia mu si	119
+加强	jia qiang	128
+假如	jia ru	130
+加入	jia ru	128
+驾驶	jia shi	119
+驾驶证	jia shi zheng	119
+加我微信	jia wo wei xin	132
+家务	jia wu	124
+家乡	jia xiang	124
+加一下微信	jia yi xia wei xin	132
+加油站	jia you zhan	119
+加载不了	jia zai bu le	122
+加载速度	jia zai su du	123
+家长们	jia zhang men	119
+家长群	jia zhang qun	122
+驾照	jia zhao	119
+价值	jia zhi	130
+检查报告	jian cha bao gao	122
+坚持	jian chi	130
+坚持下去	jian chi xia qu	130
+简单来说	jian dan lai shuo	130
+简单一点	jian dan yi dian	130
+监督	jian du	128
+减法	jian fa	122
+坚果	jian guo	124
+健健康康	jian jian kang kang	122
+健康码	jian kang ma	122
+健康状况	jian kang zhuang kuang	122
+建立	jian li	128
+见面再说	jian mian zai shuo	123
+键盘皮肤	jian pan pi fu	122
+键盘设置	jian pan she zhi	122
+键盘输入	jian pan shu ru	123
+键盘选择	jian pan xuan ze	122
+检票	jian piao	124
+简拼输入	jian pin shu ru	122
+坚强	jian qiang	119
+剪切板	jian qie ban	123
+剪切复制	jian qie fu zhi	123
+兼容性	jian rong xing	122
+建设	jian she	122
+健身房	jian shen fang	122
+见识	jian shi	128
+简体中文	jian ti zhong wen	123
+剪贴板内容	jian tie ban nei rong	123
+减小	jian xiao	130
+检验	jian yan	130
+兼职	jian zhi	122
+降低	jiang di	130
+将会	jiang hui	128
+江门	jiang men	119
+江南	jiang nan	119
+江苏省	jiang su sheng	119
+江苏省南京市	jiang su sheng nan jing shi	119
+降温	jiang wen	124
+江西省	jiang xi sheng	119
+讲一下	jiang yi xia	123
+江阴	jiang yin	119
+交房	jiao fang	124
+交费	jiao fei	124
+缴费	jiao fei	124
+交给	jiao gei	128
+叫什么	jiao shen me	128
+教师节快乐	jiao shi jie kuai le	122
+交通工具	jiao tong gong ju	119
+叫外卖	jiao wai mai	124
+叫醒	jiao xing	128
+教学	jiao xue	122
+教学楼	jiao xue lou	122
+叫做	jiao zuo	128
+焦作	jiao zuo	119
+解除绑定	jie chu bang ding	122
+接到	jie dao	128
+结果是	jie guo shi	130
+接孩子	jie hai zi	124
+结婚	jie hun	119
+结婚纪念日	jie hun ji nian ri	119
+结婚了	jie hun le	119
+接近	jie jin	130
+解决办法	jie jue ban fa	122
+姐妹	jie mei	119
+节日愉快	jie ri yu kuai	122
+介绍	jie shao	128
+节省	jie sheng	128
+解释	jie shi	122
+解释一下	jie shi yi xia	122
+接受	jie shou	130
+接收	jie shou	122
+结束时间	jie shu shi jian	130
+结束以后	jie shu yi hou	128
+接送	jie song	128
+解锁	jie suo	122
+接我一下	jie wo yi xia	132
+揭阳	jie yang	119
+介意	jie yi	130
+结账	jie zhang	124
+结账买单	jie zhang mai dan	124
+金榜题名	jin bang ti ming	122
+进步	jin bu	128
+进不去	jin bu qu	122
+晋城	jin cheng	119
+进程管理	jin cheng guan li	123
+进度如何	jin du ru he	122
+今儿	jin er	124
+尽管	jin guan	128
+金华	jin hua	119
+金华市	jin hua shi	119
+晋江	jin jiang	119
+仅仅	jin jin	130
+尽可能	jin ke neng	123
+尽快	jin kuai	130
+尽快处理	jin kuai chu li	122
+尽快回复	jin kuai hui fu	122
+尽力	jin li	128
+尽量	jin liang	130
+金钱	jin qian	124
+今日	jin ri	124
+进入	jin ru	128
+进入设置	jin ru she zhi	122
+今天白天	jin tian bai tian	124
+今天几号	jin tian ji hao	130
+今天天气不错	jin tian tian qi bu cuo	123
+今天晚上有空吗	jin tian wan shang you kong ma	123
+今天晚上有时间吗	jin tian wan shang you shi jian ma	128
+今天下午有空吗	jin tian xia wu you kong ma	124
+今天有空吗	jin tian you kong ma	132
+今天有时间吗	jin tian you shi jian ma	132
+进一步	jin yi bu	130
+进站	jin zhan	124
+进展情况	jin zhan qing kuang	122
+禁止使用	jin zhi shi yong	128
+晋中	jin zhong	119
+锦州	jin zhou	119
+静安区	jing an qu	119
+经常会	jing chang hui	130
+景德镇	jing de zhen	119
+京都	jing du	119
+经过	jing guo	128
+经济发展	jing ji fa zhan	119
+经济学	jing ji xue	119
+荆门	jing men	119
+景区	jing qu	124
+景色	jing se	124
+惊喜	jing xi	119
+静音	jing yin	122
+荆州	jing zhou	119
+酒店地址	jiu dian di zhi	124
+九宫格拼音	jiu gong ge pin yin	122
+就好像	jiu hao xiang	130
+九键拼音	jiu jian pin yin	122
+九江	jiu jiang	119
+旧金山	jiu jin shan	119
+九龙	jiu long	119
+舅妈	jiu ma	119
+酒泉	jiu quan	119
+就像	jiu xiang	130
+就行了	jiu xing le	128
+九寨沟	jiu zhai gou	119
+就这样吧	jiu zhe yang ba	132
+举例	ju li	122
+居民	ju min	119
+居民身份证	ju min shen fen zheng	119
+具体安排	ju ti an pai	122
+具体步骤	ju ti bu zhou	122
+具体操作	ju ti cao zuo	123
+具体的	ju ti de	130
+具体时间	ju ti shi jian	122
+居委会	ju wei hui	119
+居住	ju zhu	119
+橘子	ju zi	124
+句子	ju zi	122
+橘子汁	ju zi zhi	124
+绝大多数	jue da duo shu	130
+决定了	jue ding le	130
+绝对不会	jue dui bu hui	130
+咖啡豆	ka fei dou	124
+喀什	ka shen	119
+开导航	kai dao hang	124
+开发区	kai fa qu	119
+开放	kai fang	130
+开封	kai feng	119
+开户	kai hu	124
+开户行	kai hu hang	124
+开机启动	kai ji qi dong	123
+开具	kai ju	122
+开具发票	kai ju fa piao	122
+开开心心	kai kai xin xin	122
+开口	kai kou	128
+凯里	kai li	119
+开慢点	kai man dian	124
+开门	kai men	128
+开票	kai piao	124
+开启权限	kai qi quan xian	122
+开往	kai wang	124
+开心点	kai xin dian	128
+开心快乐	kai xin kuai le	119
+开心一点	kai xin yi dian	119
+开学了	kai xue le	122
+开源软件	kai yuan ruan jian	123
+开源项目	kai yuan xiang mu	123
+开展	kai zhan	130
+看病	kan bing	122
+看不见	kan bu jian	132
+看出	kan chu	128
+看到消息了	kan dao xiao xi le	132
+看得出来	kan de chu lai	128
+看得见吗	kan de jian ma	132
+看懂	kan dong	128
+看过	kan guo	128
+看过了	kan guo le	128
+看好你	kan hao ni	119
+看看能不能	kan kan neng bu neng	132
+看来是	kan lai shi	132
+看明白了	kan ming bai le	132
+看你的	kan ni de	128
+看起来不错	kan qi lai bu cuo	123
+看视频	kan shi pin	122
+看完	kan wan	128
+看望	kan wang	128
+看医生	kan yi sheng	122
+看一下吧	kan yi xia ba	123
+看着	kan zhe	128
+考核	kao he	122
+考虑	kao lv	130
+烤肉	kao rou	124
+考上	kao shang	122
+考生	kao sheng	122
+考试成绩	kao shi cheng ji	122
+考试加油	kao shi jia you	122
+考试时间	kao shi shi jian	122
+烤鸭	kao ya	124
+烤鱼	kao yu	124
+可不可以	ke bu ke yi	130
+可不是嘛	ke bu shi ma	132
+课程表	ke cheng biao	122
+课后	ke hou	122
+客户经理	ke hu jing li	122
+科技发展	ke ji fa zhan	122
+课间	ke jian	122
+克拉玛依	ke la ma yi	119
+可能会有	ke neng hui you	130
+可能需要	ke neng xu yao	130
+可能有	ke neng you	130
+咳嗽	ke sou	122
+课堂上	ke tang shang	122
+课外	ke wai	122
+课文	ke wen	122
+可以帮我一下吗	ke yi bang wo yi xia ma	132
+可以开发票吗	ke yi kai fa piao ma	124
+可以试试	ke yi shi shi	123
+可以说	ke yi shuo	130
+可以退吗	ke yi tui ma	124
+可以呀	ke yi ya	132
+空格键	kong ge jian	123
+空间不足	kong jian bu zu	122
+空气质量	kong qi zhi liang	124
+控制	kong zhi	128
+口罩	kou zhao	122
+库尔勒	ku er lei	119
+裤子	ku zi	124
+跨越	kua yue	130
+快车	kuai che	119
+快充	kuai chong	122
+快到家了	kuai dao jia le	132
+快递单号	kuai di dan hao	124
+快递费	kuai di fei	124
+快递小哥	kuai di xiao ge	124
+快点回来	kuai dian hui lai	128
+快捷方式	kuai jie fang shi	122
+快了	kuai le	130
+块钱	kuai qian	124
+筷子	kuai zi	124
+宽带	kuan dai	124
+宽度	kuan du	123
+昆明市	kun ming shi	119
+昆山	kun shan	119
+扩大	kuo da	130
+扩展名	kuo zhan ming	123
+垃圾	la ji	124
+垃圾桶	la ji tong	124
+辣椒	la jiao	124
+拉面	la mian	124
+拉萨市	la sa shi	119
+来不及了	lai bu ji le	123
+来电	lai dian	122
+来了没有	lai le mei you	130
+来源于	lai yuan yu	130
+蓝莓	lan mei	124
+蓝天	lan tian	124
+蓝牙耳机	lan ya er ji	122
+兰州市	lan zhou shi	119
+朗读	lang du	122
+廊坊	lang fang	119
+浪费	lang fei	128
+老家	lao jia	124
+姥姥	lao lao	119
+老师好	lao shi hao	132
+老师们	lao shi men	119
+老师您好	lao shi nin hao	122
+老实说	lao shi shuo	123
+老师辛苦了	lao shi xin ku le	122
+老同学	lao tong xue	119
+姥爷	lao ye	119
+了不起	le bu qi	119
+了解了	le jie le	132
+乐山	le shan	119
+乐意	le yi	128
+类似	lei si	130
+雷雨	lei yu	124
+理财	li cai	124
+立即	li ji	128
+丽江	li jiang	119
+理解一下	li jie yi xia	119
+理论	li lun	130
+例如说	li ru shuo	130
+历史记录	li shi ji lu	123
+丽水	li shui	119
+理所当然	li suo dang ran	123
+利息	li xi	124
+离线使用	li xian shi yong	122
+离线输入	li xian shu ru	122
+理想	li xiang	130
+荔枝	li zhi	124
+梨子	li zi	124
+恋爱	lian ai	119
+联合	lian he	130
+连接不上	lian jie bu shang	123
+连接超时	lian jie chao shi	122
+连接网络	lian jie wang luo	122
+联系地址	lian xi di zhi	119
+联系客服	lian xi ke fu	124
+练习题	lian xi ti	122
+连云港	lian yun gang	119
+两百	liang bai	124
+两分钟	liang fen zhong	124
+两个小时	liang ge xiao shi	124
+凉皮	liang pi	124
+凉山	liang shan	119
+聊城	liao cheng	119
+辽宁省	liao ning sheng	119
+聊天窗口	liao tian chuang kou	122
+聊天记录删除	liao tian ji lu shan chu	128
+聊天软件	liao tian ruan jian	123
+列表	lie biao	123
+临汾	lin fen	119
+临沂	lin yi	119
+凌晨	ling chen	124
+领导好	ling dao hao	122
+零钱	ling qian	124
+领取	ling qu	128
+另外一个	ling wai yi ge	130
+浏览	liu lan	123
+浏览记录	liu lan ji lu	123
+榴莲	liu lian	124
+六年级	liu nian ji	122
+六盘水	liu pan shui	119
+留学	liu xue	119
+留言	liu yan	128
+柳州	liu zhou	119
+龙岗	long gang	119
+龙华	long hua	119
+龙虾	long xia	124
+龙眼	long yan	124
+龙岩	long yan	119
+娄底	lou di	119
+楼栋	lou dong	124
+楼梯	lou ti	124
+六安	lu an	119
+路边	lu bian	119
+路程	lu cheng	124
+录取	lu qu	122
+路上堵车	lu shang du che	124
+路上慢点	lu shang man dian	128
+录音	lu yin	122
+路由器	lu you qi	122
+泸州	lu zhou	119
+乱七八糟	luan qi ba zao	123
+伦敦	lun dun	119
+轮胎	lun tai	119
+罗湖	luo hu	119
+洛杉矶	luo shan ji	119
+绿茶	lv cha	124
+吕梁	lv liang	119
+旅途愉快	lv tu yu kuai	132
+旅游景区	lv you jing qu	124
+马鞍山	ma an shan	119
+麻烦您了	ma fan nin le	132
+麻辣烫	ma la tang	124
+马路	ma lu	124
+马上就回去	ma shang jiu hui qu	123
+买家	mai jia	124
+卖家	mai jia	124
+麦克风	mai ke feng	122
+买药	mai yao	122
+曼谷	man gu	119
+慢慢吃	man man chi	123
+慢慢来吧	man man lai ba	123
+慢慢说	man man shuo	132
+满意	man yi	130
+满足	man zu	130
+忙碌	mang lu	119
+忙完	mang wan	128
+猫咪	mao mi	124
+茂名	mao ming	119
+毛毯	mao tan	124
+么么	me me	119
+么么哒	me me da	132
+没办法啊	mei ban fa a	132
+没接电话	mei jie dian hua	122
+没看清楚	mei kan qing chu	132
+没了	mei le	123
+没啥	mei sha	132
+没啥事	mei sha shi	132
+眉山	mei shan	119
+没什么事	mei shen me shi	132
+没什么问题	mei shen me wen ti	132
+没什么问题吧	mei shen me wen ti ba	123
+没事不用了	mei shi bu yong le	132
+没事就行	mei shi jiu xing	132
+没事啦	mei shi la	132
+每天晚上	mei tian wan shang	124
+没网	mei wang	122
+美味	mei wei	124
+没问题啊	mei wen ti a	132
+没问题吧	mei wen ti ba	132
+没问题就好	mei wen ti jiu hao	123
+没想到吧	mei xiang dao ba	123
+每一个	mei yi ge	130
+每一个人	mei yi ge ren	130
+没有办法	mei you ban fa	130
+没有的事	mei you de shi	123
+没有电了	mei you dian le	122
+没有信号	mei you xin hao	122
+梅州	mei zhou	119
+美洲	mei zhou	119
+妹子	mei zi	119
+门禁	men jin	124
+门铃	men ling	124
+门锁	men suo	124
+门诊	men zhen	122
+密码错误	mi ma cuo wu	122
+密码锁	mi ma suo	124
+米线	mi xian	124
+免打扰	mian da rao	122
+免单	mian dan	124
+缅甸	mian dian	119
+面对	mian dui	130
+面馆	mian guan	124
+面试时间	mian shi shi jian	122
+闵行区	min hang qu	119
+名单	ming dan	122
+明儿见	ming er jian	132
+明确	ming que	130
+明日	ming ri	124
+明天还要上班	ming tian hai yao shang ban	132
+明天几点见	ming tian ji dian jian	130
+明天见面	ming tian jian mian	132
+明天聊	ming tian liao	132
+明天什么时候	ming tian shen me shi hou	128
+明天再见	ming tian zai jian	132
+明天再看	ming tian zai kan	132
+明天再联系	ming tian zai lian xi	132
+明天再去	ming tian zai qu	132
+明显	ming xian	128
+墨尔本	mo er ben	119
+蘑菇	mo gu	124
+莫名其妙	mo ming qi miao	123
+模拟器	mo ni qi	123
+默认词库	mo ren ci ku	122
+默认皮肤	mo ren pi fu	122
+默认设置	mo ren she zhi	122
+默认输入法	mo ren shu ru fa	122
+默认为	mo ren wei	122
+莫斯科	mo si ke	119
+墨西哥	mo xi ge	119
+牡丹江	mu dan jiang	119
+目录	mu lu	123
+目前为止	mu qian wei zhi	130
+母亲节快乐	mu qin jie kuai le	122
+沐浴露	mu yu lu	124
+母子	mu zi	119
+那就是说	na jiu shi shuo	130
+那就这么定了	na jiu zhe me ding le	132
+那就这样吧	na jiu zhe yang ba	132
+那句话	na ju hua	130
+哪里有	na li you	132
+那时候	na shi hou	124
+那是因为	na shi yin wei	130
+那算了	na suan le	132
+哪天有空	na tian you kong	124
+拿铁	na tie	124
+那为什么	na wei shen me	130
+那样的话	na yang de hua	130
+哪一个	na yi ge	132
+哪一个好	na yi ge hao	132
+哪有	na you	123
+那怎么办	na zen me ban	132
+耐心	nai xin	128
+南昌市	nan chang shi	119
+南充	nan chong	119
+难得	nan de	119
+难度	nan du	130
+南非	nan fei	119
+南瓜	nan gua	124
+难怪	nan guai	130
+南海	nan hai	119
+南京长江大桥	nan jing chang jiang da qiao	119
+南京大学	nan jing da xue	119
+南京市	nan jing shi	119
+南美洲	nan mei zhou	119
+南门	nan men	124
+南宁市	nan ning shi	119
+南平	nan ping	119
+南山	nan shan	119
+难受	nan shou	128
+南阳	nan yang	119
+难以	nan yi	130
+内部	nei bu	130
+内存不足	nei cun bu zu	122
+内江	nei jiang	119
+内蒙古自治区	nei meng gu zi zhi qu	119
+内容包括	nei rong bao kuo	130
+内容方面	nei rong fang mian	130
+内容为空	nei rong wei kong	123
+能帮我一下吗	neng bang wo yi xia ma	132
+能不能发一下	neng bu neng fa yi xia	130
+能不能告诉我	neng bu neng gao su wo	130
+能不能告诉我一下	neng bu neng gao su wo yi xia	123
+能不能给我	neng bu neng gei wo	123
+能不能说一下	neng bu neng shuo yi xia	132
+能不能用	neng bu neng yong	123
+能看到吗	neng kan dao ma	132
+能力	neng li	128
+能听到吗	neng ting dao ma	132
+能行吗	neng xing ma	132
+你吃饭了没	ni chi fan le mei	132
+你到底	ni dao di	130
+你到了没有	ni dao le mei you	132
+你等我一下	ni deng wo yi xia	132
+你方便吗	ni fang bian ma	132
+你放心	ni fang xin	123
+你干嘛呢	ni gan ma ne	123
+你好可爱	ni hao ke ai	119
+你好厉害	ni hao li hai	119
+你好你好	ni hao ni hao	132
+你好漂亮	ni hao piao liang	119
+你好哇	ni hao wa	132
+你好在吗	ni hao zai ma	132
+你叫什么	ni jiao shen me	132
+你叫什么名字	ni jiao shen me ming zi	132
+你觉得可以吗	ni jue de ke yi ma	123
+你觉得怎么样	ni jue de zen me yang	130
+你觉得怎么样呢	ni jue de zen me yang ne	123
+你看到了吗	ni kan dao le ma	132
+你看看	ni kan kan	132
+你可能	ni ke neng	130
+你可以试试	ni ke yi shi shi	123
+你慢慢来	ni man man lai	132
+你忙你的	ni mang ni de	132
+你没事吧	ni mei shi ba	132
+你们好	ni men hao	130
+你们先吃	ni men xian chi	128
+你们先去	ni men xian qu	123
+你明白吗	ni ming bai ma	132
+你能帮我吗	ni neng bang wo ma	132
+你去吧	ni qu ba	123
+你确定吗	ni que ding ma	132
+你认为	ni ren wei	130
+你什么时候	ni shen me shi hou	130
+你什么时候过来	ni shen me shi hou guo lai	132
+你是不是	ni shi bu shi	130
+你是哪里人	ni shi na li ren	132
+你是谁	ni shi shei	132
+你收到了吗	ni shou dao le ma	132
+你说得对	ni shuo de dui	132
+你说的对	ni shuo de dui	130
+你说呢	ni shuo ne	132
+你说什么	ni shuo shen me	132
+你说什么呢	ni shuo shen me ne	132
+你喜欢吗	ni xi huan ma	130
+你喜欢什么	ni xi huan shen me	132
+你先过去	ni xian guo qu	132
+你先忙吧	ni xian mang ba	132
+你现在忙吗	ni xian zai mang ma	128
+你想要	ni xiang yao	130
+你也一样	ni ye yi yang	128
+你应该	ni ying gai	123
+你有时间吗	ni you shi jian ma	132
+你怎么回事	ni zen me hui shi	132
+你怎么想	ni zen me xiang	130
+你怎么知道的	ni zen me zhi dao de	132
+你真好	ni zhen hao	119
+你自己	ni zi ji	130
+年后	nian hou	124
+年假	nian jia	122
+年龄	nian ling	119
+年前	nian qian	124
+年终奖	nian zhong jiang	124
+年终总结	nian zhong zong jie	122
+您好请问	nin hao qing wen	132
+您好在吗	nin hao zai ma	128
+宁波市	ning bo shi	119
+宁德	ning de	119
+柠檬水	ning meng shui	124
+宁夏回族自治区	ning xia hui zu zi zhi qu	119
+牛奶面包	niu nai mian bao	124
+牛排	niu pai	124
+牛肉面	niu rou mian	124
+纽约	niu yue	119
+农村人	nong cun ren	119
+农民	nong min	119
+努力	nu li	130
+挪威	nuo wei	119
+女婿	nv xu	119
+哦好	o hao	132
+哦哦好	o o hao	132
+偶尔	ou er	128
+欧洲	ou zhou	119
+派出所	pai chu suo	119
+排骨	pai gu	124
+拍摄	pai she	122
+拍视频	pai shi pin	124
+派送	pai song	124
+排序	pai xu	123
+拍张照片	pai zhang zhao pian	124
+判断	pan duan	130
+判断条件	pan duan tiao jian	123
+番禺	pan yu	119
+攀枝花	pan zhi hua	119
+盘子	pan zi	124
+螃蟹	pang xie	124
+跑步去	pao bu qu	122
+陪伴	pei ban	128
+佩服	pei fu	119
+配送	pei song	124
+培训	pei xun	122
+配置管理	pei zhi guan li	123
+配置好	pei zhi hao	123
+配置文件	pei zhi wen jian	123
+配置项	pei zhi xiang	123
+朋友们	peng you men	119
+皮肤设置	pi fu she zhi	122
+啤酒	pi jiu	124
+批量	pi liang	123
+披萨饼	pi sa bing	124
+拼音键盘	pin yin jian pan	122
+拼音字母	pin yin zi mu	122
+平安喜乐	ping an xi le	122
+平安夜	ping an ye	122
+平常	ping chang	128
+平顶山	ping ding shan	119
+评价	ping jia	130
+屏幕尺寸	ping mu chi cun	123
+屏幕亮度	ping mu liang du	122
+平平安安	ping ping an an	122
+平台	ping tai	130
+平台版本	ping tai ban ben	123
+萍乡	ping xiang	119
+凭证	ping zheng	122
+婆婆	po po	119
+鄱阳湖	po yang hu	119
+普遍	pu bian	128
+浦东新区	pu dong xin qu	119
+普洱	pu er	119
+葡萄牙	pu tao ya	119
+莆田	pu tian	119
+普通	pu tong	130
+浦西	pu xi	119
+起床了吗	qi chuang le ma	132
+期待	qi dai	119
+期待下次见面	qi dai xia ci jian mian	128
+起得早	qi de zao	124
+启动	qi dong	123
+启动时间	qi dong shi jian	123
+启动项	qi dong xiang	123
+奇怪	qi guai	128
+期间	qi jian	130
+起来了没	qi lai le mei	132
+期末考试	qi mo kao shi	122
+齐齐哈尔	qi qi ha er	119
+汽水	qi shui	124
+其他的	qi ta de	130
+其他应用	qi ta ying yong	122
+期中考试	qi zhong kao shi	122
+钱包	qian bao	124
+前程似锦	qian cheng si jin	122
+签订	qian ding	122
+签收	qian shou	122
+前台	qian tai	124
+前提	qian ti	130
+前天晚上	qian tian wan shang	124
+千万	qian wan	130
+千万别	qian wan bie	130
+千万不要	qian wan bu yao	128
+前往	qian wang	119
+签约	qian yue	122
+签证	qian zheng	124
+签字确认	qian zi que ren	122
+强制停止	qiang zhi ting zhi	123
+切换输入法	qie huan shu ru fa	122
+切实	qie shi	130
+亲爱的你	qin ai de ni	119
+亲爱的朋友	qin ai de peng you	132
+亲爱的晚安	qin ai de wan an	128
+秦皇岛	qin huang dao	119
+亲朋	qin peng	119
+亲属	qin shu	119
+亲友	qin you	119
+钦州	qin zhou	119
+亲自	qin zi	130
+请帮我	qing bang wo	123
+请帮我确认一下	qing bang wo que ren yi xia	122
+清除	qing chu	122
+清除缓存	qing chu huan cun	122
+青岛市	qing dao shi	119
+请各位	qing ge wei	122
+青海湖	qing hai hu	119
+青海省	qing hai sheng	119
+清华大学	qing hua da xue	119
+请回复	qing hui fu	122
+请及时	qing ji shi	122
+请假一天	qing jia yi tian	122
+请教	qing jiao	128
+清空记录	qing kong ji lu	122
+情况下	qing kuang xia	130
+晴朗	qing lang	124
+请联系	qing lian xi	122
+清凉	qing liang	124
+情侣	qing lv	119
+请你帮我	qing ni bang wo	123
+请您确认	qing nin que ren	122
+请求超时	qing qiu chao shi	122
+情人	qing ren	119
+情人节快乐	qing ren jie kuai le	122
+请稍等片刻	qing shao deng pian ke	123
+请稍候	qing shao hou	122
+轻松	qing song	119
+请问你叫什么名字	qing wen ni jiao shen me ming zi	128
+请问您是	qing wen nin shi	132
+请问您有什么需要	qing wen nin you shen me xu yao	132
+请问一下这个	qing wen yi xia zhe ge	128
+请问有什么事	qing wen you shen me shi	132
+清远	qing yuan	119
+请原谅	qing yuan liang	128
+清早	qing zao	124
+请知悉	qing zhi xi	122
+琼海	qiong hai	119
+秋季	qiu ji	124
+求助	qiu zhu	128
+取得	qu de	128
+取货	qu huo	124
+取件	qu jian	124
+曲靖	qu jing	119
+取快递	qu kuai di	124
+去忙吧	qu mang ba	132
+去年底	qu nian di	124
+取消订单	qu xiao ding dan	128
+取消选择	qu xiao xuan ze	122
+取药	qu yao	122
+衢州	qu zhou	119
+全都是	quan dou shi	130
+全家	quan jia	119
+全角	quan jiao	123
+权利	quan li	119
+全拼输入	quan pin shu ru	122
+权限管理	quan xian guan li	123
+全职	quan zhi	122
+泉州市	quan zhou shi	119
+确保	que bao	130
+缺点	que dian	128
+确定时间	que ding shi jian	122
+确认删除	que ren shan chu	122
+确认收到	que ren shou dao	130
+确认退出	que ren tui chu	122
+缺少	que shao	130
+确实如此	que shi ru ci	119
+确实是	que shi shi	130
+裙子	qun zi	124
+燃气费	ran qi fei	124
+让人	rang ren	128
+让我看看吧	rang wo kan kan ba	132
+热干面	re gan mian	124
+热乎乎	re hu hu	124
+忍不住	ren bu zhu	128
+人才	ren cai	119
+人力资源	ren li zi yuan	122
+人们	ren men	119
+人民	ren min	119
+人民币	ren min bi	119
+忍耐	ren nai	128
+人事	ren shi	122
+认同	ren tong	128
+认为	ren wei	130
+认为是	ren wei shi	130
+任务完成	ren wu wan cheng	122
+认证	ren zheng	122
+扔垃圾	reng la ji	124
+仍然无法	reng ran wu fa	122
+日报	ri bao	122
+日程	ri cheng	124
+日出	ri chu	124
+日记	ri ji	122
+日落	ri luo	124
+日用品	ri yong pin	122
+日语	ri yu	122
+日照	ri zhao	119
+容易	rong yi	130
+如果可以	ru guo ke yi	130
+如果是	ru guo shi	130
+入睡	ru shui	128
+如有问题	ru you wen ti	122
+入住	ru zhu	124
+软件安装	ruan jian an zhuang	122
+软件版本	ruan jian ban ben	122
+软键盘	ruan jian pan	123
+软件问题	ruan jian wen ti	122
+瑞典	rui dian	119
+瑞士	rui shi	119
+三分钟	san fen zhong	124
+三楼	san lou	124
+三明	san ming	119
+三明治	san ming zhi	124
+三年级	san nian ji	122
+三天	san tian	124
+散文	san wen	122
+三亚市	san ya shi	119
+嗓子疼	sang zi teng	122
+扫描	sao miao	122
+扫描二维码	sao miao er wei ma	122
+扫一扫	sao yi sao	124
+扫一下	sao yi xia	124
+森林	sen lin	124
+沙发	sha fa	124
+沙坪坝	sha ping ba	119
+沙滩	sha tan	124
+沙特阿拉伯	sha te a la bo	119
+删除成功	shan chu cheng gong	122
+删除好友	shan chu hao you	122
+删除线	shan chu xian	123
+山东省	shan dong sheng	119
+山上	shan shang	124
+汕头	shan tou	119
+汕尾	shan wei	119
+山西省	shan xi sheng	119
+陕西省	shan xi sheng	119
+山下	shan xia	124
+上班时间	shang ban shi jian	122
+上报情况	shang bao qing kuang	122
+商场里	shang chang li	124
+上车了	shang che le	124
+商城	shang cheng	124
+上传图片	shang chuan tu pian	122
+上传资料	shang chuan zi liao	130
+上个星期	shang ge xing qi	124
+上海虹桥	shang hai hong qiao	119
+上海交通大学	shang hai jiao tong da xue	119
+上海浦东	shang hai pu dong	119
+商家	shang jia	124
+上课了	shang ke le	122
+上课时间	shang ke shi jian	122
+上来吧	shang lai ba	128
+上门	shang men	124
+上门服务	shang men fu wu	124
+商丘	shang qiu	119
+上饶	shang rao	119
+商务	shang wu	122
+上午九点	shang wu jiu dian	124
+商务中心	shang wu zhong xin	124
+上下班	shang xia ban	122
+上下滑动	shang xia hua dong	123
+上一次	shang yi ci	130
+上一页	shang yi ye	123
+上月	shang yue	124
+上周末	shang zhou mo	124
+少放点辣	shao fang dian la	124
+韶关	shao guan	119
+稍后联系	shao hou lian xi	132
+稍微	shao wei	128
+邵阳	shao yang	119
+社保	she bao	122
+设备管理	she bei guan li	122
+设备名称	she bei ming cheng	122
+设备上	she bei shang	123
+设备型号	she bei xing hao	123
+舍不得你	she bu de ni	119
+社会保障	she hui bao zhang	119
+社会发展	she hui fa zhan	119
+涉及	she ji	130
+设计方案	she ji fang an	130
+社区服务	she qu fu wu	119
+社区医院	she qu yi yuan	119
+摄像	she xiang	122
+摄像头	she xiang tou	122
+摄影	she ying	122
+设置成功	she zhi cheng gong	122
+设置界面	she zhi jie mian	123
+设置字体	she zhi zi ti	122
+谁的	shei de	123
+谁知道	shei zhi dao	130
+身份验证	shen fen yan zheng	122
+身份证号	shen fen zheng hao	119
+身份证号码	shen fen zheng hao ma	119
+身份证明	shen fen zheng ming	119
+身高	shen gao	122
+审核结果	shen he jie guo	122
+审核通过	shen he tong guo	122
+什么时候才能	shen me shi hou cai neng	128
+什么时候出发	shen me shi hou chu fa	132
+什么时候都	shen me shi hou dou	128
+什么时候都可以	shen me shi hou dou ke yi	132
+什么时候方便	shen me shi hou fang bian	128
+什么时候回家	shen me shi hou hui jia	132
+什么时候开始	shen me shi hou kai shi	130
+什么时候有时间	shen me shi hou you shi jian	123
+什么时候走	shen me shi hou zou	132
+什么时间	shen me shi jian	124
+什么样的	shen me yang de	123
+什么原因	shen me yuan yin	123
+申请表	shen qing biao	130
+申请成功	shen qing cheng gong	122
+申请权限	shen qing quan xian	122
+婶婶	shen shen	119
+身体不舒服	shen ti bu shu fu	122
+身体健康万事如意	shen ti jian kang wan shi ru yi	128
+身体怎么样	shen ti zen me yang	132
+沈阳市	shen yang shi	119
+深夜	shen ye	124
+深圳北站	shen zhen bei zhan	119
+深圳市	shen zhen shi	119
+生产	sheng chan	122
+圣诞节	sheng dan jie	122
+圣诞快乐	sheng dan kuai le	122
+生孩子	sheng hai zi	119
+省会	sheng hui	119
+生活费	sheng huo fei	122
+生活水平	sheng huo shui ping	119
+生活幸福	sheng huo xing fu	128
+生活中	sheng huo zhong	119
+升级版本	sheng ji ban ben	122
+升级失败	sheng ji shi bai	123
+生姜	sheng jiang	124
+生命	sheng ming	128
+生日蛋糕	sheng ri dan gao	122
+生日礼物	sheng ri li wu	122
+升序	sheng xu	123
+声音很小	sheng yin hen xiao	124
+剩余空间	sheng yu kong jian	122
+是啊是啊	shi a shi a	123
+是吧	shi ba	132
+是不是啊	shi bu shi a	132
+是不是可以	shi bu shi ke yi	123
+食材	shi cai	124
+市场价格	shi chang jia ge	119
+市场经济	shi chang jing ji	119
+诗词	shi ci	122
+适当	shi dang	130
+是的没错	shi de mei cuo	130
+是否可以	shi fou ke yi	130
+适合	shi he	130
+实话	shi hua	128
+实际情况	shi ji qing kuang	130
+实际上	shi ji shang	130
+实际使用	shi ji shi yong	130
+实际效果	shi ji xiao guo	130
+事假	shi jia	122
+石家庄市	shi jia zhuang shi	119
+实践	shi jian	130
+时间不早了	shi jian bu zao le	128
+试卷	shi juan	122
+是可以的	shi ke yi de	123
+十块钱	shi kuai qian	124
+实力	shi li	130
+是嘛	shi ma	132
+十秒	shi miao	124
+市民	shi min	119
+实名	shi ming	122
+实名认证	shi ming ren zheng	122
+是呢	shi ne	132
+十年	shi nian	124
+是哦	shi o	132
+食品	shi pin	124
+视频播放	shi pin bo fang	122
+视频电话	shi pin dian hua	122
+视频教程	shi pin jiao cheng	122
+视频通话中	shi pin tong hua zhong	122
+视频文件	shi pin wen jian	122
+事情太多	shi qing tai duo	128
+是谁	shi shei	123
+实施	shi shi	128
+石狮	shi shi	119
+试试看	shi shi kan	123
+试试看吧	shi shi kan ba	128
+事实证明	shi shi zheng ming	130
+实行	shi xing	130
+是呀	shi ya	132
+实验	shi yan	130
+十堰	shi yan	119
+实验室	shi yan shi	122
+试一试	shi yi shi	123
+试一下	shi yi xia	123
+适应	shi ying	130
+实用	shi yong	128
+使用过程	shi yong guo cheng	130
+使用过程中	shi yong guo cheng zhong	122
+使用教程	shi yong jiao cheng	122
+使用情况	shi yong qing kuang	122
+实在	shi zai	130
+实在抱歉	shi zai bao qian	123
+实在是	shi zai shi	130
+是怎么回事	shi zen me hui shi	132
+是这个吗	shi zhe ge ma	132
+是这么回事	shi zhe me hui shi	132
+是这样的啊	shi zhe yang de a	123
+是这样吗	shi zhe yang ma	132
+市政府	shi zheng fu	119
+十字路口	shi zi lu kou	124
+收不到验证码	shou bu dao yan zheng ma	122
+收藏	shou cang	122
+收藏夹	shou cang jia	122
+收到回复	shou dao hui fu	122
+收到啦	shou dao la	132
+收到转账	shou dao zhuan zhang	124
+首都	shou du	119
+首尔	shou er	119
+售后服务	shou hou fu wu	124
+手机版	shou ji ban	123
+手机端	shou ji duan	123
+手机短信	shou ji duan xin	122
+手机卡	shou ji ka	124
+手机壳	shou ji ke	122
+手机联系人	shou ji lian xi ren	122
+手机上	shou ji shang	122
+手机输入法	shou ji shu ru fa	122
+手机验证	shou ji yan zheng	122
+手机支付	shou ji zhi fu	124
+收件	shou jian	124
+收件地址	shou jian di zhi	124
+收据	shou ju	124
+收款方式	shou kuan fang shi	124
+收款码	shou kuan ma	124
+收拾	shou shi	124
+收拾一下	shou shi yi xia	124
+手术	shou shu	122
+手续	shou xu	119
+受影响	shou ying xiang	130
+叔伯	shu bo	119
+蔬菜水果	shu cai shui guo	124
+数据备份	shu ju bei fen	122
+数据传输	shu ju chuan shu	122
+数据结构	shu ju jie gou	122
+数据量	shu ju liang	122
+数据流量	shu ju liu liang	122
+数据同步	shu ju tong bu	122
+数据线	shu ju xian	122
+数量	shu liang	122
+输入记录	shu ru ji lu	123
+输入密码	shu ru mi ma	122
+输入设置	shu ru she zhi	122
+输入速度	shu ru su du	122
+输入文字	shu ru wen zi	122
+数学老师	shu xue lao shi	122
+树叶	shu ye	124
+属于	shu yu	128
+书桌	shu zhuo	124
+数字键盘	shu zi jian pan	122
+刷新	shua xin	122
+刷牙	shua ya	124
+双卡	shuang ka	122
+双人间	shuang ren jian	124
+双指	shuang zhi	123
+水杯	shui bei	124
+睡不着了	shui bu zhao le	123
+睡得好	shui de hao	122
+睡得好吗	shui de hao ma	132
+水电费	shui dian fei	124
+水费	shui fei	124
+睡个好觉	shui ge hao jiao	132
+水管	shui guan	124
+水果店	shui guo dian	124
+税号	shui hao	124
+水壶	shui hu	124
+睡觉吧	shui jiao ba	132
+睡觉了	shui jiao le	132
+睡眠	shui mian	122
+水平	shui ping	123
+睡醒了	shui xing le	132
+睡着	shui zhao	128
+水煮鱼	shui zhu yu	124
+顺便	shun bian	128
+顺德	shun de	119
+顺序	shun xu	130
+说不出来	shuo bu chu lai	123
+说出来	shuo chu lai	123
+说道	shuo dao	128
+说到做到	shuo dao zuo dao	123
+说得对	shuo de dui	132
+说得好	shuo de hao	132
+说好了	shuo hao le	132
+说明书	shuo ming shu	130
+说清楚	shuo qing chu	123
+说实话	shuo shi hua	123
+说真的	shuo zhen de	123
+四川大学	si chuan da xue	119
+四川省	si chuan sheng	119
+司机师傅	si ji shi fu	124
+思考	si kao	128
+四楼	si lou	124
+思路	si lu	128
+四年级	si nian ji	122
+送达	song da	128
+送到	song dao	124
+送到家	song dao jia	124
+送你回家	song ni hui jia	124
+搜索功能	sou suo gong neng	123
+搜索框	sou suo kuang	123
+搜索一下	sou suo yi xia	123
+搜索引擎	sou suo yin qing	123
+宿迁	su qian	119
+宿州	su zhou	119
+苏州市	su zhou shi	119
+遂宁	sui ning	119
+随身行李	sui shen xing li	124
+随时可以	sui shi ke yi	132
+随手	sui shou	128
+随州	sui zhou	119
+锁屏	suo ping	122
+所谓	suo wei	130
+所以才	suo yi cai	130
+所以我	suo yi wo	130
+所在地	suo zai di	119
+他们的	ta men de	130
+她们的	ta men de	130
+它们的	ta men de	130
+泰安	tai an	119
+太棒啦	tai bang la	132
+态度	tai du	128
+太好了谢谢	tai hao le xie xie	132
+太湖	tai hu	119
+太可爱了	tai ke ai le	132
+太辣了	tai la le	124
+太厉害了	tai li hai le	119
+太麻烦了	tai ma fan le	132
+台南	tai nan	119
+太难了	tai nan le	130
+太漂亮了	tai piao liang le	119
+泰山	tai shan	119
+太太	tai tai	119
+抬头	tai tou	124
+台湾省	tai wan sheng	119
+太阳能	tai yang neng	124
+太原市	tai yuan shi	119
+台中	tai zhong	119
+台州	tai zhou	119
+泰州	tai zhou	119
+台州市	tai zhou shi	119
+弹出窗口	tan chu chuang kou	123
+谈恋爱	tan lian ai	119
+堂弟	tang di	119
+堂哥	tang ge	119
+糖果	tang guo	124
+唐山	tang shan	119
+桃花	tao hua	124
+桃园	tao yuan	119
+特别喜欢	te bie xi huan	132
+特点	te dian	130
+特定	te ding	130
+特殊情况	te shu qing kuang	130
+腾冲	teng chong	119
+提出	ti chu	130
+提高	ti gao	130
+提供帮助	ti gong bang zhu	130
+体检报告	ti jian bao gao	122
+提交代码	ti jiao dai ma	123
+提交申请	ti jiao shen qing	122
+题目	ti mu	122
+提前	ti qian	128
+提升	ti sheng	130
+体温	ti wen	122
+体现	ti xian	130
+提醒一下	ti xing yi xia	128
+体育	ti yu	122
+体育场	ti yu chang	122
+体育馆	ti yu guan	122
+体育课	ti yu ke	122
+体重	ti zhong	122
+天安门广场	tian an men guang chang	119
+天河	tian he	119
+添加	tian jia	122
+添加到	tian jia dao	123
+天哪	tian na	130
+甜品	tian pin	124
+天气变化	tian qi bian hua	124
+天气不错	tian qi bu cuo	124
+天气太热	tian qi tai re	124
+天桥	tian qiao	124
+天水	tian shui	119
+天天开心	tian tian kai xin	122
+条件反射	tiao jian fan she	130
+条件下	tiao jian xia	130
+条件允许	tiao jian yun xu	130
+调休	tiao xiu	122
+听不懂	ting bu dong	132
+停车费	ting che fei	124
+停车位	ting che wei	124
+听到	ting dao	128
+听到了	ting dao le	132
+听到了吗	ting dao le ma	132
+听懂	ting dong	128
+听见	ting jian	128
+听起来	ting qi lai	128
+听筒	ting tong	122
+停止	ting zhi	128
+同步一下	tong bu yi xia	122
+通话记录	tong hua ji lu	122
+通话中	tong hua zhong	122
+统计表	tong ji biao	122
+通辽	tong liao	119
+铜陵	tong ling	119
+铜仁	tong ren	119
+同事们	tong shi men	122
+同时也	tong shi ye	130
+同事之间	tong shi zhi jian	119
+同乡	tong xiang	119
+同学们好	tong xue men hao	122
+同样可以	tong yang ke yi	130
+同一个人	tong yi ge ren	130
+同意了	tong yi le	130
+通知大家	tong zhi da jia	122
+通知栏	tong zhi lan	122
+通知消息	tong zhi xiao xi	122
+通知中心	tong zhi zhong xin	122
+投入	tou ru	122
+投诉	tou su	128
+头晕	tou yun	122
+土耳其	tu er qi	119
+吐鲁番	tu lu fan	119
+图片格式	tu pian ge shi	122
+图书室	tu shu shi	122
+兔子	tu zi	124
+团结	tuan jie	130
+退出登录	tui chu deng lu	122
+退出账号	tui chu zhang hao	122
+退房	tui fang	124
+退格键	tui ge jian	123
+退换货	tui huan huo	124
+退票	tui piao	124
+拖把	tuo ba	124
+拖地	tuo di	124
+拖鞋	tuo xie	124
+哇塞	wa sai	132
+袜子	wa zi	124
+外部	wai bu	130
+外卖到了吗	wai mai dao le ma	124
+外卖小哥	wai mai xiao ge	124
+外甥	wai sheng	119
+外套	wai tao	124
+晚安呀	wan an ya	132
+完毕	wan bi	128
+晚餐时间	wan can shi jian	124
+完成后	wan cheng hou	130
+玩得开心	wan de kai xin	132
+玩得愉快	wan de yu kuai	132
+晚点回来	wan dian hui lai	132
+晚点回去	wan dian hui qu	128
+晚饭吃什么	wan fan chi shen me	132
+晚饭后	wan fan hou	124
+碗筷	wan kuai	124
+晚了	wan le	128
+完全可以	wan quan ke yi	130
+完善	wan shan	130
+晚上八点	wan shang ba dian	124
+晚上好呀	wan shang hao ya	132
+晚上几点	wan shang ji dian	124
+晚上六点	wan shang liu dian	124
+晚上一起吃饭	wan shang yi qi chi fan	132
+晚上有空吗	wan shang you kong ma	132
+万事顺意	wan shi shun yi	122
+万一	wan yi	130
+万一有事	wan yi you shi	123
+完整性	wan zheng xing	130
+忘不了	wang bu le	119
+忘掉	wang diao	128
+忘记了	wang ji le	122
+网课	wang ke	122
+网络不好	wang luo bu hao	122
+网络错误	wang luo cuo wu	122
+网络地址	wang luo di zhi	123
+网络电话	wang luo dian hua	122
+网络环境	wang luo huan jing	123
+网络请求	wang luo qing qiu	123
+网络权限	wang luo quan xian	122
+网络异常	wang luo yi chang	122
+网页版	wang ye ban	123
+网友	wang you	122
+味道	wei dao	124
+未读	wei du	122
+潍坊	wei fang	119
+威海	wei hai	119
+维护	wei hu	130
+未来的	wei lai de	130
+为了更好	wei le geng hao	130
+渭南	wei nan	119
+围绕	wei rao	130
+为什么呀	wei shen me ya	130
+卫生纸	wei sheng zhi	122
+维修	wei xiu	124
+位置上	wei zhi shang	130
+文本内容	wen ben nei rong	122
+温哥华	wen ge hua	119
+问候	wen hou	128
+文化中心	wen hua zhong xin	119
+文件不存在	wen jian bu cun zai	122
+文件大小限制	wen jian da xiao xian zhi	122
+文件地址	wen jian di zhi	123
+文件格式	wen jian ge shi	123
+文件管理器	wen jian guan li qi	122
+文件类型	wen jian lei xing	123
+文件路径	wen jian lu jing	122
+文件名称	wen jian ming cheng	122
+文件内容	wen jian nei rong	122
+文件资料	wen jian zi liao	122
+温岭	wen ling	119
+问题答案	wen ti da an	122
+问问看	wen wen kan	128
+文章链接	wen zhang lian jie	122
+温州市	wen zhou shi	119
+文字大小	wen zi da xiao	122
+文字内容	wen zi nei rong	123
+文字识别	wen zi shi bie	122
+文字颜色	wen zi yan se	123
+我帮你	wo bang ni	128
+我帮你看看	wo bang ni kan kan	128
+我不明白	wo bu ming bai	132
+我不清楚	wo bu qing chu	132
+我不是这个意思	wo bu shi zhe ge yi si	132
+我不太懂	wo bu tai dong	132
+我不喜欢	wo bu xi huan	123
+我不要	wo bu yao	123
+我不在家	wo bu zai jia	123
+我出发了	wo chu fa le	132
+我出门了	wo chu men le	132
+我错了	wo cuo le	119
+我到公司了	wo dao gong si le	132
+我等一下	wo deng yi xia	132
+我懂了	wo dong le	123
+我饿了	wo e le	132
+我发你了	wo fa ni le	132
+我该怎么办	wo gai zen me ban	130
+我刚刚	wo gang gang	130
+我刚睡醒	wo gang shui xing	132
+我个人	wo ge ren	130
+我还不知道	wo hai bu zhi dao	130
+我还好	wo hai hao	123
+我还想	wo hai xiang	130
+我很开心	wo hen kai xin	119
+我很喜欢	wo hen xi huan	130
+我回来啦	wo hui lai la	128
+我加你	wo jia ni	132
+我尽快	wo jin kuai	128
+我就知道	wo jiu zhi dao	130
+我觉得还可以	wo jue de hai ke yi	132
+我觉得没问题	wo jue de mei wen ti	123
+我觉得是	wo jue de shi	123
+我觉得也是	wo jue de ye shi	132
+我看不懂	wo kan bu dong	132
+我看到了	wo kan dao le	132
+我看看吧	wo kan kan ba	123
+我看可以	wo kan ke yi	128
+我看一下	wo kan yi xia	132
+我来处理	wo lai chu li	130
+我来接你	wo lai jie ni	132
+我来看看	wo lai kan kan	130
+我来找你	wo lai zhao ni	132
+我马上处理	wo ma shang chu li	123
+我马上过去	wo ma shang guo qu	132
+我没听懂	wo mei ting dong	132
+我们可以	wo men ke yi	130
+我们要	wo men yao	130
+我明白你的意思	wo ming bai ni de yi si	132
+我请你吃饭	wo qing ni chi fan	132
+我去吃饭了	wo qu chi fan le	132
+我去接你	wo qu jie ni	132
+我去试试	wo qu shi shi	130
+我去问问	wo qu wen wen	130
+我去找你	wo qu zhao ni	132
+我认识你吗	wo ren shi ni ma	132
+我上班了	wo shang ban le	123
+我是谁	wo shi shei	132
+我收到了	wo shou dao le	132
+我晚点给你打电话	wo wan dian gei ni da dian hua	132
+我问问	wo wen wen	130
+我问一下	wo wen yi xia	130
+我下班了	wo xia ban le	123
+我先回家了	wo xian hui jia le	132
+我先回去了	wo xian hui qu le	132
+我先看看	wo xian kan kan	123
+我现在有点忙	wo xian zai you dian mang	132
+我想买	wo xiang mai	130
+我想你了	wo xiang ni le	132
+我想你们了	wo xiang ni men le	132
+我想起	wo xiang qi	130
+我想起来了	wo xiang qi lai le	123
+我想说	wo xiang shuo	130
+我想问	wo xiang wen	130
+我想问问	wo xiang wen wen	128
+我想问下	wo xiang wen xia	130
+我要睡觉了	wo yao shui jiao le	132
+我也不清楚	wo ye bu qing chu	132
+我也很想你	wo ye hen xiang ni	132
+我也可以	wo ye ke yi	123
+我也是服了	wo ye shi fu le	132
+我也是这么觉得的	wo ye shi zhe me jue de de	132
+我也这么觉得	wo ye zhe me jue de	132
+我也这么想	wo ye zhe me xiang	132
+我以为	wo yi wei	130
+我在公司	wo zai gong si	123
+我在楼下	wo zai lou xia	132
+我在门口	wo zai men kou	132
+我在这里等你	wo zai zhe li deng ni	123
+我怎么	wo zen me	130
+我找一下	wo zhao yi xia	123
+我真的	wo zhen de	130
+我知道的	wo zhi dao de	132
+我自己来	wo zi ji lai	130
+五百	wu bai	124
+五笔字型	wu bi zi xing	122
+午餐时间	wu can shi jian	124
+无法访问	wu fa fang wen	122
+无法理解	wu fa li jie	130
+午饭吃什么	wu fan chi shen me	124
+无广告	wu guang gao	122
+武汉大学	wu han da xue	119
+武汉市	wu han shi	119
+芜湖	wu hu	119
+五花肉	wu hua rou	124
+五块钱	wu kuai qian	124
+五楼	wu lou	124
+乌鲁木齐市	wu lu mu qi shi	119
+无论	wu lun	130
+五年级	wu nian ji	122
+勿扰模式	wu rao mo shi	122
+无所谓了	wu suo wei le	123
+无锡市	wu xi shi	119
+无线耳机	wu xian er ji	122
+无线路由器	wu xian lu you qi	122
+无线网	wu xian wang	122
+无线网卡	wu xian wang ka	122
+无线网络	wu xian wang luo	122
+物业	wu ye	124
+物业费	wu ye fei	124
+物业管理	wu ye guan li	124
+无语	wu yu	119
+物质	wu zhi	122
+梧州	wu zhou	119
+喜爱	xi ai	119
+西安北站	xi an bei zhan	119
+西安交通大学	xi an jiao tong da xue	119
+西安市	xi an shi	119
+西班牙	xi ban ya	119
+西城区	xi cheng qu	119
+洗发水	xi fa shui	124
+西瓜汁	xi gua zhi	124
+习惯	xi guan	122
+习惯了	xi guan le	122
+习惯性	xi guan xing	122
+西红柿炒鸡蛋	xi hong shi chao ji dan	124
+西湖区	xi hu qu	119
+细节	xi jie	130
+洗脸	xi lian	124
+西门	xi men	124
+悉尼	xi ni	119
+西宁市	xi ning shi	119
+西双版纳	xi shuang ban na	119
+系统版本	xi tong ban ben	122
+系统更新	xi tong geng xin	122
+系统设置	xi tong she zhi	122
+系统提示	xi tong ti shi	122
+系统消息	xi tong xiao xi	122
+系统语言	xi tong yu yan	122
+洗头	xi tou	124
+西咸新区	xi xian xin qu	119
+洗衣粉	xi yi fen	124
+喜悦	xi yue	128
+西藏自治区	xi zang zi zhi qu	119
+下班后	xia ban hou	122
+下车了	xia che le	124
+下大雨	xia da yu	124
+下单了	xia dan le	124
+下降	xia jiang	130
+下课了	xia ke le	122
+厦门市	xia men shi	119
+虾仁	xia ren	124
+夏日	xia ri	124
+下午两点	xia wu liang dian	124
+下午三点	xia wu san dian	124
+下午有空吗	xia wu you kong ma	132
+下星期	xia xing qi	124
+下星期天	xia xing qi tian	124
+下星期一	xia xing qi yi	124
+下一次	xia yi ci	130
+下一页	xia yi ye	123
+下月	xia yue	124
+下载安装	xia zai an zhuang	123
+下载目录	xia zai mu lu	123
+下载软件	xia zai ruan jian	123
+下载最新版本	xia zai zui xin ban ben	123
+下周二	xia zhou er	124
+下周六	xia zhou liu	124
+下周末	xia zhou mo	124
+下周日	xia zhou ri	124
+下周三	xia zhou san	124
+下周四	xia zhou si	124
+下周五	xia zhou wu	124
+下周一	xia zhou yi	124
+县城	xian cheng	119
+先吃饭	xian chi fan	132
+先吃饭吧	xian chi fan ba	123
+先后	xian hou	128
+鲜花	xian hua	124
+现金支付	xian jin zhi fu	124
+先忙	xian mang	132
+羡慕	xian mu	119
+咸宁	xian ning	119
+先去忙了	xian qu mang le	132
+先去睡了	xian qu shui le	132
+显然	xian ran	128
+线上会议	xian shang hui yi	122
+现实	xian shi	130
+显示效果	xian shi xiao guo	123
+咸阳	xian yang	119
+现在方便接电话吗	xian zai fang bian jie dian hua ma	132
+现在方便吗	xian zai fang bian ma	132
+现在还好	xian zai hai hao	119
+现在还有	xian zai hai you	130
+现在几点了	xian zai ji dian le	124
+现在就可以	xian zai jiu ke yi	128
+现在就去	xian zai jiu qu	123
+现在有空吗	xian zai you kong ma	132
+现在有时间吗	xian zai you shi jian ma	123
+现在怎么样	xian zai zen me yang	130
+限制	xian zhi	130
+相比	xiang bi	130
+想不到	xiang bu dao	130
+想不想我	xiang bu xiang wo	132
+想吃点什么	xiang chi dian shen me	132
+相当于	xiang dang yu	123
+想到	xiang dao	128
+相对	xiang dui	130
+相对来说	xiang dui lai shuo	130
+香港岛	xiang gang dao	119
+香港特别行政区	xiang gang te bie xing zheng qu	119
+香格里拉	xiang ge li la	119
+香菇	xiang gu	124
+相关规定	xiang guan gui ding	119
+相关内容	xiang guan nei rong	130
+相关人员	xiang guan ren yuan	122
+相关问题	xiang guan wen ti	130
+相关信息	xiang guan xin xi	130
+想喝什么	xiang he shen me	132
+项目地址	xiang mu di zhi	123
+项目负责人	xiang mu fu ze ren	122
+项目进度	xiang mu jin du	122
+项目名称	xiang mu ming cheng	122
+项目文件	xiang mu wen jian	123
+项目组长	xiang mu zu zhang	122
+想念	xiang nian	119
+想起来了	xiang qi lai le	123
+相亲	xiang qin	119
+湘潭	xiang tan	119
+相同的	xiang tong de	130
+湘西	xiang xi	119
+详细地址	xiang xi di zhi	119
+详细情况	xiang xi qing kuang	130
+详细说明	xiang xi shuo ming	130
+想象	xiang xiang	128
+襄阳	xiang yang	119
+响应时间	xiang ying shi jian	123
+响应速度	xiang ying su du	123
+相遇	xiang yu	128
+相约	xiang yue	128
+乡镇	xiang zhen	119
+想知道	xiang zhi dao	130
+想做什么	xiang zuo shen me	123
+小宝宝	xiao bao bao	119
+小宝贝	xiao bao bei	119
+小程序	xiao cheng xu	122
+小吃	xiao chi	124
+小弟弟	xiao di di	119
+孝感	xiao gan	119
+小哥哥	xiao ge ge	119
+小狗狗	xiao gou gou	124
+小姐姐	xiao jie jie	119
+小猫咪	xiao mao mi	124
+小妹妹	xiao mei mei	119
+小鸟	xiao niao	124
+小朋友们	xiao peng you men	122
+小区门口	xiao qu men kou	124
+笑容	xiao rong	128
+小时候的故事	xiao shi hou de gu shi	122
+销售	xiao shou	122
+销售额	xiao shou e	122
+小说	xiao shuo	122
+笑死我了	xiao si wo le	132
+消息记录	xiao xi ji lu	122
+消息通知	xiao xi tong zhi	122
+小巷	xiao xiang	124
+小写字母	xiao xie zi mu	123
+小心一点	xiao xin yi dian	128
+小雪	xiao xue	124
+校长	xiao zhang	122
+写完	xie wan	122
+写完了	xie wan le	122
+谢谢大家的关心	xie xie da jia de guan xin	132
+谢谢大家的支持	xie xie da jia de zhi chi	132
+谢谢夸奖	xie xie kua jiang	132
+谢谢老师	xie xie lao shi	132
+谢谢你的理解	xie xie ni de li jie	123
+谢谢你的提醒	xie xie ni de ti xing	128
+谢谢你啦	xie xie ni la	132
+谢谢你们的支持	xie xie ni men de zhi chi	128
+谢谢您的配合	xie xie nin de pei he	122
+谢谢配合	xie xie pei he	132
+谢谢朋友	xie xie peng you	119
+协议	xie yi	130
+协助	xie zhu	128
+新版本	xin ban ben	122
+新北	xin bei	119
+新春大吉	xin chun da ji	122
+新春快乐	xin chun kuai le	122
+新的一天	xin de yi tian	128
+新疆维吾尔自治区	xin jiang wei wu er zi zhi qu	119
+辛苦大家	xin ku da jia	132
+辛苦你啦	xin ku ni la	132
+新郎	xin lang	119
+新能源	xin neng yuan	119
+新能源汽车	xin neng yuan qi che	119
+新年快乐身体健康	xin nian kuai le shen ti jian kang	122
+新年快乐万事如意	xin nian kuai le wan shi ru yi	122
+新年快乐呀	xin nian kuai le ya	122
+新娘	xin niang	119
+心情不好	xin qing bu hao	119
+心情很好	xin qing hen hao	119
+心情愉快	xin qing yu kuai	122
+心事	xin shi	119
+新西兰	xin xi lan	119
+信息泄露	xin xi xie lu	123
+新乡	xin xiang	119
+新消息	xin xiao xi	122
+信阳	xin yang	119
+新用户	xin yong hu	122
+新余	xin yu	119
+性别	xing bie	119
+行不行啊	xing bu xing a	132
+形成	xing cheng	130
+行动	xing dong	128
+幸福快乐	xing fu kuai le	119
+幸福美满	xing fu mei man	119
+幸亏	xing kui	119
+醒来	xing lai	128
+行李	xing li	124
+行李箱	xing li xiang	124
+邢台	xing tai	119
+行行行	xing xing xing	132
+幸运	xing yun	119
+行政	xing zheng	122
+修改密码	xiu gai mi ma	123
+修改一下	xiu gai yi xia	122
+修理	xiu li	124
+休息好了	xiu xi hao le	122
+休息时间	xiu xi shi jian	122
+休息一下吧	xiu xi yi xia ba	122
+许昌	xu chang	119
+徐汇区	xu hui qu	119
+虚拟机	xu ni ji	123
+需求量	xu qiu liang	130
+需要帮忙吗	xu yao bang mang ma	128
+需要的	xu yao de	130
+宣城	xuan cheng	119
+选择性	xuan ze xing	130
+选择语言	xuan ze yu yan	122
+选中内容	xuan zhong nei rong	123
+学费	xue fei	122
+雪糕	xue gao	124
+学历	xue li	122
+学生证	xue sheng zheng	122
+学习成绩	xue xi cheng ji	122
+学习方法	xue xi fang fa	122
+学习计划	xue xi ji hua	122
+学习生活	xue xi sheng huo	122
+学习时间	xue xi shi jian	122
+学习资料	xue xi zi liao	122
+学校门口	xue xiao men kou	122
+血压	xue ya	122
+学业有成	xue ye you cheng	122
+学院	xue yuan	122
+雅安	ya an	119
+牙膏	ya gao	124
+压缩包	ya suo bao	122
+牙疼	ya teng	122
+亚洲	ya zhou	119
+鸭子	ya zi	124
+延安	yan an	119
+延边	yan bian	119
+盐城	yan cheng	119
+延迟	yan chi	128
+眼睛疼	yan jing teng	122
+颜色很漂亮	yan se hen piao liang	124
+洋葱	yang cong	124
+阳光明媚	yang guang ming mei	124
+阳江	yang jiang	119
+羊肉串	yang rou chuan	124
+扬声器	yang sheng qi	122
+阳台	yang tai	124
+要不试试	yao bu shi shi	123
+要不要一起	yao bu yao yi qi	130
+要不这样	yao bu zhe yang	123
+药店	yao dian	122
+药品	yao pin	122
+要求很高	yao qiu hen gao	130
+钥匙	yao shi	124
+要下雨了	yao xia yu le	124
+也好	ye hao	132
+夜间模式	ye jian mo shi	122
+夜景	ye jing	124
+也就是说	ye jiu shi shuo	130
+也可以	ye ke yi	132
+也行	ye xing	132
+一百	yi bai	124
+一百万	yi bai wan	124
+一般情况下	yi ban qing kuang xia	130
+医保	yi bao	122
+一辈子	yi bei zi	119
+一本书	yi ben shu	122
+一本正经	yi ben zheng jing	123
+宜宾	yi bin	119
+一步	yi bu	130
+一部分人	yi bu fen ren	130
+一不小心	yi bu xiao xin	123
+一步一步	yi bu yi bu	123
+一场	yi chang	130
+宜昌	yi chang	119
+宜春	yi chun	119
+一大早	yi da zao	124
+一旦	yi dan	130
+一点儿	yi dian er	130
+一点问题都没有	yi dian wen ti dou mei you	132
+一定记得	yi ding ji de	128
+一定时间	yi ding shi jian	130
+一定要做	yi ding yao zuo	130
+移动光标	yi dong guang biao	123
+已读	yi du	122
+一段话	yi duan hua	123
+一对	yi dui	130
+一顿	yi dun	130
+已发货	yi fa huo	124
+已发送	yi fa song	122
+一个半小时	yi ge ban xiao shi	128
+一个人住	yi ge ren zhu	124
+已关闭	yi guan bi	123
+颐和园	yi he yuan	119
+以后有机会再见	yi hou you ji hui zai jian	132
+一会儿就好	yi hui er jiu hao	124
+一会儿聊	yi hui er liao	132
+一会儿去吃饭	yi hui er qu chi fan	132
+一会儿再聊	yi hui er zai liao	123
+一会给你打电话	yi hui gei ni da dian hua	132
+一会过去	yi hui guo qu	128
+一会就回来	yi hui jiu hui lai	132
+一会聊	yi hui liao	132
+一会再说	yi hui zai shuo	123
+一家人	yi jia ren	119
+一家三口	yi jia san kou	119
+意见	yi jian	128
+一键清空	yi jian qing kong	122
+已经解决	yi jing jie jue	122
+已经收到	yi jing shou dao	122
+已开启	yi kai qi	123
+一块	yi kuai	130
+以来	yi lai	130
+伊犁	yi li	119
+医疗保险	yi liao bao xian	122
+一楼	yi lou	124
+一路上注意安全	yi lu shang zhu yi an quan	128
+一路顺风啊	yi lu shun feng a	132
+姨妈	yi ma	119
+一模一样	yi mu yi yang	123
+一年多	yi nian duo	124
+一年级	yi nian ji	122
+一起吃个饭	yi qi chi ge fan	124
+一起加油	yi qi jia you	119
+一起看看	yi qi kan kan	123
+一起努力	yi qi nu li	123
+一起去吃饭	yi qi qu chi fan	132
+一千	yi qian	124
+已签收	yi qian shou	124
+一切都好	yi qie dou hao	128
+一群	yi qun	130
+依然	yi ran	128
+以色列	yi se lie	119
+医生说	yi sheng shuo	122
+一时	yi shi	130
+一条消息	yi tiao xiao xi	122
+意外	yi wai	128
+一万	yi wan	124
+以为	yi wei	128
+义务	yi wu	119
+义乌	yi wu	119
+一系列	yi xi lie	130
+宜兴	yi xing	119
+益阳	yi yang	119
+意义	yi yi	130
+医院里	yi yuan li	122
+一整天	yi zheng tian	124
+一致	yi zhi	130
+一直都是	yi zhi dou shi	130
+一直以来	yi zhi yi lai	130
+椅子	yi zi	124
+银川市	yin chuan shi	119
+印度	yin du	119
+印度尼西亚	yin du ni xi ya	119
+银行账户	yin hang zhang hu	124
+银行转账	yin hang zhuan zhang	124
+音频	yin pin	122
+饮食	yin shi	124
+隐私模式已开启	yin si mo shi yi kai qi	122
+隐私权	yin si quan	123
+隐私问题	yin si wen ti	123
+音响	yin xiang	122
+印章	yin zhang	122
+应该会	ying gai hui	130
+应该可以	ying gai ke yi	130
+应该没事	ying gai mei shi	122
+营口	ying kou	119
+鹰潭	ying tan	119
+樱桃	ying tao	124
+英文键盘	ying wen jian pan	122
+英文名	ying wen ming	122
+英文字母	ying wen zi mu	123
+影响力	ying xiang li	130
+营养	ying yang	122
+营业时间	ying ye shi jian	119
+应用管理	ying yong guan li	122
+应用市场	ying yong shi chang	122
+英语单词	ying yu dan ci	122
+用餐	yong can	124
+用户名	yong hu ming	122
+用户数据	yong hu shu ju	123
+用户隐私	yong hu yin si	122
+拥有	yong you	130
+永远	yong yuan	119
+永州	yong zhou	119
+邮编	you bian	119
+有道理啊	you dao li a	128
+优点	you dian	130
+有点饿	you dian e	132
+有点儿	you dian er	123
+有点冷	you dian leng	124
+有点热	you dian re	124
+有点甜	you dian tian	124
+有点意思	you dian yi si	123
+有多远	you duo yuan	128
+幼儿	you er	122
+幼儿园	you er yuan	122
+有货吗	you huo ma	124
+邮件附件	you jian fu jian	122
+有可能吗	you ke neng ma	130
+有空常联系	you kong chang lian xi	132
+有空的时候	you kong de shi hou	132
+有空给我回个电话	you kong gei wo hui ge dian hua	132
+有空来玩	you kong lai wan	130
+有空再说	you kong zai shuo	132
+有没有办法	you mei you ban fa	130
+有没有人知道	you mei you ren zhi dao	123
+有没有什么	you mei you shen me	130
+有没有想我	you mei you xiang wo	119
+有哪些	you na xie	130
+尤其是	you qi shi	130
+友情	you qing	119
+有趣	you qu	119
+有什么办法	you shen me ban fa	123
+有什么区别	you shen me qu bie	123
+有什么事吗	you shen me shi ma	128
+有什么问题吗	you shen me wen ti ma	132
+有什么需要帮忙的	you shen me xu yao bang mang de	132
+有事儿	you shi er	128
+有事给我打电话	you shi gei wo da dian hua	132
+有时间一起吃饭	you shi jian yi qi chi fan	123
+有时间再聊	you shi jian zai liao	132
+有时间再说	you shi jian zai shuo	123
+有事找我	you shi zhao wo	132
+优先	you xian	130
+有限公司	you xian gong si	122
+有限责任公司	you xian ze ren gong si	122
+有效	you xiao	128
+有消息告诉我	you xiao xi gao su wo	132
+有需要随时联系我	you xu yao sui shi lian xi wo	123
+有一段时间	you yi duan shi jian	124
+有意思的	you yi si de	123
+有一天	you yi tian	123
+邮政	you zheng	124
+邮政编码	you zheng bian ma	124
+右转	you zhuan	124
+渝北区	yu bei qu	119
+预测	yu ce	130
+遇到	yu dao	128
+遇到问题	yu dao wen ti	122
+预订	yu ding	124
+余额不足	yu e bu zu	124
+语法	yu fa	122
+雨后	yu hou	124
+预计	yu ji	122
+语句	yu ju	122
+愉快	yu kuai	119
+榆林	yu lin	119
+玉林	yu lin	119
+郁闷	yu men	119
+与其说	yu qi shuo	123
+鱼肉	yu rou	124
+预算	yu suan	122
+语文老师	yu wen lao shi	122
+玉溪	yu xi	119
+语言模型	yu yan mo xing	122
+语言设置	yu yan she zhi	122
+雨衣	yu yi	124
+语音电话	yu yin dian hua	122
+语音聊天	yu yin liao tian	122
+预约挂号	yu yue gua hao	122
+元旦快乐	yuan dan kuai le	122
+员工	yuan gong	122
+原件	yuan jian	122
+原来的	yuan lai de	130
+原来如此	yuan lai ru ci	132
+原来是这样	yuan lai shi zhe yang	132
+原谅	yuan liang	119
+原谅我	yuan liang wo	119
+愿望	yuan wang	119
+源文件	yuan wen jian	123
+元宵节快乐	yuan xiao jie kuai le	122
+原因是	yuan yin shi	130
+原因在于	yuan yin zai yu	130
+原因之一	yuan yin zhi yi	130
+原则	yuan ze	130
+原则上	yuan ze shang	130
+约定	yue ding	130
+岳父	yue fu	119
+约个时间	yue ge shi jian	128
+约好	yue hao	128
+越来越	yue lai yue	123
+越来越大	yue lai yue da	123
+越来越多	yue lai yue duo	123
+越来越好	yue lai yue hao	123
+越来越快	yue lai yue kuai	123
+越来越漂亮	yue lai yue piao liang	128
+越来越少	yue lai yue shao	123
+岳母	yue mu	119
+越南	yue nan	119
+月色	yue se	124
+越秀	yue xiu	119
+岳阳	yue yang	119
+月租	yue zu	124
+运城	yun cheng	119
+运动量	yun dong liang	122
+运动鞋	yun dong xie	124
+运费	yun fei	124
+云浮	yun fu	119
+云南省	yun nan sheng	119
+运气	yun qi	119
+运行环境	yun xing huan jing	123
+允许访问	yun xu fang wen	122
+允许使用	yun xu shi yong	130
+再次	zai ci	130
+再等一下	zai deng yi xia	128
+再发一遍	zai fa yi bian	122
+再过一会	zai guo yi hui	130
+再会	zai hui	132
+再见啦	zai jian la	132
+在忙什么	zai mang shen me	130
+在哪里啊	zai na li a	123
+再拍一张	zai pai yi zhang	124
+再确认一下	zai que ren yi xia	123
+再试试	zai shi shi	123
+在线客服	zai xian ke fu	122
+在线吗	zai xian ma	128
+在于	zai yu	130
+早啊	zao a	132
+早安啊	zao an a	132
+早安呀	zao an ya	132
+早茶	zao cha	124
+造成	zao cheng	130
+早点儿睡	zao dian er shui	132
+早点好起来	zao dian hao qi lai	132
+早点回家	zao dian hui jia	132
+早点康复	zao dian kang fu	122
+早点睡哦	zao dian shui o	132
+早点休息吧	zao dian xiu xi ba	132
+早日康复	zao ri kang fu	122
+早上八点	zao shang ba dian	124
+早上吃什么	zao shang chi shen me	132
+早上好呀	zao shang hao ya	132
+早生贵子	zao sheng gui zi	119
+早睡	zao shui	124
+早晚	zao wan	130
+早呀	zao ya	132
+枣庄	zao zhuang	119
+怎么安排	zen me an pai	130
+怎么办才好	zen me ban cai hao	123
+怎么称呼	zen me cheng hu	132
+怎么还没睡	zen me hai mei shui	132
+怎么会	zen me hui	130
+怎么回事呢	zen me hui shi ne	132
+增强	zeng qiang	130
+增值税	zeng zhi shui	124
+炸鸡	zha ji	124
+湛江	zhan jiang	119
+粘贴板	zhan tie ban	123
+占用	zhan yong	128
+账单	zhang dan	124
+账号安全	zhang hao an quan	122
+账号设置	zhang hao she zhi	122
+账号信息	zhang hao xin xi	124
+张家港	zhang jia gang	119
+张家界	zhang jia jie	119
+张家口	zhang jia kou	119
+漳州	zhang zhou	119
+找回密码	zhao hui mi ma	122
+着急	zhao ji	128
+照片发给我	zhao pian fa gei wo	122
+招聘信息	zhao pin xin xi	122
+肇庆	zhao qing	119
+招商银行	zhao shang yin hang	119
+着什么急	zhao shen me ji	132
+昭通	zhao tong	119
+照相	zhao xiang	124
+这才是	zhe cai shi	119
+这段时间	zhe duan shi jian	124
+这方面	zhe fang mian	130
+这个东西	zhe ge dong xi	130
+这个情况	zhe ge qing kuang	123
+这个问题	zhe ge wen ti	123
+这个怎么用	zhe ge zen me yong	132
+这个周末	zhe ge zhou mo	124
+这几天比较忙	zhe ji tian bi jiao mang	124
+浙江大学	zhe jiang da xue	119
+浙江省	zhe jiang sheng	119
+这就好	zhe jiu hao	123
+这句话	zhe ju hua	130
+这么回事儿	zhe me hui shi er	123
+这是什么情况	zhe shi shen me qing kuang	128
+这是什么意思	zhe shi shen me yi si	132
+这些天	zhe xie tian	124
+这样的	zhe yang de	128
+这样的话	zhe yang de hua	130
+这样就好	zhe yang jiu hao	132
+这样就可以了	zhe yang jiu ke yi le	132
+这样就行	zhe yang jiu xing	123
+这样可以吗	zhe yang ke yi ma	132
+这样也行	zhe yang ye xing	130
+这样子啊	zhe yang zi a	130
+这样做	zhe yang zuo	130
+这也太	zhe ye tai	130
+这一次	zhe yi ci	130
+真不错啊	zhen bu cuo a	119
+真诚	zhen cheng	119
+真的很棒	zhen de hen bang	128
+真的很好看	zhen de hen hao kan	123
+真的假的呀	zhen de jia de ya	132
+真的是	zhen de shi	130
+真的太好了	zhen de tai hao le	132
+真的谢谢	zhen de xie xie	128
+真的谢谢你	zhen de xie xie ni	132
+针对	zhen dui	130
+镇江	zhen jiang	119
+真可爱	zhen ke ai	132
+真漂亮	zhen piao liang	119
+真实	zhen shi	128
+诊所	zhen suo	122
+枕头	zhen tou	124
+真心感谢	zhen xin gan xie	128
+真心觉得	zhen xin jue de	130
+正常来说	zheng chang lai shuo	123
+正常情况	zheng chang qing kuang	130
+政府	zheng fu	119
+政府部门	zheng fu bu men	119
+整理	zheng li	130
+证明材料	zheng ming cai liao	119
+争取	zheng qu	130
+争取时间	zheng qu shi jian	128
+正确的	zheng que de	130
+整体看	zheng ti kan	130
+整体来说	zheng ti lai shuo	130
+整天	zheng tian	124
+正在处理	zheng zai chu li	122
+正在考虑	zheng zai kao lv	130
+正在输入中	zheng zai shu ru zhong	128
+正在通话	zheng zai tong hua	122
+郑州市	zheng zhou shi	119
+症状	zheng zhuang	122
+纸杯	zhi bei	124
+只不过	zhi bu guo	130
+知不知道	zhi bu zhi dao	123
+支持的	zhi chi de	130
+直达	zhi da	128
+知道不知道	zhi dao bu zhi dao	123
+知道啦	zhi dao la	132
+值得	zhi de	128
+支付方式	zhi fu fang shi	124
+只好	zhi hao	130
+之间	zhi jian	130
+至今	zhi jin	130
+纸巾	zhi jin	124
+智能输入	zhi neng shu ru	122
+之前说过	zhi qian shuo guo	123
+至少	zhi shao	130
+至少要	zhi shao yao	130
+只剩	zhi sheng	130
+之所以	zhi suo yi	130
+职位	zhi wei	122
+执行	zhi xing	122
+职业	zhi ye	122
+至于	zhi yu	130
+制造	zhi zao	122
+直走	zhi zou	124
+重点	zhong dian	130
+重点关注	zhong dian guan zhu	130
+重点是	zhong dian shi	130
+中国澳门	zhong guo ao men	119
+中国大陆	zhong guo da lu	119
+中国电信	zhong guo dian xin	119
+中国工商银行	zhong guo gong shang yin hang	119
+中国建设银行	zhong guo jian she yin hang	119
+中国科学院	zhong guo ke xue yuan	119
+中国联通	zhong guo lian tong	119
+中国农业银行	zhong guo nong ye yin hang	119
+中国人民银行	zhong guo ren min yin hang	119
+中国台湾	zhong guo tai wan	119
+中国特色	zhong guo te se	119
+中国香港	zhong guo xiang gang	119
+中国移动	zhong guo yi dong	119
+中国银行	zhong guo yin hang	119
+中华民族	zhong hua min zu	119
+中华人民	zhong hua ren min	119
+中山大学	zhong shan da xue	119
+重视	zhong shi	128
+中文符号	zhong wen fu hao	123
+中文键盘	zhong wen jian pan	122
+中文名	zhong wen ming	122
+中午十二点	zhong wu shi er dian	124
+中午一起吃饭	zhong wu yi qi chi fan	123
+重要通知	zhong yao tong zhi	122
+中英文切换	zhong ying wen qie huan	122
+终于可以	zhong yu ke yi	130
+周报	zhou bao	122
+周口	zhou kou	119
+周末好好休息	zhou mo hao hao xiu xi	132
+周末双休	zhou mo shuang xiu	122
+舟山	zhou shan	119
+周一见	zhou yi jian	132
+周转	zhou zhuan	124
+注册账号	zhu ce zhang hao	122
+祝大家节日快乐	zhu da jia jie ri kuai le	122
+祝大家开心	zhu da jia kai xin	128
+祝大家新年快乐	zhu da jia xin nian kuai le	122
+主动	zhu dong	130
+主分支	zhu fen zhi	123
+主管	zhu guan	122
+珠海市	zhu hai shi	119
+祝贺	zhu he	119
+逐渐	zhu jian	130
+珠江三角洲	zhu jiang san jiao zhou	119
+驻马店	zhu ma dian	119
+祝你工作顺利	zhu ni gong zuo shun li	132
+祝你好运连连	zhu ni hao yun lian lian	122
+祝你开心	zhu ni kai xin	132
+祝你快乐	zhu ni kuai le	132
+祝你晚安	zhu ni wan an	132
+祝你一切顺利	zhu ni yi qie shun li	132
+祝你早日康复	zhu ni zao ri kang fu	132
+祝您	zhu nin	122
+祝您生日快乐	zhu nin sheng ri kuai le	122
+猪排	zhu pai	124
+主任	zhu ren	122
+住宿	zhu su	124
+主题	zhu ti	123
+主页键	zhu ye jian	122
+注意到	zhu yi dao	130
+注意健康	zhu yi jian kang	122
+住院	zhu yuan	122
+株洲	zhu zhou	119
+转发	zhuan fa	122
+专门	zhuan men	130
+专业课	zhuan ye ke	122
+转账记录	zhuan zhang ji lu	124
+专注	zhuan zhu	128
+状态码	zhuang tai ma	123
+状态下	zhuang tai xia	130
+追求	zhui qiu	128
+准备工作	zhun bei gong zuo	130
+准备好	zhun bei hao	130
+准备好了吗	zhun bei hao le ma	130
+准确	zhun que	130
+准时参加	zhun shi can jia	122
+着重	zhuo zhong	130
+淄博	zi bo	119
+紫菜	zi cai	124
+自动化测试	zi dong hua ce shi	123
+自动切换	zi dong qie huan	122
+字段	zi duan	123
+字符串	zi fu chuan	123
+字符集	zi fu ji	123
+自贡	zi gong	119
+自驾	zi jia	119
+资金	zi jin	124
+资料包	zi liao bao	122
+资料审核	zi liao shen he	122
+字幕	zi mu	123
+自然而然	zi ran er ran	123
+自然科学	zi ran ke xue	122
+字体大小	zi ti da xiao	123
+自我介绍	zi wo jie shao	128
+仔细	zi xi	128
+资阳	zi yang	119
+自由自在	zi you zi zai	123
+资源	zi yuan	122
+自助餐	zi zhu can	124
+总部	zong bu	122
+总而言之	zong er yan zhi	123
+综合	zong he	130
+总觉得	zong jue de	130
+总是	zong shi	128
+总算	zong suan	128
+总体	zong ti	130
+总有一天	zong you yi tian	128
+走到头	zou dao tou	124
+走开	zou kai	128
+租房	zu fang	124
+足够	zu gou	128
+组合	zu he	130
+租金	zu jin	124
+最爱	zui ai	119
+最多	zui duo	130
+最近好吗	zui jin hao ma	128
+最近几天	zui jin ji tian	124
+最少	zui shao	130
+最喜欢	zui xi huan	119
+最新消息	zui xin xiao xi	122
+最终结果	zui zhong jie guo	130
+遵义	zun yi	119
+做出	zuo chu	128
+做到	zuo dao	128
+昨儿	zuo er	124
+做法	zuo fa	128
+坐飞机	zuo fei ji	124
+做个好梦	zuo ge hao meng	132
+坐公交	zuo gong jiao	124
+昨日	zuo ri	124
+昨天上午	zuo tian shang wu	124
+昨天晚上没睡好	zuo tian wan shang mei shui hao	132
+昨天早晨	zuo tian zao chen	124
+昨天中午	zuo tian zhong wu	124
+做完	zuo wan	128
+做晚饭	zuo wan fan	124
+昨夜	zuo ye	124
+作业本	zuo ye ben	122
+左右吧	zuo you ba	124
+左转	zuo zhuan	124

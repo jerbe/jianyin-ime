@@ -18,8 +18,12 @@ final class KeyboardIcon extends View {
     private String glyph;
 
     KeyboardIcon(Context context, String name, int color) {
+        this(context, name, color, 1f);
+    }
+
+    KeyboardIcon(Context context, String name, int color, float scale) {
         super(context);
-        size = Math.round(23 * getResources().getDisplayMetrics().density);
+        size = Math.round(23 * scale * getResources().getDisplayMetrics().density);
         stroke.setStyle(Paint.Style.STROKE);
         stroke.setStrokeCap(Paint.Cap.ROUND);
         stroke.setStrokeJoin(Paint.Join.ROUND);
@@ -107,16 +111,16 @@ final class KeyboardIcon extends View {
                 line(8, 16, 13, 16);
                 yield "剪贴板";
             }
-            case "privacy", "privacy-on" -> {
+            case "privacy", "privacy-on", "lock", "unlock" -> {
                 roundedRect(4, 10, 20, 22, 3);
                 shape.moveTo(8, 10);
                 shape.lineTo(8, 7);
                 shape.quadTo(8, 2, 12, 2);
                 shape.quadTo(16, 2, 16, 7);
-                shape.lineTo(16, 10);
+                if (!name.equals("unlock")) shape.lineTo(16, 10);
                 if (name.equals("privacy-on")) line(9, 16, 11, 18, 15, 14);
                 else shape.addCircle(12, 15, 1, Path.Direction.CW);
-                yield "隐私模式";
+                yield name.equals("unlock") ? "锁定符号键盘" : name.equals("lock") ? "解除符号锁定" : "隐私模式";
             }
             case "phrases" -> {
                 shape.moveTo(6, 17);
@@ -240,6 +244,10 @@ final class KeyboardIcon extends View {
                 line(17.5f, 9, 11.5f, 15);
                 yield "退格";
             }
+            case "separator" -> {
+                glyph = "分词";
+                yield glyph;
+            }
             case "shift", "caps" -> {
                 boolean caps = name.equals("caps");
                 float bottom = caps ? 17 : 20.5f;
@@ -247,13 +255,6 @@ final class KeyboardIcon extends View {
                 shape.close();
                 if (caps) line(7.5f, 21, 16.5f, 21);
                 yield caps ? "大写锁定" : "切换大小写";
-            }
-            case "enter" -> {
-                line(20.5f, 5, 20.5f, 13);
-                shape.quadTo(20.5f, 15, 18.5f, 15);
-                shape.lineTo(3, 15);
-                line(8, 10, 3, 15, 8, 20);
-                yield "换行";
             }
             case "space" -> {
                 line(2, 9, 2, 15, 22, 15, 22, 9);
