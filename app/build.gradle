@@ -118,8 +118,8 @@ android {
         applicationId appPackage
         minSdk 33
         targetSdk 34
-        versionCode providers.gradleProperty("releaseVersionCode").getOrElse("106").toInteger()
-        versionName providers.gradleProperty("releaseVersion").getOrElse("0.1.6")
+        versionCode providers.gradleProperty("releaseVersionCode").getOrElse("107").toInteger()
+        versionName providers.gradleProperty("releaseVersion").getOrElse("0.1.7")
         resValue "string", "app_version", "v${versionName}"
     }
 

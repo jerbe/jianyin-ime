@@ -43,7 +43,9 @@ final class KeyboardIcon extends View {
         setContentDescription("空格，" + mode);
         announceForAccessibility(mode);
         invalidate();
-        postDelayed(() -> setIcon("space", stroke.getColor()), 1100);
+        postDelayed(() -> {
+            if (mode.equals(glyph)) setIcon("space", stroke.getColor());
+        }, 1100);
     }
 
     @Override
@@ -259,7 +261,20 @@ final class KeyboardIcon extends View {
             }
             case "space" -> {
                 line(2, 9, 2, 15, 22, 15, 22, 9);
-                yield "空格";
+                yield "空格，滑动移动光标";
+            }
+            case "cursor-horizontal", "cursor-vertical" -> {
+                boolean vertical = name.equals("cursor-vertical");
+                if (vertical) {
+                    line(7, 7, 12, 2, 17, 7);
+                    line(12, 2, 12, 22);
+                    line(7, 17, 12, 22, 17, 17);
+                } else {
+                    line(7, 7, 2, 12, 7, 17);
+                    line(2, 12, 22, 12);
+                    line(17, 7, 22, 12, 17, 17);
+                }
+                yield vertical ? "上下移动光标" : "左右移动光标";
             }
             case "settings" -> {
                 for (int i = 0; i < 8; i++) {

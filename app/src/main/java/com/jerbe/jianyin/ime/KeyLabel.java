@@ -65,7 +65,10 @@ final class KeyLabel extends View {
         main.text = label;
         if (placement == Gravity.TOP) {
             String description = label;
-            if (hint != null) description += (isLetterKey(label) ? "，长按左右滑选小写、大写或" : "，长按左右滑选标点或") + hint.text;
+            if (hint != null) {
+                description += "，长按默认选中" + hint.text
+                        + (isLetterKey(label) ? "，左滑选小写，右滑选大写" : "，左右滑选标点");
+            }
             setContentDescription(description);
         }
         position(getWidth(), getHeight());

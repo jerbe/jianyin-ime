@@ -276,6 +276,7 @@ final class KeyboardView extends LinearLayout {
         if (!composing.isEmpty() && (start != end || (composingEnd >= 0 && end != composingEnd))) {
             cancelComposition();
         }
+        if (keyPress.drag != null) keyPress.drag.selectionChanged();
     }
 
     private boolean nineKeysActive() { return !ascii && JianYinPreferences.LAYOUT_9.equals(layout); }
@@ -420,6 +421,7 @@ final class KeyboardView extends LinearLayout {
         caseUpdates.clear();
         space = null;
         body.removeAllViews();
+        bindKeyGaps();
         spellings = null;
         pinyinShift = null;
         returnKey = pinyinKey = null;
@@ -810,9 +812,10 @@ final class KeyboardView extends LinearLayout {
         if (!chinese && !upper.equals(title)) caseUpdates.add(() -> button.setLabel(shift ? upper : title));
         add(row, button, 1, colors.key, click);
         hold(button, () -> {
-            String options = KeyLabel.isLetterKey(title) ? title + upper
+            String sides = KeyLabel.isLetterKey(title) ? title + upper
                     : chinese && !englishMarks ? "。，？！" : NineKey.PUNCTUATION;
-            keyPress.showOptions(button, options + hint);
+            int middle = sides.length() / 2;
+            keyPress.showOptions(button, sides.substring(0, middle) + hint + sides.substring(middle));
         });
     }
 
@@ -1044,12 +1047,64 @@ final class KeyboardView extends LinearLayout {
         });
     }
 
+    @SuppressLint("ClickableViewAccessibility")
+    private void bindKeyGaps() {
+        body.setOnTouchListener(typingPage() ? keyPress : null);
+    }
+
+    private final class CursorDrag {
+        private final boolean vertical;
+        private final int step;
+        private float origin;
+        private int pendingLines;
+        private boolean waitingForSelection;
+
+        CursorDrag(boolean vertical, int step, float origin) {
+            this.vertical = vertical;
+            this.step = step;
+            this.origin = origin;
+            space.setIcon(vertical ? "cursor-vertical" : "cursor-horizontal", colors.accent);
+        }
+
+        void move(float x, float y) {
+            int steps = (int) (((vertical ? y : x) - origin) / step);
+            if (steps == 0) return;
+            origin += steps * step;
+            if (vertical) {
+                pendingLines += steps;
+                if (!waitingForSelection && pendingLines != 0) nextLine();
+            } else {
+                int code = steps < 0 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT;
+                for (int i = Math.abs(steps); i > 0; i--) arrow(code);
+            }
+        }
+
+        void selectionChanged() {
+            if (!waitingForSelection) return;
+            waitingForSelection = false;
+            if (pendingLines != 0) nextLine();
+        }
+
+        private void nextLine() {
+            boolean down = pendingLines > 0;
+            InputConnection ic = connection();
+            if (ic == null || TextUtils.isEmpty(down ? ic.getTextAfterCursor(1, 0) : ic.getTextBeforeCursor(1, 0))) {
+                pendingLines = 0;
+                return;
+            }
+            pendingLines += down ? -1 : 1;
+            waitingForSelection = true;
+            arrow(down ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP);
+        }
+    }
+
     private final class KeyPress implements OnTouchListener, Runnable {
         private View key;
         private LetterPopup popup;
+        private CursorDrag drag;
         private int pointerId;
-        private boolean consumed;
-        private float x;
+        private boolean consumed, canSwipe;
+        private float x, y;
 
         @Override public void run() {
             if (key != null && key.isPressed() && key.isShown()) consumed = key.performLongClick();
@@ -1064,11 +1119,14 @@ final class KeyboardView extends LinearLayout {
         @Override public boolean onTouch(View view, MotionEvent event) {
             int action = event.getActionMasked();
             boolean down = action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN;
-            if (!down && view != key) return true;
+            if ((down && drag != null) || (!down && view != key)) return true;
             int index = event.getActionIndex();
             boolean up = action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP;
             if (down || (up && event.getPointerId(index) == pointerId)) {
-                if (key != null && key.isPressed() && (event.getFlags() & MotionEvent.FLAG_CANCELED) == 0) {
+                boolean single = key == null;
+                boolean canceled = (event.getFlags() & MotionEvent.FLAG_CANCELED) != 0;
+                if (up && !canceled && popup == null) swipe(event.getX(index), event.getY(index));
+                if (key != null && key.isPressed() && !canceled) {
                     if (popup != null && up) {
                         popup.move(event.getX(index), event.getY(index));
                         String option = popup.choice();
@@ -1084,6 +1142,10 @@ final class KeyboardView extends LinearLayout {
                     pointerId = event.getPointerId(index);
                     consumed = false;
                     x = event.getX(index);
+                    y = event.getY(index);
+                    canSwipe = single && (key == space || typingPage()
+                            && (spellings == null || key.getParent() != spellings.list));
+                    if (key == body) return true;
                     key.setPressed(true);
                     feedback(key);
                     if (key.isLongClickable()) key.postDelayed(this, ViewConfiguration.getLongPressTimeout());
@@ -1107,16 +1169,38 @@ final class KeyboardView extends LinearLayout {
                 popup.move(currentX, currentY);
                 return;
             }
-            float delta = currentX - x;
-            if (key == space && Math.abs(delta) >= dp(15)) {
-                consumed = true;
-                endTyping();
-                arrow(delta < 0 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT);
-                x = currentX;
-            } else if (currentY < -touchSlop || currentY >= key.getHeight() + touchSlop
+            if (swipe(currentX, currentY)) return;
+            if (currentY < -touchSlop || currentY >= key.getHeight() + touchSlop
                     || currentX < -touchSlop || currentX >= key.getWidth() + touchSlop) {
-                cancel();
+                if (canSwipe && !consumed) releaseKey();
+                else cancel();
             }
+        }
+
+        private boolean swipe(float currentX, float currentY) {
+            if (!canSwipe || consumed) return false;
+            if (drag == null) {
+                float dx = Math.abs(currentX - x), dy = Math.abs(currentY - y);
+                if (dx < touchSlop && dy < touchSlop) return false;
+                boolean vertical = dy > dx;
+                int step = dp(vertical ? 28 : 15);
+                int threshold = key == space ? step : Math.max(step, Math.max(dp(20), 2 * touchSlop));
+                if (Math.max(dx, dy) < threshold) return false;
+                if (vertical && (password || editor == null || (editor.inputType & InputType.TYPE_TEXT_FLAG_MULTI_LINE) == 0)) {
+                    cancel();
+                    return true;
+                }
+                releaseKey();
+                drag = new CursorDrag(vertical, step, vertical ? y : x);
+            }
+            drag.move(currentX, currentY);
+            return true;
+        }
+
+        private void releaseKey() {
+            key.removeCallbacks(this);
+            key.setPressed(false);
+            if (key == heldDelete) stopDelete();
         }
 
         private void cancel() {
@@ -1124,11 +1208,13 @@ final class KeyboardView extends LinearLayout {
                 getOverlay().remove(popup);
                 popup = null;
             }
-            if (key == null) return;
-            key.removeCallbacks(this);
-            key.setPressed(false);
-            if (key == heldDelete) stopDelete();
+            if (drag != null) {
+                space.setIcon("space", colors.muted);
+                drag = null;
+            }
+            if (key != null) releaseKey();
             key = null;
+            canSwipe = false;
         }
     }
 
@@ -1993,7 +2079,7 @@ final class KeyboardView extends LinearLayout {
 
     private void arrow(int keyCode) {
         multiTap.reset();
-        if (!choices.isEmpty()) clearCandidates();
+        if (composing.isEmpty() && (!choices.isEmpty() || !lastWord.isEmpty())) clearCandidates();
         service.sendDownUpKeyEvents(keyCode);
     }
 

@@ -10,12 +10,14 @@ PACKAGE = 'com.jerbe.jianyin'
 ROWS = [('qwertyuiop', 41, 1160), ('asdfghjkl', 75, 1232), ('zxcvbnm', 146, 1306)]
 KEYS = {letter: (start + 71 * i, y) for row, start, y in ROWS for i, letter in enumerate(row)}
 KEYS['enter'] = (650, 1377)
+KEYS['space'] = (340, 1375)
+KEYS['gap'] = (395, 1232)
 KEYS['english_s'] = (146, 1260)
 KEYS['english_comma'] = (210, 1385)
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Test overlapping keys and press-and-slide in the empty JianYin trial field.')
+    parser = argparse.ArgumentParser(description='Test overlapping keys, cursor dragging and long press in the empty JianYin trial field.')
     parser.add_argument('--serial', required=True)
     args = parser.parse_args()
     if not re.fullmatch(r'emulator-\d+', args.serial):
@@ -85,6 +87,43 @@ def main():
     timeout = adb('shell', 'settings get secure long_press_timeout')
     hold = (int(timeout) if timeout.isdigit() else 500) / 1000 + .23
 
+    def cursor(expected):
+        time.sleep(.2)
+        state = adb('shell', 'dumpsys input_method')
+        match = re.search(r'mCursorSelStart=(-?\d+) mCursorSelEnd=(-?\d+)', state)
+        if not match or match.groups() != (str(expected), str(expected)):
+            raise AssertionError(f'Expected caret at {expected}, got {match.groups() if match else "no selection"}')
+
+    def drag(key, *moves):
+        try:
+            touch(0, key)
+            for x, y, expected in moves:
+                touch(0, move=(x, y))
+                cursor(expected)
+        finally:
+            touch(0)
+        cursor(moves[-1][-1])
+
+    line = '1234567890'
+    seed = line + '\n' + line
+    adb('shell', f'input text {line}; input keyevent 66; input text {line}')
+    cursor(21)
+    drag('g', (230, 1232, 17), (306, 1160, 19))
+    drag('g', (359, 1160, 8), (359, 1240, 19))
+    drag('t', (330, 1399, 21))
+    drag('gap', (323, 1232, 19))
+    adb('shell', 'input tap 289 1232; input tap 75 1232')
+    drag('space', (209, 1375, 15))
+    if trial() != seed:
+        raise AssertionError('Moving the cursor changed the text or confirmed the draft')
+    adb('shell', 'input tap 340 1375')
+    if trial() != seed[:15] + '法' + seed[15:]:
+        raise AssertionError('The pending candidate was not inserted at the new caret position')
+    adb('shell', 'input keyevent KEYCODE_MOVE_END ' + ' '.join(['KEYCODE_DEL'] * (len(seed) + 1)))
+    if trial():
+        raise AssertionError('Expected an empty field after the cursor tests')
+    print('Cursor direction, reversal, edge stop, key gap, space and pending draft passed')
+
     def slide(key, *points, check_empty=False):
         try:
             touch(0, key)
@@ -96,23 +135,29 @@ def main():
         finally:
             touch(0)
 
-    slide('a')
-    slide('q', (240, 1075), (440, 1075))
+    slide('g', (359, 1000))
     if trial():
-        raise AssertionError('Releasing on the original key or outside the popup must cancel')
-    slide('a', (240, 1140), (60, 1140), check_empty=True)
-    slide('a', (150, 1140))
-    slide('q', (185, 1160))
-    slide('p', (706, 1160))
-    if trial() != 'aA10':
-        raise AssertionError('Expected lowercase, uppercase, left and right edge alternatives')
-    adb('shell', 'input keyevent 67 67 67 67')
-    print('Long press, hover, cancellation, case and edge-key selection passed')
+        raise AssertionError('Sliding above the popup must cancel')
+    slide('g', check_empty=True)
+    slide('g', (48, 1232))
+    slide('g', (680, 1232))
+    slide('g', (680, 1232), (359, 1232))
+    slide('g', (48, 1140))
+    slide('g', (680, 1140))
+    slide('q')
+    slide('p')
+    slide('q', (10, 1160))
+    slide('p', (710, 1160))
+    expected = '%gG%gG10qP'
+    if trial() != expected:
+        raise AssertionError('Expected default symbol, horizontal overshoot, recentering and edge selections')
+    adb('shell', 'input keyevent ' + ' '.join(['KEYCODE_DEL'] * len(expected)))
+    print('Default symbol, left/right overshoot, recentering, vertical cancellation and edge keys passed')
 
     adb('shell', 'input tap 289 1232; input tap 75 1232')
-    slide('q', (240, 1075))
+    slide('q')
     adb('shell', 'input tap 658 1305')
-    slide('p', (665, 1075))
+    slide('p')
     if trial():
         raise AssertionError('Sliding while composing Chinese submitted the draft')
     adb('shell', 'input tap 340 1375')
@@ -134,11 +179,11 @@ def main():
         adb('shell', 'input tap 559 1374; sleep .6')
         try:
             letter_mode(False)
-            slide('english_s', (216, 1260), check_empty=True)
+            slide('english_s', check_empty=True)
             if trial() != '!':
                 raise AssertionError('An explicit selection on an idle English keyboard should commit once')
             adb('shell', 'input keyevent 67; input tap 75 1260; input tap 430 1320; input tap 288 1320')
-            slide('english_s', (216, 1260))
+            slide('english_s')
             if trial():
                 raise AssertionError('An English draft reached the editor before confirmation')
             adb('shell', 'input tap 341 1384')
@@ -155,7 +200,7 @@ def main():
             slide('english_s', (83, 1260))
             slide('english_s', (83, 1260), (146, 1260))
             slide('english_s', (216, 1260))
-            if trial() != 'abc,sS!':
+            if trial() != 'abc,s!S':
                 raise AssertionError('Letter mode, short comma or horizontal selection failed')
             adb('shell', 'input keyevent 67 67 67 67 67 67 67')
             letter_mode(False)

@@ -16,8 +16,7 @@ final class LetterPopup extends LinearLayout {
     private final Rect anchor = new Rect();
     private final GradientDrawable highlight;
     private final float pressX, step;
-    private final int origin, slop;
-    private boolean sliding;
+    private final int center, slop;
     private int selected = -1;
 
     LetterPopup(ViewGroup keyboard, View key, String options, Palette colors, float pressX, int slop) {
@@ -49,8 +48,11 @@ final class LetterPopup extends LinearLayout {
         measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY),
                 MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY));
         layout(left, bottom - height, left + width, bottom);
-        origin = slot(anchor.centerX() - left);
-        step = Math.min(dp(32), (width - 2f * inset) / options.length());
+        center = options.length() / 2;
+        float down = anchor.left + pressX;
+        float room = Math.min(down - start, end - down);
+        step = Math.min(dp(32), Math.max(2f * slop, room / center));
+        select(center);
     }
 
     private int dp(int size) {
@@ -72,17 +74,18 @@ final class LetterPopup extends LinearLayout {
     }
 
     private int hit(float x, float y) {
-        float localX = anchor.left + x - getLeft();
-        if (localX < 0 || localX >= getWidth() || anchor.top + y < getTop() || y > anchor.height() + slop) return -1;
-        if (anchor.top + y < getBottom()) return slot(localX);
+        if (anchor.top + y < getTop() || y > anchor.height() + slop) return -1;
+        if (anchor.top + y < getBottom()) return slot(anchor.left + x - getLeft());
         float delta = x - pressX;
-        if (!sliding && Math.abs(delta) < slop) return -1;
-        sliding = true;
-        return Math.max(0, Math.min(options.length() - 1, origin + Math.round(delta / step)));
+        int offset = Math.min(center, Math.round(Math.abs(delta) / step));
+        return delta < 0 ? center - offset : center + offset;
     }
 
     void move(float x, float y) {
-        int next = hit(x, y);
+        select(hit(x, y));
+    }
+
+    private void select(int next) {
         if (selected == next) return;
         if (selected >= 0) {
             KeyLabel label = (KeyLabel) getChildAt(selected);
