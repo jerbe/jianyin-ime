@@ -7,7 +7,7 @@ plugins {
 def appPackage = "com.jerbe.jianyin"
 def privacySourceFiles = fileTree("src/main/java") { include "**/*.java" }
 def clipboardPreview = file("src/main/java/${appPackage.replace('.', '/')}/ime/ClipboardPreview.java")
-def downloader = file("src/main/java/${appPackage.replace('.', '/')}/download/DictionaryDownloadProvider.java")
+def downloader = file("src/main/java/${appPackage.replace('.', '/')}/download/DownloadProvider.java")
 def clipboardReads = /\b(?:ClipboardManager|ClipData|ClipDescription|getPrimaryClip|getPrimaryClipDescription|hasPrimaryClip|CLIPBOARD_SERVICE)\b/
 def forbiddenPrivacyApis = [
     "clipboard monitoring/writes": /\b(?:addPrimaryClipChangedListener|OnPrimaryClipChangedListener|setPrimaryClip|clearPrimaryClip)\b/,
@@ -22,18 +22,20 @@ def checkManifestPrivacy = { File source ->
     manifest.declareNamespace(android: "http://schemas.android.com/apk/res/android")
     def permissionTags = ["uses-permission", "uses-permission-sdk-23", "uses-permission-sdk-m"]
     def internet = "android.permission.INTERNET"
-    manifest.children().findAll { it.name() in permissionTags }.each { permission ->
-        def permissionName = permission.'@android:name'.text()
-        if (permissionName != internet) {
-            throw new GradleException("Privacy check failed: ${source} requests ${permissionName}.")
-        }
+    def allowed = [internet, "android.permission.REQUEST_INSTALL_PACKAGES"] as Set
+    def requested = manifest.children().findAll { it.name() in permissionTags }.collect { it.'@android:name'.text() }
+    if (requested.size() != allowed.size() || (requested as Set) != allowed) {
+        throw new GradleException("Privacy check failed: unexpected permissions in ${source}: ${requested}")
     }
     def application = manifest.application[0]
+    def update = application.activity.find { it.'@android:name'.text() in [".UpdateActivity", "${appPackage}.UpdateActivity".toString()] }
+    if (!update || update.'@android:exported'.text() != "false" || update.'intent-filter'.size() != 0) {
+        throw new GradleException("Privacy check failed: the update screen must be private.")
+    }
     def processes = application.processes.process
     def main = processes.find { !it.'@android:process'.text() }
     def network = application.children().findAll { it.'@android:process'.text() }
-    if (manifest.'uses-permission'.'@android:name'.text() != internet ||
-            application.'@android:usesCleartextTraffic'.text() != "false" ||
+    if (application.'@android:usesCleartextTraffic'.text() != "false" ||
             application.'@android:process'.text() || processes.size() != 2 ||
             main.'deny-permission'.'@android:name'.text() != internet ||
             application.processes.depthFirst().any { it.name() == "allow-permission" } ||
@@ -42,8 +44,8 @@ def checkManifestPrivacy = { File source ->
             network[0].'@android:process'.text() != ":download" ||
             network[0].'@android:exported'.text() != "false" ||
             network[0].'@android:grantUriPermissions'.text() == "true" ||
-            !(network[0].'@android:name'.text() in [".download.DictionaryDownloadProvider", "${appPackage}.download.DictionaryDownloadProvider".toString()])) {
-        throw new GradleException("Privacy check failed: only the private dictionary downloader may access the network.")
+            !(network[0].'@android:name'.text() in [".download.DownloadProvider", "${appPackage}.download.DownloadProvider".toString()])) {
+        throw new GradleException("Privacy check failed: only the private download provider may access the network.")
     }
     if (application.'@android:allowBackup'.text() != "false") {
         throw new GradleException("Privacy check failed: ${source} must disable backup.")
@@ -75,11 +77,11 @@ tasks.register("verifyPrivacy") {
         privacySourceFiles.each { source ->
             source.eachLine { line, number ->
                 if (source != downloader && (line =~ /\b(?:HttpsURLConnection|URL|openConnection|openStream)\b/)) {
-                    throw new GradleException("Network access outside the dictionary downloader in ${source}:${number}.")
+                    throw new GradleException("Network access outside the download provider in ${source}:${number}.")
                 }
                 if (source == downloader && (line =~ /\b(?:SharedPreferences|JianYinPreferences|InputConnection|SQLiteDatabase|setDoOutput|getOutputStream|setRequestProperty|addRequestProperty)\b/) &&
                         line.trim() != 'connection.setRequestProperty("Accept", "application/vnd.github.raw+json");') {
-                    throw new GradleException("Unexpected data access in the dictionary downloader at line ${number}.")
+                    throw new GradleException("Unexpected data access in the download provider at line ${number}.")
                 }
                 if (source != clipboardPreview && (line =~ clipboardReads)) {
                     throw new GradleException("Privacy check failed: clipboard access outside ClipboardPreview in $source at line $number.")
@@ -113,13 +115,14 @@ androidComponents {
 android {
     namespace appPackage
     compileSdk 34
+    buildFeatures { buildConfig true }
 
     defaultConfig {
         applicationId appPackage
         minSdk 33
         targetSdk 34
-        versionCode providers.gradleProperty("releaseVersionCode").getOrElse("107").toInteger()
-        versionName providers.gradleProperty("releaseVersion").getOrElse("0.1.7")
+        versionCode providers.gradleProperty("releaseVersionCode").getOrElse("108").toInteger()
+        versionName providers.gradleProperty("releaseVersion").getOrElse("0.1.8")
         resValue "string", "app_version", "v${versionName}"
     }
 
@@ -133,16 +136,16 @@ base {
     archivesName = "${rootProject.name}-v${android.defaultConfig.versionName}"
 }
 
-def dictionaryChecks = ["Pinyin", "Wubi", "Rime"].collect { dictionary ->
-    tasks.register("verify" + dictionary + "Dictionary", JavaExec) {
+def checks = [PinyinDictionary: "ime", WubiDictionary: "ime", RimeDictionary: "ime", AppRelease: "download"].collect { check, folder ->
+    tasks.register("verify" + check, JavaExec) {
         group = "verification"
         workingDir = rootProject.projectDir
         classpath = files(tasks.named("compileDebugJavaWithJavac", JavaCompile).flatMap { it.destinationDirectory },
                 tasks.named("compileDebugUnitTestJavaWithJavac", JavaCompile).flatMap { it.destinationDirectory })
-        mainClass = "${appPackage}.ime.${dictionary}DictionaryTest"
+        mainClass = "${appPackage}.${folder}.${check}Test"
     }
 }
 
 tasks.withType(Test).configureEach {
-    if (name == "testDebugUnitTest") dependsOn(dictionaryChecks)
+    if (name == "testDebugUnitTest") dependsOn(checks)
 }

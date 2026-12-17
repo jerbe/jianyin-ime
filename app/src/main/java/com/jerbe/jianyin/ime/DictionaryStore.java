@@ -8,11 +8,12 @@ import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.database.sqlite.SQLiteStatement;
 import android.net.Uri;
+import android.os.CancellationSignal;
 import android.os.Process;
 import android.os.SystemClock;
 import android.provider.OpenableColumns;
 
-import com.jerbe.jianyin.download.DictionaryDownloadProvider;
+import com.jerbe.jianyin.download.DownloadProvider;
 
 import java.io.DataInputStream;
 import java.io.File;
@@ -28,7 +29,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.CancellationException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -124,8 +124,7 @@ public final class DictionaryStore {
     private Map<Pack, Installed> installed = Map.of();
     private Runnable observer;
     private boolean busy;
-    private boolean downloading;
-    private volatile boolean cancelled;
+    private CancellationSignal download;
     private String message = "";
 
     public static synchronized DictionaryStore get(Context context) {
@@ -175,7 +174,7 @@ public final class DictionaryStore {
     public void observe(Runnable listener) { observer = listener; }
     public Installed installed(Pack pack) { return installed.get(pack); }
     public boolean busy() { return busy; }
-    public boolean canCancel() { return downloading && !cancelled; }
+    public boolean canCancel() { return download != null && !download.isCanceled(); }
     public String message() { return message; }
 
     private void notifyChange() {
@@ -188,7 +187,7 @@ public final class DictionaryStore {
             cancelSearch();
             message = status;
             busy = false;
-            downloading = false;
+            download = null;
             notifyChange();
         });
     }
@@ -205,7 +204,7 @@ public final class DictionaryStore {
     }
 
     public void install(Pack pack, Uri uri) {
-        if (!"content".equals(uri.getScheme()) || DictionaryDownloadProvider.AUTHORITY.equals(uri.getHost())) {
+        if (!"content".equals(uri.getScheme()) || DownloadProvider.AUTHORITY.equals(uri.getHost())) {
             message = "请通过系统文件选择器选择词库";
             notifyChange();
             return;
@@ -214,26 +213,26 @@ public final class DictionaryStore {
     }
 
     public void download(Pack pack) {
-        if (pack.source != Source.LOCAL) change(pack, DictionaryDownloadProvider.uri(pack));
+        if (pack.source != Source.LOCAL) change(pack, DownloadProvider.uri(pack));
     }
 
     public void cancelDownload() {
         if (!canCancel()) return;
-        cancelled = true;
+        download.cancel();
         message = "正在取消";
         notifyChange();
     }
 
     private void progress(String text) {
         main.execute(() -> {
-            if (cancelled) return;
+            if (download != null && download.isCanceled()) return;
             message = text;
             notifyChange();
         });
     }
 
     private void checkCancelled() {
-        if (cancelled) throw new CancellationException();
+        if (download != null) download.throwIfCanceled();
     }
 
     public void setEnabled(Pack pack, boolean enabled) {
@@ -257,9 +256,8 @@ public final class DictionaryStore {
     private void change(Pack pack, Uri uri) {
         if (busy) return;
         busy = true;
-        cancelled = false;
-        boolean remote = uri != null && DictionaryDownloadProvider.AUTHORITY.equals(uri.getAuthority());
-        downloading = remote;
+        boolean remote = uri != null && DownloadProvider.AUTHORITY.equals(uri.getAuthority());
+        download = remote ? new CancellationSignal() : null;
         message = remote ? "正在下载" + pack.title + " · " + pack.sizeLabel
                 : (uri == null ? "正在移除" : "正在导入") + pack.title;
         notifyChange();
@@ -282,7 +280,7 @@ public final class DictionaryStore {
             } catch (CharacterCodingException error) {
                 finish("文件编码错误，请使用 UTF-8 词库", null);
             } catch (IOException | RuntimeException error) {
-                if (cancelled) finish("已取消", null);
+                if (remote && download.isCanceled()) finish("已取消", null);
                 else if (fetching) finish("下载失败，请检查网络或导入本地文件", null);
                 else if (error.getClass() == IOException.class) finish(error.getMessage(), null);
                 else finish("操作失败，请检查文件和存储空间", null);
@@ -304,7 +302,7 @@ public final class DictionaryStore {
         MessageDigest digest;
         try { digest = MessageDigest.getInstance("SHA-256"); }
         catch (NoSuchAlgorithmException impossible) { throw new AssertionError(impossible); }
-        try (InputStream in = resolver.openInputStream(uri);
+        try (InputStream in = remote == null ? resolver.openInputStream(uri) : DownloadProvider.open(resolver, uri, download);
              FileOutputStream out = new FileOutputStream(temp)) {
             if (in == null) throw new IOException("无法打开文件");
             long expected = remote == null ? -1 : new DataInputStream(in).readLong();
@@ -314,7 +312,7 @@ public final class DictionaryStore {
             while ((n = in.read(bytes)) != -1) {
                 checkCancelled();
                 total += n;
-                if (total > DictionaryDownloadProvider.MAX_BYTES) throw new IOException("文件超过 96 MiB");
+                if (total > DownloadProvider.MAX_BYTES) throw new IOException("文件超过 96 MiB");
                 if (remote != null && SystemClock.elapsedRealtime() - lastUpdate > 350) {
                     lastUpdate = SystemClock.elapsedRealtime();
                     progress(remote.title + " · " + remote.downloadProgress(total, expected));

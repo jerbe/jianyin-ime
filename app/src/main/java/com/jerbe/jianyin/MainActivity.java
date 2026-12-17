@@ -229,23 +229,31 @@ public class MainActivity extends Activity {
         packs.setOnClickListener(view -> startActivity(new Intent(this, DictionaryActivity.class)));
         privacy.addView(packs, ui.below(12));
 
-        LinearLayout about = card(content);
-        about.setOrientation(LinearLayout.HORIZONTAL);
-        about.setGravity(Gravity.CENTER_VERTICAL);
-        about.setBackground(ui.ripple(ui.rounded(palette.key, 18), palette));
-        about.setFocusable(true);
-        about.addView(ui.text(getString(R.string.about), 17, palette.text, true), ui.weighted());
-        about.addView(ui.text(getString(R.string.app_version), 14, palette.muted, false));
-        TextView arrow = ui.text("›", 22, palette.muted, false);
-        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        arrow.setPaddingRelative(ui.dp(12), 0, 0, 0);
-        about.addView(arrow);
-        about.setOnClickListener(view -> showAbout(null));
+        LinearLayout other = card(content);
+        other.addView(ui.text("其他设置", 17, palette.text, true));
+        addLink(other, getString(R.string.about), getString(R.string.app_version), () -> showAbout(null));
+        addLink(other, getString(R.string.check_update), null,
+                () -> startActivity(new Intent(this, UpdateActivity.class)));
 
         setContentView(page);
         content.requestFocus();
         refreshSettings();
         if (previousScroll > 0) page.post(() -> page.scrollTo(0, previousScroll));
+    }
+
+    private void addLink(LinearLayout parent, String label, String detail, Runnable click) {
+        LinearLayout row = ui.row();
+        row.setMinimumHeight(ui.dp(48));
+        row.setBackground(ui.ripple(ui.rounded(palette.key, 10), palette));
+        row.setFocusable(true);
+        row.addView(ui.text(label, 15, palette.text, true), ui.weighted());
+        if (detail != null) row.addView(ui.text(detail, 14, palette.muted, false));
+        TextView arrow = ui.text("›", 22, palette.muted, false);
+        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        arrow.setPaddingRelative(ui.dp(12), 0, 0, 0);
+        row.addView(arrow);
+        row.setOnClickListener(view -> click.run());
+        parent.addView(row, ui.below(6));
     }
 
     private void showAbout(Bundle savedState) {

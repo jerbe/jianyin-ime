@@ -8,6 +8,8 @@
     <string name="size_dp">%1$d dp</string>
     <string name="candidate_size_hint">候选词和联想词共用此字号，默认 %1$d dp。</string>
     <string name="about">关于</string>
+    <string name="check_update">检查更新</string>
+    <string name="update_progress">正在下载 %1$s　%2$d%%</string>
     <string name="close">关闭</string>
     <string name="about_purpose">让输入数据留在你自己的设备上，是我做简隐输入法的初衷。</string>
     <string name="about_local_data">简隐在本机处理输入，不上传你键入的文字、选词记录或剪贴板内容。</string>
@@ -19,7 +21,7 @@
     <string name="no_browser">未找到可打开链接的应用，请长按仓库地址复制。</string>
     <string name="advantages">产品优势</string>
     <string-array name="advantage_list">
-        <item>键盘进程禁止联网。仅在你下载或更新词库时，独立下载进程才会联网。</item>
+        <item>键盘进程禁止联网。只有手动下载或更新词库、检查或下载应用更新时，独立下载进程才会联网。</item>
         <item>不申请麦克风权限，不用你的输入数据投放广告。</item>
         <item>隐私模式、选词记忆和自动调频默认关闭。只有主动开启记忆或调频才会在本机保存对应记录，可随时清空。简隐不保存剪贴板历史。</item>
         <item>拼音、九键和 86 五笔都能离线输入，支持简繁切换。</item>
