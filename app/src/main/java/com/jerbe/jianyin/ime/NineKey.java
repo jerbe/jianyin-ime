@@ -127,7 +127,7 @@ final class NineKey {
                 text.append('0');
             }
             if (part.isEmpty()) continue;
-            PinyinDictionary.Result result = PinyinDictionary.lookup(part, true);
+            PinyinDictionary.Result result = PinyinDictionary.lookup(part, true, new PinyinDictionary.Decoder(), false);
             if (shown.length() > 0) shown.append('\'');
             else alternatives.addAll(result.choices);
             shown.append(result.spelling);

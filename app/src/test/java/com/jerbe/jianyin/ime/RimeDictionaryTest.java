@@ -111,6 +111,26 @@ public final class RimeDictionaryTest {
         if (extensions("lvc'habei", false).choices.contains("绿茶杯")) throw new AssertionError();
         if (extensions("j'22", true).choices.contains("绿茶杯")) throw new AssertionError();
         read("custom", "鸭梨山大\tya li shan da\t99\n", null);
+        String transposed = "yalishadna";
+        var correctedPhrase = PinyinDictionary.merge(transposed, false,
+                PinyinDictionary.lookup(transposed, false), words);
+        if (!correctedPhrase.choices.get(0).equals("鸭梨山大")) throw new AssertionError(correctedPhrase.choices);
+        for (String typo : List.of("yalishadna", "yalishada", "yalishannda", "yalishanfa", "9254742633")) {
+            boolean nine = Character.isDigit(typo.charAt(0));
+            String key = nine ? "9254742632" : "yalishanda";
+            var keys = List.of(SpellingCorrection.lookupKeys(typo, nine));
+            if (keys.size() >= 999 || !keys.contains(key) || keys.contains(typo)) throw new AssertionError(typo);
+            var empty = new PinyinDictionary.Result(typo, Set.of());
+            if (!PinyinDictionary.merge(typo, nine, empty, words, true).choices.contains("鸭梨山大")
+                    || !PinyinDictionary.merge(typo, nine, empty, words, false).choices.isEmpty()) {
+                throw new AssertionError("Extension correction toggle " + typo);
+            }
+        }
+        if (SpellingCorrection.lookupKeys("ni'462", true).length != 0
+                || SpellingCorrection.lookupKeys("nihao".repeat(5), false).length != 0
+                || SpellingCorrection.lookupKeys("qwertyuiopasdfghjklz", false).length >= 999) {
+            throw new AssertionError("Extension correction query bounds");
+        }
         for (String raw : List.of("9254742632", "ya'54742632", "yalishanda")) {
             boolean nineKey = raw.endsWith("2");
             var result = PinyinDictionary.merge(raw, nineKey, PinyinDictionary.lookup(raw, nineKey), words);

@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.view.Gravity;
 import android.view.View;
@@ -33,7 +34,10 @@ public final class AboutDialog extends Dialog {
         setCanceledOnTouchOutside(true);
 
         LinearLayout panel = ui.column();
-        panel.setBackground(ui.rounded(colors.key, 20));
+        GradientDrawable panelBg = ui.rounded(colors.key, 20);
+        panelBg.setStroke(ui.dp(1), colors.special);
+        panel.setBackground(panelBg);
+        panel.setElevation(ui.dp(6));
         panel.setClipToOutline(true);
         panel.addView(header(), new LayoutParams(-1, -2));
         ScrollView scroll = new ScrollView(getContext());

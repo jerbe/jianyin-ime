@@ -378,7 +378,8 @@ public final class DictionaryStore {
 
     void cancelSearch() { request.incrementAndGet(); }
 
-    void search(String input, boolean nineKey, boolean wubi, boolean singles, Consumer<List<PinyinDictionary.Word>> callback) {
+    void search(String input, boolean nineKey, boolean wubi, boolean singles, boolean correct,
+                Consumer<List<PinyinDictionary.Word>> callback) {
         long token = request.incrementAndGet();
         if (input.isEmpty() || installed.isEmpty()) return;
         boolean enabled = false;
@@ -411,6 +412,13 @@ public final class DictionaryStore {
                     if (wubi ? raw.length() < 4 : !input.endsWith("'") && key.length() >= 4) {
                         find(matches, field, key, true);
                     }
+                    if (correct && !wubi && matches.isEmpty() && request.get() == token
+                            && !PinyinDictionary.hasExactCode(input)) {
+                        String[] keys = SpellingCorrection.lookupKeys(input, nineKey);
+                        if (keys.length > 0 && request.get() == token) {
+                            query(matches, field, field + " IN (?" + ",?".repeat(keys.length - 1) + ")", keys, "weight DESC");
+                        }
+                    }
                 }
             } catch (RuntimeException error) {
                 return;
@@ -424,9 +432,13 @@ public final class DictionaryStore {
     private void find(List<PinyinDictionary.Word> out, String field, String key, boolean prefix) {
         String where = prefix ? field + ">? AND " + field + "<?" : field + "=?";
         String[] args = prefix ? new String[]{key, key + "{"} : new String[]{key};
+        query(out, field, where, args, field + ",weight DESC");
+    }
+
+    private void query(List<PinyinDictionary.Word> out, String field, String where, String[] args, String order) {
         String sql = "SELECT code,word,weight FROM words INDEXED BY by_" + field
                 + " WHERE " + where + " AND pack IN (SELECT id FROM packs WHERE enabled=1)"
-                + " ORDER BY " + field + ",weight DESC LIMIT 96";
+                + " ORDER BY " + order + " LIMIT 96";
         try (Cursor cursor = helper.getReadableDatabase().rawQuery(sql, args)) {
             while (cursor.moveToNext()) {
                 out.add(new PinyinDictionary.Word(cursor.getString(0), cursor.getString(1),

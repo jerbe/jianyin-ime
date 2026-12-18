@@ -12,6 +12,13 @@ KEYS = {letter: (start + 71 * i, y) for row, start, y in ROWS for i, letter in e
 KEYS['enter'] = (650, 1377)
 KEYS['space'] = (340, 1375)
 KEYS['gap'] = (395, 1232)
+KEYS['g_right'] = (391, 1232)
+KEYS['h_left'] = (397, 1232)
+KEYS['g_top'] = (350, 1198)
+KEYS['t_bottom'] = (350, 1195)
+KEYS['q_left'] = (2, 1160)
+KEYS['p_right'] = (717, 1160)
+KEYS['g_edge'] = (388, 1232)
 KEYS['english_s'] = (146, 1260)
 KEYS['english_comma'] = (210, 1385)
 
@@ -19,9 +26,12 @@ KEYS['english_comma'] = (210, 1385)
 def main():
     parser = argparse.ArgumentParser(description='Test overlapping keys, cursor dragging and long press in the empty JianYin trial field.')
     parser.add_argument('--serial', required=True)
+    parser.add_argument('--package', default=PACKAGE, help='JianYin application ID for an isolated test build')
     args = parser.parse_args()
     if not re.fullmatch(r'emulator-\d+', args.serial):
         parser.error('Use an Android test emulator')
+    if not re.fullmatch(re.escape(PACKAGE) + r'(?:\.\w+)*', args.package):
+        parser.error('Expected a JianYin application ID')
 
     def adb(*cmd):
         return subprocess.check_output(['adb', '-s', args.serial, *cmd], timeout=20).decode('utf-8').strip()
@@ -29,18 +39,20 @@ def main():
     def trial():
         xml = adb('exec-out', 'uiautomator', 'dump', '/dev/tty')
         root = ET.fromstring(xml[:xml.index('</hierarchy>') + len('</hierarchy>')])
-        field = root.find(f'.//node[@package="{PACKAGE}"][@class="android.widget.EditText"][@focused="true"]')
+        field = root.find(f'.//node[@package="{args.package}"][@class="android.widget.EditText"][@focused="true"]')
         if field is None or root.find('.//node[@text="试打"]') is None:
             parser.error('Focus the trial field on the JianYin settings screen')
         value = field.get('text')
         return '' if value == '点这里试试输入「你好」' else value
 
+    ime = args.package + '/' + ('' if args.package == PACKAGE else PACKAGE) + '.ime.JianYinImeService'
     if (adb('shell', 'wm size') != 'Physical size: 720x1520'
             or adb('shell', 'wm density') != 'Physical density: 320'
-            or adb('shell', 'settings get secure default_input_method') != PACKAGE + '/.ime.JianYinImeService'):
+            or adb('shell', 'settings get secure default_input_method') != ime):
         parser.error('Expected the 720x1520, 320 dpi test emulator with JianYin selected')
+
     def preferences():
-        prefs = adb('exec-out', 'run-as', PACKAGE, 'cat', 'shared_prefs/jianyin_preferences.xml')
+        prefs = adb('exec-out', 'run-as', args.package, 'cat', 'shared_prefs/jianyin_preferences.xml')
         return {item.get('name'): item.get('value', item.text) for item in ET.fromstring(prefs)}
 
     settings = preferences()
@@ -50,7 +62,7 @@ def main():
             or trial()):
         parser.error('Open the empty trial field in Chinese 26-key mode, 200 dp, 21 dp candidates and privacy on')
 
-    def touch(slot, key=None, *, move=None):
+    def touch_events(slot, key=None, *, move=None):
         events = [f'3:47:{slot}']
         if key is None and move is None:
             events.append('3:57:-1')
@@ -59,13 +71,73 @@ def main():
                 events.append(f'3:57:{slot + 1}')
             x, y = KEYS[key] if move is None else move
             events.extend((f'3:53:{round(x * 32767 / 720)}', f'3:54:{round(y * 32767 / 1520)}', '3:58:640'))
-        if adb('emu', 'event', 'send', *events, '0:0:0') != 'OK':
+        return [*events, '0:0:0']
+
+    def emit(*events):
+        if adb('emu', 'event', 'send', *events) != 'OK':
             raise RuntimeError('Emulator did not accept the touch event')
+
+    def touch(slot, key=None, *, move=None):
+        emit(*touch_events(slot, key, move=move))
         time.sleep(.015)
+
+    def tap(key):
+        emit(*touch_events(0, key), *touch_events(0))
+
+    def check_text(expected, label):
+        actual = trial()
+        if actual != expected:
+            mismatch = next(i for i, pair in enumerate(itertools.zip_longest(expected, actual)) if pair[0] != pair[1])
+            raise AssertionError(f'{label}: expected {len(expected)} characters, got {len(actual)}, first mismatch at {mismatch}')
+        adb('shell', 'input keyevent ' + ' '.join(['KEYCODE_DEL'] * len(expected)))
+        print(f'{label} passed, {len(expected)} characters in order')
+
+    def confirm(expected, label):
+        if trial():
+            raise AssertionError('Unconfirmed letters reached the editor')
+        tap('enter')
+        check_text(expected, label)
+
+    for key in ('g', 'g_right', 'h_left', 'h', 'g_top', 't_bottom', 'q_left', 'p_right'):
+        tap(key)
+    try:
+        touch(0, 'g_edge')
+        touch(0, move=(412, 1232))
+    finally:
+        touch(0)
+    confirm('gghhgtqpg', 'Key edges, row gaps, screen sides and small drift')
+
+    for edge, x, order in [('g_right', 409, (0, 1)), ('h_left', 379, (1, 0))]:
+        try:
+            touch(0, 'a')
+            touch(1, edge)
+            touch(1, move=(x, 1232))
+        finally:
+            for slot in order:
+                touch(slot)
+    confirm('agah', 'Second finger drifting across an edge in either release order')
+
+    def burst(keys):
+        start = time.perf_counter()
+        for key in keys:
+            tap(key)
+        speed = len(keys) / (time.perf_counter() - start)
+        print(f'{len(keys)} consecutive taps at {speed:.1f} taps/s')
+
+    burst(['g'] * 20 + ['g_right', 'h_left'] * 30)
+    confirm('g' * 20 + 'gh' * 30, 'Fast repeated keys and alternating edges')
+
+    burst([*'nihao', 'space', *'fa', 'space'] * 10)
+    check_text('你好法' * 10, 'Fast Pinyin with repeated candidate confirmations')
+
+    if settings.get('spelling_correction', 'true') == 'true':
+        burst([*'nihoa', 'space', *'nihoa', 'enter'] * 5)
+        check_text('你好nihoa' * 5, 'Corrected candidate and original spelling in quick succession')
 
     cases = [(word, order) for word in ('af', 'gg', 'nia', 'aba', 'aaa')
              for order in itertools.permutations(range(len(word)))]
-    expected = ''.join(word for word, _ in cases)
+    cases += [(('g_right', 'h_left', 'g_top'), order) for order in itertools.permutations(range(3))]
+    expected = ''.join(key[0] for word, _ in cases for key in word)
     for word, order in cases:
         try:
             for slot, letter in enumerate(word):
@@ -73,16 +145,7 @@ def main():
         finally:
             for slot in order:
                 touch(slot)
-    if trial():
-        raise AssertionError('Unconfirmed letters reached the editor')
-    touch(0, 'enter')
-    touch(0)
-    actual = trial()
-    if actual != expected:
-        raise AssertionError(f'Expected {len(expected)} letters in press order, first mismatch at '
-                             f'{next(i for i, pair in enumerate(itertools.zip_longest(expected, actual)) if pair[0] != pair[1])}')
-    adb('shell', 'input keyevent ' + ' '.join(['KEYCODE_DEL'] * len(expected)))
-    print(f'{len(cases)} release orders passed, {len(expected)} letters in press order')
+    confirm(expected, f'{len(cases)} release orders')
 
     timeout = adb('shell', 'settings get secure long_press_timeout')
     hold = (int(timeout) if timeout.isdigit() else 500) / 1000 + .23
@@ -203,6 +266,8 @@ def main():
             if trial() != 'abc,s!S':
                 raise AssertionError('Letter mode, short comma or horizontal selection failed')
             adb('shell', 'input keyevent 67 67 67 67 67 67 67')
+            burst(['english_s'] * 80)
+            check_text('s' * 80, 'Fast direct English letters')
             letter_mode(False)
             adb('shell', 'input tap 75 1260')
             if trial():

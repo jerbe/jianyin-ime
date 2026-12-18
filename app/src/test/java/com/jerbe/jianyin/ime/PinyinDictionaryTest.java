@@ -57,6 +57,7 @@ public final class PinyinDictionaryTest {
         checkEnglishMultiTap();
         checkSegments();
         EnglishDictionary english = new EnglishDictionary(base);
+        checkSpellingCorrection(english);
         equals("hel", english.lookup("hel", false).get(0), "preserve typed English");
         contains(english.lookup("hel", false), "hello", "English completion");
         contains(english.lookup("Hel", false), "Hello", "capitalized English");
@@ -165,6 +166,56 @@ public final class PinyinDictionaryTest {
         counts = CandidateRanking.increment(counts, "法");
         equals("法", CandidateRanking.rank(merged.choices, null, counts).get(0), "character can move up again");
         equals("法", merged.choices.get(0), "personalization does not mutate defaults");
+    }
+
+    private void checkSpellingCorrection(EnglishDictionary english) {
+        for (String typo : List.of("nihoa", "nihso", "nhao", "niho", "nihhao", "nihaoo")) {
+            first(typo, false, "你好");
+        }
+        for (String typo : List.of("zhognguo", "zhonguo", "zhonggup", "zhoongguo")) {
+            first(typo, false, "中国");
+        }
+        first("zhogn", false, "中");
+        first("shurfa", false, "输入法");
+        first("woaibeijign", false, "我爱北京");
+        first("pinxiejiucou", false, "拼写纠错");
+        first("xiecuo", false, "写错");
+        first("shoujiyinhang", false, "手机银行");
+        first("minglinghanggongju", false, "命令行工具");
+        first("womeidaiyaoshi", false, "我没带钥匙");
+        first("chongxinbianyi", false, "重新编译");
+        contains(PinyinDictionary.associations("拼写"), "纠错", "local correction association");
+        first("64462", true, "你好");
+        first("94664468", true, "中国");
+        equals("ni'hao", PinyinDictionary.lookup("nihoa", false).spelling, "show corrected pinyin");
+        first("waimia", false, "外面");
+        contains(PinyinDictionary.lookup("waimia", false).choices, "外卖", "swap beside a completion");
+        var decoder = new PinyinDictionary.Decoder();
+        for (String typed : List.of("nihoa", "niho", "nih", "niha", "nihao", "nihaoo", "nihao")) {
+            var enabled = PinyinDictionary.lookup(typed, false, decoder, true);
+            equals(PinyinDictionary.lookup(typed, false).choices.toString(), enabled.choices.toString(),
+                    "undo after typo " + typed);
+        }
+        equals("[]", PinyinDictionary.lookup("nihoa", false, decoder, false).choices.toString(), "correction off");
+        for (String locked : List.of("ni'462", "64'462", "mi'462", "ni'hoa", "64462'", "64206", "12a34")) {
+            boolean nine = locked.chars().anyMatch(Character::isDigit);
+            var plain = PinyinDictionary.lookup(locked, nine, decoder, false);
+            var corrected = PinyinDictionary.lookup(locked, nine, decoder, true);
+            equals(plain.choices.toString(), corrected.choices.toString(), "respect explicit input " + locked);
+        }
+        for (String[] example : new String[][]{
+                {"teh", "the"}, {"hllo", "hello"}, {"worlld", "world"}, {"Wrold", "World"},
+                {"HELLOO", "HELLO"}, {"worlf", "world"}, {"thier", "their"},
+                {"recieve", "receive"}, {"definately", "definitely"}, {"enviroment", "environment"}}) {
+            List<String> options = english.lookup(example[0], false);
+            equals(example[0], options.get(0), "English raw text");
+            equals(example[1], options.size() > 1 ? options.get(1) : "", "English correction " + example[0]);
+        }
+        for (String typed : List.of("hello", "hell0", "he!lo", "ar", "hel")) {
+            equals(english.lookup(typed, false, false).toString(), english.lookup(typed, false).toString(),
+                    "valid, short or non-letter input " + typed);
+        }
+        equals("[teh]", english.lookup("teh", false, false).toString(), "English correction off");
     }
 
     private void checkEnglishMultiTap() {

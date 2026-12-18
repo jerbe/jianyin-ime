@@ -1,6 +1,6 @@
 ---
 name: base
-version: "4"
+version: "5"
 sort: by_weight
 ...
 啊	a	140
@@ -13327,3 +13327,1190 @@ sort: by_weight
 单字模式	dan zi mo shi	122
 单词模式	dan ci mo shi	122
 调频	tiao pin	122
+大家辛苦了	da jia xin ku le	121
+实在不好意思	shi zai bu hao yi si	121
+给你添麻烦了	gei ni tian ma fan le	121
+让你久等了	rang ni jiu deng le	121
+不用这么客气	bu yong zhe me ke qi	121
+等我忙完	deng wo mang wan	120
+我刚忙完	wo gang mang wan	120
+刚忙完	gang mang wan	120
+刚看到你的消息	gang kan dao ni de xiao xi	121
+刚才没看手机	gang cai mei kan shou ji	121
+刚才没听见	gang cai mei ting jian	121
+稍后回你	shao hou hui ni	120
+晚点联系	wan dian lian xi	120
+我等会儿回你	wo deng hui er hui ni	121
+晚点再说吧	wan dian zai shuo ba	121
+我等你的消息	wo deng ni de xiao xi	121
+有消息了	you xiao xi le	120
+通知我一下	tong zhi wo yi xia	121
+有事随时联系	you shi sui shi lian xi	121
+随时给我打电话	sui shi gei wo da dian hua	121
+到了告诉我	dao le gao su wo	121
+到家跟我说一声	dao jia gen wo shuo yi sheng	121
+你在哪儿呢	ni zai na er ne	121
+到哪里了	dao na li le	120
+现在在哪儿呢	xian zai zai na er ne	121
+今天忙不忙	jin tian mang bu mang	121
+还在忙吗	hai zai mang ma	120
+你在忙什么	ni zai mang shen me	121
+能接电话吗	neng jie dian hua ma	121
+有空聊聊	you kong liao liao	120
+下次再聊	xia ci zai liao	120
+最近还好吧	zui jin hai hao ba	121
+近来可好	jin lai ke hao	120
+我也是刚知道	wo ye shi gang zhi dao	121
+说得也是	shuo de ye shi	120
+这个可以	zhe ge ke yi	120
+随你安排	sui ni an pai	120
+你决定就好	ni jue ding jiu hao	121
+看你方便	kan ni fang bian	120
+以你为准	yi ni wei zhun	120
+有什么建议吗	you shen me jian yi ma	121
+有什么想法	you shen me xiang fa	121
+让我想一下	rang wo xiang yi xia	121
+我考虑一下	wo kao lv yi xia	121
+我试试看	wo shi shi kan	120
+我来处理吧	wo lai chu li ba	121
+我去问一下	wo qu wen yi xia	121
+我再确认一下	wo zai que ren yi xia	121
+确定好了吗	que ding hao le ma	121
+确认好告诉我	que ren hao gao su wo	121
+我看一下时间	wo kan yi xia shi jian	121
+有时间再约	you shi jian zai yue	121
+老地方见	lao di fang jian	120
+到家报个平安	dao jia bao ge ping an	121
+不用来接我	bu yong lai jie wo	121
+我来接你吧	wo lai jie ni ba	121
+我在等你	wo zai deng ni	120
+我还没出门呢	wo hai mei chu men ne	121
+我准备出门了	wo zhun bei chu men le	121
+我已经出门了	wo yi jing chu men le	121
+刚出门	gang chu men	120
+正准备出发	zheng zhun bei chu fa	121
+再等五分钟	zai deng wu fen zhong	121
+马上就到	ma shang jiu dao	120
+我在楼上	wo zai lou shang	120
+我上去了	wo shang qu le	120
+我下来了	wo xia lai le	120
+在原地等我	zai yuan di deng wo	121
+别走远了	bie zou yuan le	120
+我过来找你	wo guo lai zhao ni	121
+我来找你吧	wo lai zhao ni ba	121
+你先进去	ni xian jin qu	120
+我在这边	wo zai zhe bian	120
+出来吧	chu lai ba	120
+快出来	kuai chu lai	120
+开门吧	kai men ba	120
+帮我开一下门	bang wo kai yi xia men	121
+我没带钥匙	wo mei dai yao shi	121
+我已经回来了	wo yi jing hui lai le	121
+我出去了	wo chu qu le	120
+明天还要早起	ming tian hai yao zao qi	121
+祝你做个好梦	zhu ni zuo ge hao meng	121
+别熬夜了	bie ao ye le	120
+我准备睡了	wo zhun bei shui le	121
+我起床了	wo qi chuang le	120
+该起床了	gai qi chuang le	120
+昨晚没睡好	zuo wan mei shui hao	121
+昨天睡得晚	zuo tian shui de wan	121
+今天好困	jin tian hao kun	120
+再睡一会儿	zai shui yi hui er	121
+天气凉了	tian qi liang le	120
+体感温度	ti gan wen du	120
+今天好热	jin tian hao re	120
+今天有点冷	jin tian you dian leng	121
+明天会下雨吗	ming tian hui xia yu ma	121
+出门注意安全	chu men zhu yi an quan	121
+恭喜你呀	gong xi ni ya	120
+好厉害啊	hao li hai a	120
+挺有意思的	ting you yi si de	121
+太有意思了	tai you yi si le	121
+真有意思	zhen you yi si	120
+太好笑了	tai hao xiao le	120
+怎么会这样	zen me hui zhe yang	121
+我不太清楚	wo bu tai qing chu	121
+我没听清	wo mei ting qing	120
+没看明白	mei kan ming bai	120
+你再说一遍	ni zai shuo yi bian	121
+能再发一遍吗	neng zai fa yi bian ma	121
+发给我看看	fa gei wo kan kan	121
+给我发个消息	gei wo fa ge xiao xi	121
+发个定位给我	fa ge ding wei gei wo	121
+发张照片看看	fa zhang zhao pian kan kan	121
+我把地址发给你	wo ba di zhi fa gei ni	121
+电话发给我	dian hua fa gei wo	121
+我给你打电话	wo gei ni da dian hua	121
+先挂了	xian gua le	120
+晚点打给你	wan dian da gei ni	121
+通过一下好友申请	tong guo yi xia hao you shen qing	121
+拉我进群	la wo jin qun	120
+群里说	qun li shuo	120
+私聊我	si liao wo	120
+发错人了	fa cuo ren le	120
+打错字了	da cuo zi le	120
+之前发过了	zhi qian fa guo le	121
+我已经发了	wo yi jing fa le	121
+没收到消息	mei shou dao xiao xi	121
+已经看到了	yi jing kan dao le	121
+我这边没有	wo zhe bian mei you	121
+好像不行	hao xiang bu xing	120
+没来得及	mei lai de ji	120
+有点事情	you dian shi qing	120
+临时有事	lin shi you shi	120
+没别的事	mei bie de shi	120
+别着急慢慢来	bie zhao ji man man lai	121
+已经好了	yi jing hao le	120
+弄好了告诉我	nong hao le gao su wo	121
+需要多长时间	xu yao duo chang shi jian	121
+谁跟你一起	shei gen ni yi qi	121
+算我一个	suan wo yi ge	120
+帮我留一个	bang wo liu yi ge	121
+很高兴见到你	hen gao xing jian dao ni	121
+好久没见了	hao jiu mei jian le	121
+还记得我吗	hai ji de wo ma	121
+改天请你吃饭	gai tian qing ni chi fan	121
+我很想你	wo hen xiang ni	120
+想见你	xiang jian ni	120
+不想上班	bu xiang shang ban	120
+明天要上班吗	ming tian yao shang ban ma	121
+今天不上班	jin tian bu shang ban	121
+我还在公司	wo hai zai gong si	121
+你下班了吗	ni xia ban le ma	121
+一会儿就下班	yi hui er jiu xia ban	121
+开完会联系你	kai wan hui lian xi ni	121
+上班路上	shang ban lu shang	120
+回家的路上	hui jia de lu shang	121
+午饭吃了吗	wu fan chi le ma	121
+想吃什么菜	xiang chi shen me cai	121
+出去吃饭	chu qu chi fan	120
+吃点什么好	chi dian shen me hao	121
+要不要吃饭	yao bu yao chi fan	121
+我还没吃	wo hai mei chi	120
+我已经吃过了	wo yi jing chi guo le	121
+我吃饱了	wo chi bao le	120
+等你一起吃	deng ni yi qi chi	121
+帮我带一份	bang wo dai yi fen	121
+给我留点	gei wo liu dian	120
+帮我点一份	bang wo dian yi fen	121
+你先吃吧	ni xian chi ba	120
+我在做饭	wo zai zuo fan	120
+晚上回家吃饭	wan shang hui jia chi fan	121
+在家吃饭	zai jia chi fan	120
+订个位置	ding ge wei zhi	120
+订个包间	ding ge bao jian	120
+一共几位	yi gong ji wei	120
+四个人	si ge ren	120
+有位置吗	you wei zhi ma	120
+还有位置吗	hai you wei zhi ma	121
+先点菜吧	xian dian cai ba	120
+菜单给我看一下	cai dan gei wo kan yi xia	121
+这个怎么卖	zhe ge zen me mai	121
+多少钱一份	duo shao qian yi fen	121
+能不能便宜点	neng bu neng pian yi dian	121
+来一份	lai yi fen	120
+加一碗米饭	jia yi wan mi fan	121
+多加点饭	duo jia dian fan	120
+不要放辣	bu yao fang la	120
+不要放香菜	bu yao fang xiang cai	121
+不要蒜	bu yao suan	120
+少放点油	shao fang dian you	120
+少放辣椒	shao fang la jiao	120
+多加点辣	duo jia dian la	120
+不太能吃辣	bu tai neng chi la	121
+清淡一点	qing dan yi dian	120
+不要冰	bu yao bing	120
+微糖	wei tang	118
+拿铁咖啡	na tie ka fei	120
+兰州拉面	lan zhou la mian	120
+鸡蛋炒饭	ji dan chao fan	120
+小火锅	xiao huo guo	120
+砂锅粥	sha guo zhou	120
+川菜	chuan cai	118
+粤菜	yue cai	118
+中餐	zhong can	118
+西餐	xi can	118
+取餐号	qu can hao	120
+不需要餐具	bu xu yao can ju	121
+需要发票	xu yao fa piao	120
+我要买单	wo yao mai dan	120
+一人一半	yi ren yi ban	120
+已经付款了	yi jing fu kuan le	121
+我付过了	wo fu guo le	120
+我转给你	wo zhuan gei ni	120
+收款码发我	shou kuan ma fa wo	121
+在线支付	zai xian zhi fu	120
+订单金额	ding dan jin e	120
+支付记录	zhi fu ji lu	120
+帮我拿一下快递	bang wo na yi xia kuai di	121
+帮我取一下快递	bang wo qu yi xia kuai di	121
+放在门口就好	fang zai men kou jiu hao	121
+放在门卫处	fang zai men wei chu	121
+放在快递柜	fang zai kuai di gui	121
+放在架子上	fang zai jia zi shang	121
+快递到了吗	kuai di dao le ma	121
+今天能到吗	jin tian neng dao ma	121
+发货了吗	fa huo le ma	120
+已经发货了	yi jing fa huo le	121
+物流进度	wu liu jin du	120
+配送地址	pei song di zhi	120
+配送时间	pei song shi jian	120
+配送范围	pei song fan wei	120
+配送费	pei song fei	120
+修改收货地址	xiu gai shou huo di zhi	121
+收货人姓名	shou huo ren xing ming	121
+联系号码	lian xi hao ma	120
+门牌号	men pai hao	120
+楼栋号	lou dong hao	120
+门禁密码	men jin mi ma	120
+快递包裹	kuai di bao guo	120
+拆快递	chai kuai di	120
+快递柜取件码	kuai di gui qu jian ma	121
+取件时间	qu jian shi jian	120
+退货运费	tui huo yun fei	120
+退款进度	tui kuan jin du	120
+退款到账	tui kuan dao zhang	120
+已经退款	yi jing tui kuan	120
+我没收到货	wo mei shou dao huo	121
+商品链接	shang pin lian jie	120
+规格型号	gui ge xing hao	120
+商品规格	shang pin gui ge	120
+包装破损	bao zhuang po sun	120
+商品有问题	shang pin you wen ti	121
+能换货吗	neng huan huo ma	120
+有现货吗	you xian huo ma	120
+什么时候补货	shen me shi hou bu huo	121
+价格是多少	jia ge shi duo shao	121
+可以优惠吗	ke yi you hui ma	121
+历史订单	li shi ding dan	120
+联系卖家	lian xi mai jia	120
+联系商家	lian xi shang jia	120
+联系快递员	lian xi kuai di yuan	121
+转人工客服	zhuan ren gong ke fu	121
+人工服务	ren gong fu wu	120
+客服电话	ke fu dian hua	120
+如何使用	ru he shi yong	120
+保修期	bao xiu qi	120
+维修服务	wei xiu fu wu	120
+我在路上了	wo zai lu shang le	121
+大约几点到	da yue ji dian dao	121
+我这边堵车	wo zhe bian du che	121
+可能会晚一点	ke neng hui wan yi dian	121
+稍微晚一点	shao wei wan yi dian	121
+预计到达时间	yu ji dao da shi jian	121
+提前十分钟	ti qian shi fen zhong	121
+提前半小时	ti qian ban xiao shi	121
+提前一天	ti qian yi tian	120
+提前出发	ti qian chu fa	120
+几点集合	ji dian ji he	120
+集合地点	ji he di dian	120
+从哪个门进	cong na ge men jin	121
+哪个出口	na ge chu kou	120
+从哪个出口出来	cong na ge chu kou chu lai	121
+在哪儿上车	zai na er shang che	121
+在路口等你	zai lu kou deng ni	121
+在车站等你	zai che zhan deng ni	121
+我在地铁站	wo zai di tie zhan	121
+到地铁站了	dao di tie zhan le	121
+我在公交站	wo zai gong jiao zhan	121
+我上车了	wo shang che le	120
+我下车了	wo xia che le	120
+我坐地铁	wo zuo di tie	120
+坐公交车	zuo gong jiao che	120
+地铁换乘	di tie huan cheng	120
+地铁沿线	di tie yan xian	120
+坐几号线	zuo ji hao xian	120
+往哪个方向	wang na ge fang xiang	121
+下一站下车	xia yi zhan xia che	121
+我坐过站了	wo zuo guo zhan le	121
+坐反了	zuo fan le	120
+路线规划	lu xian gui hua	120
+导航地址	dao hang di zhi	120
+实时位置	shi shi wei zhi	120
+实时定位	shi shi ding wei	120
+发送位置	fa song wei zhi	120
+发我定位	fa wo ding wei	120
+地图导航	di tu dao hang	120
+公交路线	gong jiao lu xian	120
+公交线路	gong jiao xian lu	120
+你打车了吗	ni da che le ma	121
+我打车过去	wo da che guo qu	121
+师傅你好	shi fu ni hao	120
+师傅到了吗	shi fu dao le ma	121
+麻烦等一下	ma fan deng yi xia	121
+麻烦靠边停一下	ma fan kao bian ting yi xia	121
+前面路口	qian mian lu kou	120
+过了红绿灯	guo le hong lv deng	121
+停车场出口	ting che chang chu kou	121
+免费停车	mian fei ting che	120
+高速出口	gao su chu kou	120
+高速服务区	gao su fu wu qu	121
+人行横道	ren xing heng dao	120
+往左拐	wang zuo guai	120
+往右拐	wang you guai	120
+一直往前走	yi zhi wang qian zou	121
+对面路口	dui mian lu kou	120
+走错路了	zou cuo lu le	120
+我迷路了	wo mi lu le	120
+安全到家	an quan dao jia	120
+小心开车	xiao xin kai che	120
+开慢一点	kai man yi dian	120
+开车不方便	kai che bu fang bian	121
+到了再联系	dao le zai lian xi	121
+订车票	ding che piao	120
+候车厅	hou che ting	120
+站台号	zhan tai hao	120
+上车地点	shang che di dian	120
+下车地点	xia che di dian	120
+取票	qu piao	118
+购票	gou piao	118
+候补车票	hou bu che piao	120
+列车晚点	lie che wan dian	120
+靠过道	kao guo dao	120
+车厢号	che xiang hao	120
+返程	fan cheng	118
+车程	che cheng	118
+行程	xing cheng	118
+特价机票	te jia ji piao	120
+行李架	xing li jia	120
+安检口	an jian kou	120
+值机	zhi ji	118
+起飞时间	qi fei shi jian	120
+落地时间	luo di shi jian	120
+准备登机	zhun bei deng ji	120
+飞机落地	fei ji luo di	120
+刚下飞机	gang xia fei ji	120
+到酒店了	dao jiu dian le	120
+预订房间	yu ding fang jian	120
+无烟房	wu yan fang	120
+前台电话	qian tai dian hua	120
+免费早餐	mian fei zao can	120
+景区门票	jing qu men piao	120
+打卡地点	da ka di dian	120
+文化馆	wen hua guan	120
+音乐节	yin yue jie	120
+预约时间	yu yue shi jian	120
+开放时间	kai fang shi jian	120
+公休日	gong xiu ri	120
+周六周日	zhou liu zhou ri	120
+这个周末有空吗	zhe ge zhou mo you kong ma	121
+周末去哪儿	zhou mo qu na er	121
+周末有什么安排	zhou mo you shen me an pai	121
+周末约吗	zhou mo yue ma	120
+明天有什么安排	ming tian you shen me an pai	121
+有空一起出去玩	you kong yi qi chu qu wan	121
+带孩子出去玩	dai hai zi chu qu wan	121
+去看电影吧	qu kan dian ying ba	121
+逛街	guang jie	118
+散散步	san san bu	120
+下午几点	xia wu ji dian	120
+早上几点	zao shang ji dian	120
+明天上午见	ming tian shang wu jian	121
+约好了	yue hao le	120
+我们几点见	wo men ji dian jian	121
+按原计划	an yuan ji hua	120
+临时改时间	lin shi gai shi jian	121
+改天再去	gai tian zai qu	120
+下次一起去	xia ci yi qi qu	121
+北京朝阳站	bei jing chao yang zhan	121
+汉口站	han kou zhan	120
+苏州站	su zhou zhan	120
+青岛北站	qing dao bei zhan	120
+南昌西站	nan chang xi zhan	120
+厦门北站	xia men bei zhan	120
+天津西站	tian jin xi zhan	120
+济南西站	ji nan xi zhan	120
+昆明南站	kun ming nan zhan	120
+长春站	chang chun zhan	120
+哈尔滨西站	ha er bin xi zhan	121
+珠江新城	zhu jiang xin cheng	120
+迪士尼乐园	di shi ni le yuan	121
+交通大学	jiao tong da xue	120
+中心医院	zhong xin yi yuan	120
+附近的朋友	fu jin de peng you	121
+附近有什么好吃的	fu jin you shen me hao chi de	121
+回家路上	hui jia lu shang	120
+到家以后	dao jia yi hou	120
+合同到期	he tong dao qi	120
+续租	xu zu	118
+房屋出租	fang wu chu zu	120
+房屋租赁	fang wu zu lin	120
+小区物业	xiao qu wu ye	120
+物业通知	wu ye tong zhi	120
+业主群	ye zhu qun	120
+电梯坏了	dian ti huai le	120
+维修师傅	wei xiu shi fu	120
+上门维修	shang men wei xiu	120
+停水了	ting shui le	120
+停电了	ting dian le	120
+断电	duan dian	118
+来电了	lai dian le	120
+空气净化器	kong qi jing hua qi	121
+冰箱里	bing xiang li	120
+打开空调	da kai kong tiao	120
+关一下灯	guan yi xia deng	120
+帮我关门	bang wo guan men	120
+帮我开门	bang wo kai men	120
+买点菜	mai dian cai	120
+去超市	qu chao shi	120
+去菜市场	qu cai shi chang	120
+厨房用品	chu fang yong pin	120
+洗手液	xi shou ye	120
+购物车里	gou wu che li	120
+医院挂号	yi yuan gua hao	120
+口腔科	kou qiang ke	120
+儿科	er ke	118
+内科	nei ke	118
+外科	wai ke	118
+眼科	yan ke	118
+耳鼻喉科	er bi hou ke	120
+皮肤科	pi fu ke	120
+做检查	zuo jian cha	120
+今天不舒服	jin tian bu shu fu	121
+去医院了	qu yi yuan le	120
+昨天没睡好	zuo tian mei shui hao	121
+请个病假	qing ge bing jia	120
+身体情况	shen ti qing kuang	120
+紧急联系人	jin ji lian xi ren	121
+办理手续	ban li shou xu	120
+需要什么材料	xu yao shen me cai liao	121
+工作证明	gong zuo zheng ming	120
+办理进度	ban li jin du	120
+预约成功	yu yue cheng gong	120
+稍等我一下	shao deng wo yi xia	121
+这边在开会	zhe bian zai kai hui	121
+会议结束了	hui yi jie shu le	121
+会议室在哪	hui yi shi zai na	121
+参会人员	can hui ren yuan	120
+参会链接	can hui lian jie	120
+会议邀请	hui yi yao qing	120
+开个短会	kai ge duan hui	120
+全体成员	quan ti cheng yuan	120
+大家上午好	da jia shang wu hao	121
+大家下午好	da jia xia wu hao	121
+今天的会议	jin tian de hui yi	121
+明天的会议	ming tian de hui yi	121
+提前到场	ti qian dao chang	120
+提前准备	ti qian zhun bei	120
+大家注意一下	da jia zhu yi yi xia	121
+大家看一下	da jia kan yi xia	121
+请大家确认	qing da jia que ren	121
+请查收附件	qing cha shou fu jian	121
+附件已发送	fu jian yi fa song	121
+附件里	fu jian li	120
+附件内容	fu jian nei rong	120
+资料已收到	zi liao yi shou dao	121
+文件已收到	wen jian yi shou dao	121
+邮件发给你	you jian fa gei ni	121
+发到我邮箱	fa dao wo you xiang	121
+电子邮件地址	dian zi you jian di zhi	121
+公司邮箱	gong si you xiang	120
+工作邮箱	gong zuo you xiang	120
+看完回复我	kan wan hui fu wo	121
+麻烦帮忙看一下	ma fan bang mang kan yi xia	121
+再发我一份	zai fa wo yi fen	121
+发我一份	fa wo yi fen	120
+发一份给我	fa yi fen gei wo	121
+可以发给我吗	ke yi fa gei wo ma	121
+发到群里	fa dao qun li	120
+同步给大家	tong bu gei da jia	121
+共享文档	gong xiang wen dang	120
+在线表格	zai xian biao ge	120
+表格内容	biao ge nei rong	120
+填写表格	tian xie biao ge	120
+填写信息	tian xie xin xi	120
+填写完整	tian xie wan zheng	120
+信息登记	xin xi deng ji	120
+登记表	deng ji biao	120
+统计一下	tong ji yi xia	120
+数据统计	shu ju tong ji	120
+数据信息	shu ju xin xi	120
+参考资料	can kao zi liao	120
+资料整理	zi liao zheng li	120
+整理一下	zheng li yi xia	120
+做个记录	zuo ge ji lu	120
+最终版本	zui zhong ban ben	120
+打包发送	da bao fa song	120
+上传附件	shang chuan fu jian	120
+下载附件	xia zai fu jian	120
+图片大小	tu pian da xiao	120
+压缩图片	ya suo tu pian	120
+转成图片	zhuan cheng tu pian	120
+保存文件	bao cun wen jian	120
+存到本地	cun dao ben di	120
+打开文件	da kai wen jian	120
+编辑文档	bian ji wen dang	120
+文档内容	wen dang nei rong	120
+修改意见	xiu gai yi jian	120
+调整一下	tiao zheng yi xia	120
+确认一下时间	que ren yi xia shi jian	121
+已经修改	yi jing xiu gai	120
+已修改	yi xiu gai	120
+已处理	yi chu li	120
+给个反馈	gei ge fan kui	120
+咨询一下	zi xun yi xia	120
+有个问题	you ge wen ti	120
+想请教一下	xiang qing jiao yi xia	121
+有点问题	you dian wen ti	120
+出了点问题	chu le dian wen ti	121
+没有其他问题	mei you qi ta wen ti	121
+具体要求	ju ti yao qiu	120
+需求确认	xu qiu que ren	120
+产品需求	chan pin xu qiu	120
+项目资料	xiang mu zi liao	120
+本周工作	ben zhou gong zuo	120
+下周计划	xia zhou ji hua	120
+每周总结	mei zhou zong jie	120
+个人总结	ge ren zong jie	120
+待处理	dai chu li	120
+优先级	you xian ji	120
+高优先级	gao you xian ji	120
+最晚时间	zui wan shi jian	120
+今天之内	jin tian zhi nei	120
+今天下班前	jin tian xia ban qian	121
+明天之前	ming tian zhi qian	120
+本周之内	ben zhou zhi nei	120
+抓紧时间	zhua jin shi jian	120
+确认后回复	que ren hou hui fu	121
+预计完成时间	yu ji wan cheng shi jian	121
+任务分配	ren wu fen pei	120
+任务列表	ren wu lie biao	120
+未完成	wei wan cheng	120
+已提交	yi ti jiao	120
+申请流程	shen qing liu cheng	120
+审核不通过	shen he bu tong guo	121
+相关负责人	xiang guan fu ze ren	121
+联系人姓名	lian xi ren xing ming	121
+内部通知	nei bu tong zhi	120
+有需要随时联系	you xu yao sui shi lian xi	121
+敬请谅解	jing qing liang jie	120
+敬请期待	jing qing qi dai	120
+打卡记录	da ka ji lu	120
+考勤异常	kao qin yi chang	120
+午休时间	wu xiu shi jian	120
+值班表	zhi ban biao	120
+排班表	pai ban biao	120
+今天值班	jin tian zhi ban	120
+今天加班	jin tian jia ban	120
+晚上加班	wan shang jia ban	120
+我要请假	wo yao qing jia	120
+请半天假	qing ban tian jia	120
+放假时间	fang jia shi jian	120
+假期安排	jia qi an pai	120
+灵活就业	ling huo jiu ye	120
+面试通知	mian shi tong zhi	120
+简历投递	jian li tou di	120
+报销单	bao xiao dan	120
+费用报销	fei yong bao xiao	120
+报销流程	bao xiao liu cheng	120
+付款时间	fu kuan shi jian	120
+账户名称	zhang hu ming cheng	120
+电子合同	dian zi he tong	120
+合同金额	he tong jin e	120
+电子签名	dian zi qian ming	120
+打印一份	da yin yi fen	120
+复印机	fu yin ji	120
+扫描仪	sao miao yi	120
+办公室里	ban gong shi li	120
+去接孩子	qu jie hai zi	120
+今天放学	jin tian fang xue	120
+下课时间	xia ke shi jian	120
+教学计划	jiao xue ji hua	120
+今天的作业	jin tian de zuo ye	121
+作业写完了	zuo ye xie wan le	121
+作业提交	zuo ye ti jiao	120
+学习进度	xue xi jin du	120
+复习一下	fu xi yi xia	120
+分数线	fen shu xian	120
+考试报名	kao shi bao ming	120
+开学时间	kai xue shi jian	120
+寒假作业	han jia zuo ye	120
+暑假作业	shu jia zuo ye	120
+听写	ting xie	118
+数学题	shu xue ti	120
+课外阅读	ke wai yue du	120
+图书馆里	tu shu guan li	120
+电子书	dian zi shu	120
+参考答案	can kao da an	120
+解题思路	jie ti si lu	120
+我没看懂	wo mei kan dong	120
+你教教我	ni jiao jiao wo	120
+怎么写	zen me xie	120
+这个字怎么读	zhe ge zi zen me du	121
+简隐词库	jian yin ci ku	120
+简隐键盘	jian yin jian pan	120
+拼写纠错	pin xie jiu cuo	120
+拼音纠错	pin yin jiu cuo	120
+英文纠错	ying wen jiu cuo	120
+智能纠错	zhi neng jiu cuo	120
+自动纠错	zi dong jiu cuo	120
+打错了	da cuo le	120
+刚才打错了	gang cai da cuo le	121
+漏字	lou zi	118
+连打	lian da	118
+候选列表	hou xuan lie biao	120
+备选词	bei xuan ci	120
+选字	xuan zi	118
+词语联想	ci yu lian xiang	120
+自定义短语	zi ding yi duan yu	121
+英文输入法	ying wen shu ru fa	121
+简繁转换	jian fan zhuan huan	120
+拼音全键	pin yin quan jian	120
+拼音全键盘	pin yin quan jian pan	121
+拼音九键	pin yin jiu jian	120
+五笔编码	wu bi bian ma	120
+拼写错误	pin xie cuo wu	120
+字母模式	zi mu mo shi	120
+主题颜色	zhu ti yan se	120
+按键触感	an jian chu gan	120
+长按按键	chang an an jian	120
+点击输入	dian ji shu ru	120
+滑动选择	hua dong xuan ze	120
+左右滑动	zuo you hua dong	120
+光标位置	guang biao wei zhi	120
+清空剪贴板	qing kong jian tie ban	121
+快捷设置	kuai jie she zhi	120
+输入偏好	shu ru pian hao	120
+关于我们	guan yu wo men	120
+卸载应用	xie zai ying yong	120
+正在下载	zheng zai xia zai	120
+本地输入	ben di shu ru	120
+数据隐私	shu ju yin si	120
+本机存储	ben ji cun chu	120
+数据恢复	shu ju hui fu	120
+清除数据	qing chu shu ju	120
+手机设置	shou ji she zhi	120
+系统通知	xi tong tong zhi	120
+推送通知	tui song tong zhi	120
+桌面图标	zhuo mian tu biao	120
+自动亮度	zi dong liang du	120
+屏幕分辨率	ping mu fen bian lv	121
+截个图	jie ge tu	120
+发个截图	fa ge jie tu	120
+截图给我	jie tu gei wo	120
+分享屏幕	fen xiang ping mu	120
+电池电量	dian chi dian liang	120
+电池健康	dian chi jian kang	120
+网络不稳定	wang luo bu wen ding	121
+手机信号	shou ji xin hao	120
+电话卡	dian hua ka	120
+双卡双待	shuang ka shuang dai	120
+刷新一下	shua xin yi xia	120
+打不开了	da bu kai le	120
+打不开链接	da bu kai lian jie	121
+运行内存	yun xing nei cun	120
+手机内存	shou ji nei cun	120
+默认应用	mo ren ying yong	120
+搜索记录	sou suo ji lu	120
+系统文件	xi tong wen jian	120
+相册里	xiang ce li	120
+视频发给我	shi pin fa gei wo	121
+发原图	fa yuan tu	120
+图片加载失败	tu pian jia zai shi bai	121
+原图	yuan tu	118
+消息发送失败	xiao xi fa song shi bai	121
+未读消息	wei du xiao xi	120
+支付宝账号	zhi fu bao zhang hao	121
+收款二维码	shou kuan er wei ma	121
+二维码发给我	er wei ma fa gei wo	121
+验证码收不到	yan zheng ma shou bu dao	121
+手机号登录	shou ji hao deng lu	121
+账号异常	zhang hao yi chang	120
+绑定手机号	bang ding shou ji hao	121
+更换手机号	geng huan shou ji hao	121
+注销账号	zhu xiao zhang hao	120
+开源代码	kai yuan dai ma	120
+官方文档	guan fang wen dang	120
+生产环境	sheng chan huan jing	120
+代码审核	dai ma shen he	120
+代码优化	dai ma you hua	120
+代码重构	dai ma chong gou	120
+重复代码	chong fu dai ma	120
+业务逻辑	ye wu luo ji	120
+实现功能	shi xian gong neng	120
+功能需求	gong neng xu qiu	120
+性能测试	xing neng ce shi	120
+测试数据	ce shi shu ju	120
+测试报告	ce shi bao gao	120
+回归测试	hui gui ce shi	120
+实际测试	shi ji ce shi	120
+实体机	shi ti ji	120
+真机测试	zhen ji ce shi	120
+快速输入	kuai su shu ru	120
+输入延迟	shu ru yan chi	120
+性能优化	xing neng you hua	120
+屏幕适配	ping mu shi pei	120
+兼容模式	jian rong mo shi	120
+多线程	duo xian cheng	120
+交叉编译	jiao cha bian yi	120
+构建失败	gou jian shi bai	120
+构建成功	gou jian cheng gong	120
+部署成功	bu shu cheng gong	120
+发布成功	fa bu cheng gong	120
+环境变量	huan jing bian liang	120
+项目目录	xiang mu mu lu	120
+根目录	gen mu lu	120
+工作目录	gong zuo mu lu	120
+命令行	ming ling hang	120
+命令行工具	ming ling hang gong ju	121
+日志文件	ri zhi wen jian	120
+错误日志	cuo wu ri zhi	120
+报错信息	bao cuo xin xi	120
+错误提示	cuo wu ti shi	120
+详细日志	xiang xi ri zhi	120
+修复错误	xiu fu cuo wu	120
+已修复	yi xiu fu	120
+复现问题	fu xian wen ti	120
+重现问题	chong xian wen ti	120
+无法复现	wu fa fu xian	120
+问题原因	wen ti yuan yin	120
+程序崩溃	cheng xu beng kui	120
+运行异常	yun xing yi chang	120
+异常处理	yi chang chu li	120
+前端开发	qian duan kai fa	120
+后端开发	hou duan kai fa	120
+数据库连接	shu ju ku lian jie	121
+数据库查询	shu ju ku cha xun	121
+数据格式	shu ju ge shi	120
+接口文档	jie kou wen dang	120
+接口地址	jie kou di zhi	120
+请求参数	qing qiu can shu	120
+返回结果	fan hui jie guo	120
+返回值	fan hui zhi	120
+请求失败	qing qiu shi bai	120
+服务器地址	fu wu qi di zhi	121
+端口号	duan kou hao	120
+域名解析	yu ming jie xi	120
+本地测试	ben di ce shi	120
+文本文件	wen ben wen jian	120
+字符编码	zi fu bian ma	120
+文件编码	wen jian bian ma	120
+文件后缀	wen jian hou zhui	120
+文件列表	wen jian lie biao	120
+文件上传	wen jian shang chuan	120
+文件下载	wen jian xia zai	120
+导入数据	dao ru shu ju	120
+数据迁移	shu ju qian yi	120
+合并分支	he bing fen zhi	120
+远程仓库	yuan cheng cang ku	120
+本地仓库	ben di cang ku	120
+切换分支	qie huan fen zhi	120
+拉取代码	la qu dai ma	120
+版本控制	ban ben kong zhi	120
+分支管理	fen zhi guan li	120
+默认分支	mo ren fen zhi	120
+新增功能	xin zeng gong neng	120
+继续优化	ji xu you hua	120
+继续开发	ji xu kai fa	120
+重新编译	chong xin bian yi	120
+重新打包	chong xin da bao	120
+重新部署	chong xin bu shu	120
+反馈问题	fan kui wen ti	120
+我晚点到	wo wan dian dao	120
+可能晚到几分钟	ke neng wan dao ji fen zhong	121
+我先过去等你	wo xian guo qu deng ni	121
+到了给我发消息	dao le gei wo fa xiao xi	121
+到家给我发消息	dao jia gei wo fa xiao xi	121
+到家跟我说一下	dao jia gen wo shuo yi xia	121
+快到的时候告诉我	kuai dao de shi hou gao su wo	121
+到了给我打个电话	dao le gei wo da ge dian hua	121
+我在路口等你	wo zai lu kou deng ni	121
+上车了跟我说	shang che le gen wo shuo	121
+下车了告诉我	xia che le gao su wo	121
+一会儿我去接你	yi hui er wo qu jie ni	121
+下班顺路带一下	xia ban shun lu dai yi xia	121
+下班顺路买菜	xia ban shun lu mai cai	121
+记得带上钥匙	ji de dai shang yao shi	121
+出门记得关灯	chu men ji de guan deng	121
+别忘了关门	bie wang le guan men	121
+我去开门	wo qu kai men	120
+我在小区门口	wo zai xiao qu men kou	121
+你在哪个位置	ni zai na ge wei zhi	121
+发一下具体位置	fa yi xia ju ti wei zhi	121
+我看一下地图	wo kan yi xia di tu	121
+一会儿到楼下	yi hui er dao lou xia	121
+很快就到了	hen kuai jiu dao le	121
+天气不太好	tian qi bu tai hao	121
+路上注意安全啊	lu shang zhu yi an quan a	121
+今晚回家吃饭吗	jin wan hui jia chi fan ma	121
+我到家再说	wo dao jia zai shuo	121
+等我到家	deng wo dao jia	120
+晚点再打给你	wan dian zai da gei ni	121
+等会儿我给你回电话	deng hui er wo gei ni hui dian hua	121
+等你忙完再说	deng ni mang wan zai shuo	121
+工作忙不忙	gong zuo mang bu mang	121
+最近工作怎么样	zui jin gong zuo zen me yang	121
+周末有什么计划	zhou mo you shen me ji hua	121
+看你什么时候有空	kan ni shen me shi hou you kong	121
+明天有时间吗	ming tian you shi jian ma	121
+有时间给我发消息	you shi jian gei wo fa xiao xi	121
+下次有机会再约	xia ci you ji hui zai yue	121
+约好时间告诉我	yue hao shi jian gao su wo	121
+大家一起去	da jia yi qi qu	121
+你想去哪儿	ni xiang qu na er	121
+晚上一起吃个饭	wan shang yi qi chi ge fan	121
+我请你吃饭吧	wo qing ni chi fan ba	121
+不用给我转钱	bu yong gei wo zhuan qian	121
+先不用管我	xian bu yong guan wo	121
+一会儿发给你	yi hui er fa gei ni	121
+发完告诉我	fa wan gao su wo	121
+方便的时候回一下	fang bian de shi hou hui yi xia	121
+你看这样行吗	ni kan zhe yang xing ma	121
+你看着办吧	ni kan zhe ban ba	121
+我先处理一下	wo xian chu li yi xia	121
+我已经弄好了	wo yi jing nong hao le	121
+我先忙一会儿	wo xian mang yi hui er	121
+我刚接到电话	wo gang jie dao dian hua	121
+还有什么需要帮忙的	hai you shen me xu yao bang mang de	121
+哪天都行	na tian dou xing	120
+你几点下班	ni ji dian xia ban	121
+我等你下班	wo deng ni xia ban	121
+最近有点忙	zui jin you dian mang	121
+刚刚才看到	gang gang cai kan dao	121
+我这边没收到	wo zhe bian mei shou dao	121
+再给我发一下	zai gei wo fa yi xia	121
+发我个链接	fa wo ge lian jie	121
+你把链接发我	ni ba lian jie fa wo	121
+我晚点看一下	wo wan dian kan yi xia	121
+等我一下马上好	deng wo yi xia ma shang hao	121
+能帮我个忙吗	neng bang wo ge mang ma	121
+下次再请你吃饭	xia ci zai qing ni chi fan	121
+这次我来	zhe ci wo lai	120
+你不用担心	ni bu yong dan xin	121
+我自己可以	wo zi ji ke yi	121
+我自己来吧	wo zi ji lai ba	121
+没有别的意思	mei you bie de yi si	121
+我不是故意的	wo bu shi gu yi de	121
+别放在心上	bie fang zai xin shang	121
+我跟你开玩笑的	wo gen ni kai wan xiao de	121
+真没想到	zhen mei xiang dao	120
+竟然还有这种事	jing ran hai you zhe zhong shi	121
+没想到会这样	mei xiang dao hui zhe yang	121
+原来是这样啊	yuan lai shi zhe yang a	121
+原来是这个意思	yuan lai shi zhe ge yi si	121
+我还以为呢	wo hai yi wei ne	121
+这个我知道	zhe ge wo zhi dao	121
+我不知道怎么说	wo bu zhi dao zen me shuo	121
+等我想想	deng wo xiang xiang	120
+我有点不明白	wo you dian bu ming bai	121
+让我再想想	rang wo zai xiang xiang	121
+是这个意思吗	shi zhe ge yi si ma	121
+你说的是哪个	ni shuo de shi na ge	121
+那我们明天见	na wo men ming tian jian	121
+我们下次再聊	wo men xia ci zai liao	121
+今天辛苦了	jin tian xin ku le	121
+辛苦你们了	xin ku ni men le	121
+谢谢你帮忙	xie xie ni bang mang	121
+多谢提醒	duo xie ti xing	120
+记得提醒我一下	ji de ti xing wo yi xia	121
+记得早点睡	ji de zao dian shui	121
+明天几点起床	ming tian ji dian qi chuang	121
+我先去睡了	wo xian qu shui le	121
+晚安早点休息	wan an zao dian xiu xi	121
+今天过得怎么样	jin tian guo de zen me yang	121
+最近过得好吗	zui jin guo de hao ma	121
+注意劳逸结合	zhu yi lao yi jie he	121
+不加辣	bu jia la	120
+麻烦少放点辣	ma fan shao fang dian la	121
+不要一次性餐具	bu yao yi ci xing can ju	121
+到了放门口	dao le fang men kou	121
+到了敲门	dao le qiao men	120
+不要打电话	bu yao da dian hua	121
+不要放快递柜	bu yao fang kuai di gui	121
+放门口拍张照片	fang men kou pai zhang zhao pian	121
+放在门口谢谢	fang zai men kou xie xie	121
+放在前台就好	fang zai qian tai jiu hao	121
+放在门口不用敲门	fang zai men kou bu yong qiao men	121
+买一送一	mai yi song yi	120
+满减优惠	man jian you hui	120
+优惠券码	you hui quan ma	120
+商品评价	shang pin ping jia	120
+评价一下	ping jia yi xia	120
+购物体验	gou wu ti yan	120
+下单成功	xia dan cheng gong	120
+待付款	dai fu kuan	120
+已收货	yi shou huo	120
+待评价	dai ping jia	120
+已取消	yi qu xiao	120
+已完成订单	yi wan cheng ding dan	121
+商品清单	shang pin qing dan	120
+物流状态	wu liu zhuang tai	120
+退差价	tui cha jia	120
+运费到付	yun fei dao fu	120
+换货申请	huan huo shen qing	120
+自助退款	zi zhu tui kuan	120
+退款申请	tui kuan shen qing	120
+退款金额	tui kuan jin e	120
+实际付款	shi ji fu kuan	120
+手机银行	shou ji yin hang	120
+网上银行	wang shang yin hang	120
+账单日	zhang dan ri	120
+交易明细	jiao yi ming xi	120
+收支明细	shou zhi ming xi	120
+生活缴费	sheng huo jiao fei	120
+充值记录	chong zhi ji lu	120
+代收点	dai shou dian	120
+取件通知	qu jian tong zhi	120
+取货码	qu huo ma	120
+快递面单	kuai di mian dan	120
+包裹签收	bao guo qian shou	120
+新增地址	xin zeng di zhi	120
+默认地址	mo ren di zhi	120
+选择地址	xuan ze di zhi	120
+保存地址	bao cun di zhi	120
+订单备注	ding dan bei zhu	120
+备注信息	bei zhu xin xi	120
+商品图片	shang pin tu pian	120
+尺寸大小	chi cun da xiao	120
+产品型号	chan pin xing hao	120
+库存数量	ku cun shu liang	120
+使用期限	shi yong qi xian	120
+过期时间	guo qi shi jian	120
+剩余时间	sheng yu shi jian	120
+拍摄时间	pai she shi jian	120
+拍摄地点	pai she di dian	120
+现场照片	xian chang zhao pian	120
+原始图片	yuan shi tu pian	120
+图片保存	tu pian bao cun	120
+下载图片	xia zai tu pian	120
+添加到收藏	tian jia dao shou cang	121
+转发消息	zhuan fa xiao xi	120
+引用回复	yin yong hui fu	120
+群聊消息	qun liao xiao xi	120
+置顶聊天	zhi ding liao tian	120
+紧急通知	jin ji tong zhi	120
+清空聊天记录	qing kong liao tian ji lu	121
+通讯录好友	tong xun lu hao you	121
+验证消息	yan zheng xiao xi	120
+个人名片	ge ren ming pian	120
+电子名片	dian zi ming pian	120
+复制地址	fu zhi di zhi	120
+手机验证码	shou ji yan zheng ma	121
+登录设备	deng lu she bei	120
+登录记录	deng lu ji lu	120
+用户中心	yong hu zhong xin	120
+账户设置	zhang hu she zhi	120
+首次登录	shou ci deng lu	120
+手机注册	shou ji zhu ce	120
+邮箱注册	you xiang zhu ce	120
+登录页面	deng lu ye mian	120
+手机客户端	shou ji ke hu duan	121
+自动登录	zi dong deng lu	120
+二次验证	er ci yan zheng	120
+验证成功	yan zheng cheng gong	120
+请稍后重试	qing shao hou chong shi	121
+请检查网络	qing jian cha wang luo	121
+网络连接失败	wang luo lian jie shi bai	121
+服务器繁忙	fu wu qi fan mang	121
+页面加载失败	ye mian jia zai shi bai	121
+系统维护	xi tong wei hu	120
+暂时无法使用	zan shi wu fa shi yong	121
+暂无数据	zan wu shu ju	120
+暂无消息	zan wu xiao xi	120
+暂无记录	zan wu ji lu	120
+参数错误	can shu cuo wu	120
+没有权限	mei you quan xian	120
+授权管理	shou quan guan li	120
+请输入验证码	qing shu ru yan zheng ma	121
+安全验证	an quan yan zheng	120
+安全提示	an quan ti shi	120
+风险提示	feng xian ti shi	120
+隐私声明	yin si sheng ming	120
+默认选项	mo ren xuan xiang	120
+其他选项	qi ta xuan xiang	120
+取消操作	qu xiao cao zuo	120
+恢复设置	hui fu she zhi	120
+彻底删除	che di shan chu	120
+以实际为准	yi shi ji wei zhun	121
+实时更新	shi shi geng xin	120
+操作说明	cao zuo shuo ming	120
+常见问题解决方法	chang jian wen ti jie jue fang fa	121
+详细步骤	xiang xi bu zhou	120
+查看详情	cha kan xiang qing	120
+查看更多	cha kan geng duo	120
+下一步	xia yi bu	120
+上一步	shang yi bu	120
+下拉刷新	xia la shua xin	120
+更改成功	geng gai cheng gong	120
+修改成功	xiu gai cheng gong	120
+修改记录	xiu gai ji lu	120
+添加成功	tian jia cheng gong	120
+另存为	ling cun wei	120
+全屏显示	quan ping xian shi	120
+小窗模式	xiao chuang mo shi	120
+深色主题	shen se zhu ti	120
+字号大小	zi hao da xiao	120
+显示设置	xian shi she zhi	120
+默认字体	mo ren zi ti	120
+常用设置	chang yong she zhi	120
+更新提示	geng xin ti shi	120
+自动开启	zi dong kai qi	120
+手动开启	shou dong kai qi	120
+手动关闭	shou dong guan bi	120
+点击复制	dian ji fu zhi	120
+长按保存	chang an bao cun	120
+图片识别	tu pian shi bie	120
+语音转文字	yu yin zhuan wen zi	121
+文字转语音	wen zi zhuan yu yin	121
+实时翻译	shi shi fan yi	120
+文字输入	wen zi shu ru	120
+输入框里	shu ru kuang li	120
+按键间距	an jian jian ju	120
+触摸反馈	chu mo fan kui	120
+按键反馈	an jian fan kui	120
+手势操作	shou shi cao zuo	120
+键盘按键	jian pan an jian	120
+个性化设置	ge xing hua she zhi	121
+手动调整	shou dong tiao zheng	120
+文件上传成功	wen jian shang chuan cheng gong	121
+文件下载失败	wen jian xia zai shi bai	121
+附件下载	fu jian xia zai	120
+打开方式	da kai fang shi	120
+用户手册	yong hu shou ce	120
+新手教程	xin shou jiao cheng	120
+参考文档	can kao wen dang	120
+详细介绍	xiang xi jie shao	120
+更新说明	geng xin shuo ming	120
+系统要求	xi tong yao qiu	120
+硬件配置	ying jian pei zhi	120
+系统环境	xi tong huan jing	120
+安装路径	an zhuang lu jing	120
+安装目录	an zhuang mu lu	120
+安装说明	an zhuang shuo ming	120
+安装步骤	an zhuang bu zhou	120
+上传速度	shang chuan su du	120
+配置参数	pei zhi can shu	120
+平均速度	ping jun su du	120
+资源占用	zi yuan zhan yong	120
+内存占用	nei cun zhan yong	120
+存储容量	cun chu rong liang	120
+可用空间	ke yong kong jian	120
+文件损坏	wen jian sun huai	120
+访问失败	fang wen shi bai	120
+恢复备份	hui fu bei fen	120
+表格数据	biao ge shu ju	120
+数据来源	shu ju lai yuan	120
+数据处理	shu ju chu li	120
+数据管理	shu ju guan li	120
+数据更新	shu ju geng xin	120
+数据清理	shu ju qing li	120
+数据导入	shu ju dao ru	120
+数据导出	shu ju dao chu	120
+运行日志	yun xing ri zhi	120
+统计结果	tong ji jie guo	120
+搜索条件	sou suo tiao jian	120
+查询条件	cha xun tiao jian	120
+数据查询	shu ju cha xun	120
+系统管理员	xi tong guan li yuan	121
+管理员权限	guan li yuan quan xian	121
+身份认证	shen fen ren zheng	120
+版本发布	ban ben fa bu	120
+安全更新	an quan geng xin	120
+主要功能	zhu yao gong neng	120
+实用工具	shi yong gong ju	120
+输入体验	shu ru ti yan	120
+体验反馈	ti yan fan kui	120
+优化建议	you hua jian yi	120
+使用场景	shi yong chang jing	120
+基本功能	ji ben gong neng	120
+问题描述	wen ti miao shu	120
+优化性能	you hua xing neng	120
+复现步骤	fu xian bu zhou	120
+已解决	yi jie jue	120
+待解决	dai jie jue	120
+问题已解决	wen ti yi jie jue	121
+暂未解决	zan wei jie jue	120
+再次确认	zai ci que ren	120
+重新确认	chong xin que ren	120
+本月月底	ben yue yue di	120
+下个月底	xia ge yue di	120
+每周五	mei zhou wu	120
+年月日	nian yue ri	120
+上半个月	shang ban ge yue	120
+下半个月	xia ban ge yue	120
+晚上七点	wan shang qi dian	120
+半小时左右	ban xiao shi zuo you	121
+两个小时左右	liang ge xiao shi zuo you	121
+再过一会儿	zai guo yi hui er	121
+过一段时间	guo yi duan shi jian	121
+最近这几天	zui jin zhe ji tian	121
+已经很久了	yi jing hen jiu le	121
+过几天再说	guo ji tian zai shuo	121
+过两天再说	guo liang tian zai shuo	121
+键盘间距	jian pan jian ju	120
+快速连打	kuai su lian da	120
+快速打字	kuai su da zi	120
+连续输入	lian xu shu ru	120
+边缘按键	bian yuan an jian	120
+按键边缘	an jian bian yuan	120
+漏掉	lou diao	118
+输入法设置	shu ru fa she zhi	121
+输入法切换	shu ru fa qie huan	121
+常用词库	chang yong ci ku	120
+单字优先	dan zi you xian	120
+拼音简拼	pin yin jian pin	120
+简体输入	jian ti shu ru	120
+繁体输入法	fan ti shu ru fa	121
+拼音词库	pin yin ci ku	120
+词库来源	ci ku lai yuan	120
+数据泄露	shu ju xie lu	120
+非法收集	fei fa shou ji	120
+广告推送	guang gao tui song	120
+关闭广告	guan bi guang gao	120
+定向广告	ding xiang guang gao	120
+静音键盘	jing yin jian pan	120
+打字习惯	da zi xi guan	120
+触摸按键	chu mo an jian	120
+数字输入	shu zi shu ru	120
+英文单词	ying wen dan ci	120
+字母键	zi mu jian	120
+大小写切换	da xiao xie qie huan	121
+多指操作	duo zhi cao zuo	120
+双手打字	shuang shou da zi	120
+全屏键盘	quan ping jian pan	120
+九键输入	jiu jian shu ru	120
+长按选择	chang an xuan ze	120
+滑动键盘	hua dong jian pan	120
+短按	duan an	118
+输入文本	shu ru wen ben	120
+常见错别字	chang jian cuo bie zi	121
+错误纠正	cuo wu jiu zheng	120
+中文拼音	zhong wen pin yin	120
+简隐输入法设置	jian yin shu ru fa she zhi	121
+操作反馈	cao zuo fan kui	120
+卡顿感	ka dun gan	120
+输入卡顿	shu ru ka dun	120
+拼错	pin cuo	118
+写错	xie cuo	118
+打错	da cuo	118
+输错	shu cuo	118
+按错	an cuo	118
+说错	shuo cuo	118
+看错	kan cuo	118
+听错	ting cuo	118
+认错	ren cuo	118
+纠错	jiu cuo	118
+纠正	jiu zheng	118
+拼错了	pin cuo le	120
+写错了	xie cuo le	120
+输错了	shu cuo le	120
+拼写正确	pin xie zheng que	120
+拼写有误	pin xie you wu	120
+拼音打错了	pin yin da cuo le	121
+打错字	da cuo zi	120
+拼音字母表	pin yin zi mu biao	121
+正确读音	zheng que du yin	120
+一键纠错	yi jian jiu cuo	120
+输入错误	shu ru cuo wu	120
+手误	shou wu	118
+识别错误	shi bie cuo wu	120
+按错了	an cuo le	120
+我打错了	wo da cuo le	120
+不小心按错了	bu xiao xin an cuo le	121
+拼写检查	pin xie jian cha	120
+拼音拼写	pin yin pin xie	120
+拼音首字母	pin yin shou zi mu	121
+手写识别	shou xie shi bie	120
+修改错别字	xiu gai cuo bie zi	121
+拼写建议	pin xie jian yi	120

@@ -24,6 +24,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
@@ -47,7 +48,7 @@ public class MainActivity extends Activity {
     private TextView status, candidatePreview;
     private Button enableButton, pickerButton;
     private LinearLayout layoutChoice;
-    private Switch punctuation, haptic, sound, association, learning, frequency, privacyMode;
+    private Switch punctuation, haptic, sound, association, correction, learning, frequency, privacyMode;
     private boolean syncingSwitches;
     private SeekBar height, candidateSize;
     private int sidePadding;
@@ -137,13 +138,24 @@ public class MainActivity extends Activity {
         content.setFocusableInTouchMode(true);
         page.addView(content, new FrameLayout.LayoutParams(width > 640 ? ui.dp(640) : -1, -2, Gravity.CENTER_HORIZONTAL));
         String appName = getString(R.string.app_name);
-        content.addView(ui.text(appName, 25, palette.text, true));
+        LinearLayout brand = ui.row();
+        brand.setPadding(0, ui.dp(2), 0, ui.dp(6));
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.ic_jianyin);
+        brand.addView(logo, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
+        LinearLayout brandText = ui.column();
+        brandText.setPaddingRelative(ui.dp(12), 0, 0, 0);
+        brandText.addView(ui.text(appName, 22, palette.text, true));
+        brandText.addView(ui.text("离线隐私输入法 · " + getString(R.string.app_version), 12, palette.muted, false));
+        brand.addView(brandText, ui.weighted());
+        content.addView(brand);
 
         LinearLayout test = card(content);
         LinearLayout heading = ui.row();
         test.addView(heading);
         heading.addView(ui.text("试打", 17, palette.text, true), ui.weighted());
-        status = ui.text("", 13, palette.accent, true);
+        status = ui.text("", 12, palette.accent, true);
+        status.setPadding(ui.dp(8), ui.dp(3), ui.dp(8), ui.dp(3));
         heading.addView(status);
         trial = new EditText(this);
         trial.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
@@ -160,6 +172,7 @@ public class MainActivity extends Activity {
         trial.setGravity(Gravity.TOP | Gravity.START);
         trial.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
         GradientDrawable field = ui.rounded(palette.surface, 11);
+        field.setStroke(ui.dp(1), palette.special);
         trial.setBackground(field);
         trial.setOnFocusChangeListener((view, focused) ->
                 field.setStroke(ui.dp(1), focused ? palette.accent : palette.special));
@@ -198,7 +211,9 @@ public class MainActivity extends Activity {
         candidatePreview = ui.text(sample, JianYinPreferences.DEFAULT_CANDIDATE_SIZE, palette.text, false);
         candidatePreview.setGravity(Gravity.CENTER);
         candidatePreview.setMinHeight(ui.dp(52));
-        candidatePreview.setBackground(ui.rounded(palette.surface, 11));
+        GradientDrawable previewBg = ui.rounded(palette.surface, 11);
+        previewBg.setStroke(ui.dp(1), palette.special);
+        candidatePreview.setBackground(previewBg);
         keyboard.addView(candidatePreview, ui.below(8));
         keyboard.addView(ui.text(getString(R.string.candidate_size_hint, JianYinPreferences.DEFAULT_CANDIDATE_SIZE),
                 13, palette.muted, false), ui.below(8));
@@ -207,6 +222,8 @@ public class MainActivity extends Activity {
         input.addView(ui.text("输入偏好", 17, palette.text, true));
         association = toggle(input, "词语联想", "选词后推荐常用接续词",
                 checked -> JianYinPreferences.setAssociationEnabled(this, checked));
+        correction = toggle(input, "拼写纠错", "为拼音、九键和英文单词提供纠错候选，保留原文",
+                checked -> JianYinPreferences.setCorrectionEnabled(this, checked));
         punctuation = toggle(input, "中文时使用英文标点", "关闭时使用中文标点，例如 ，。！？",
                 checked -> JianYinPreferences.setEnglishPunctuation(this, checked));
         haptic = toggle(input, "按键触感", "轻触按键时振动",
@@ -222,12 +239,11 @@ public class MainActivity extends Activity {
                 checked -> Learning.RECENT.setSelected(this, checked));
         frequency = toggle(privacy, "自动调频", "仅在本机统计选词次数，常用词优先，次数相同则最近选的优先",
                 checked -> Learning.FREQUENCY.setSelected(this, checked));
+        addLink(privacy, "词库管理", "内置与扩展词库",
+                () -> startActivity(new Intent(this, DictionaryActivity.class)));
         Button clear = button("清空本机记录并开启隐私模式", false);
         clear.setOnClickListener(view -> confirmClear());
-        privacy.addView(clear, ui.below(12));
-        Button packs = button("词库管理", false);
-        packs.setOnClickListener(view -> startActivity(new Intent(this, DictionaryActivity.class)));
-        privacy.addView(packs, ui.below(12));
+        privacy.addView(clear, ui.below(10));
 
         LinearLayout other = card(content);
         other.addView(ui.text("其他设置", 17, palette.text, true));
@@ -244,16 +260,19 @@ public class MainActivity extends Activity {
     private void addLink(LinearLayout parent, String label, String detail, Runnable click) {
         LinearLayout row = ui.row();
         row.setMinimumHeight(ui.dp(48));
-        row.setBackground(ui.ripple(ui.rounded(palette.key, 10), palette));
+        row.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+        GradientDrawable bg = ui.rounded(palette.surface, 10);
+        bg.setStroke(ui.dp(1), palette.special);
+        row.setBackground(ui.ripple(bg, palette));
         row.setFocusable(true);
         row.addView(ui.text(label, 15, palette.text, true), ui.weighted());
         if (detail != null) row.addView(ui.text(detail, 14, palette.muted, false));
-        TextView arrow = ui.text("›", 22, palette.muted, false);
+        TextView arrow = ui.text("›", 20, palette.muted, false);
         arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        arrow.setPaddingRelative(ui.dp(12), 0, 0, 0);
+        arrow.setPaddingRelative(ui.dp(8), 0, 0, 0);
         row.addView(arrow);
         row.setOnClickListener(view -> click.run());
-        parent.addView(row, ui.below(6));
+        parent.addView(row, ui.below(8));
     }
 
     private void showAbout(Bundle savedState) {
@@ -287,6 +306,9 @@ public class MainActivity extends Activity {
         status.setText(selected ? getString(R.string.active_ime, getString(R.string.app_name))
                 : enabled ? "已启用，待切换" : "尚未启用");
         status.setTextColor(selected ? palette.accent : palette.muted);
+        GradientDrawable statusBg = ui.rounded(palette.surface, 8);
+        statusBg.setStroke(ui.dp(1), selected ? palette.accent : palette.special);
+        status.setBackground(statusBg);
         enableButton.setVisibility(enabled ? View.GONE : View.VISIBLE);
         pickerButton.setVisibility(enabled && !selected ? View.VISIBLE : View.GONE);
     }
@@ -304,6 +326,7 @@ public class MainActivity extends Activity {
         haptic.setChecked(JianYinPreferences.isHapticEnabled(this));
         sound.setChecked(JianYinPreferences.isSoundEnabled(this));
         association.setChecked(JianYinPreferences.isAssociationEnabled(this));
+        correction.setChecked(JianYinPreferences.isCorrectionEnabled(this));
         boolean privateModeEnabled = JianYinPreferences.isPrivacyModeEnabled(this);
         privacyMode.setChecked(privateModeEnabled);
         refreshLearning(learning, Learning.RECENT, privateModeEnabled);
@@ -402,6 +425,8 @@ public class MainActivity extends Activity {
 
     private Switch toggle(LinearLayout parent, String title, String hint, Consumer<Boolean> onChanged) {
         LinearLayout row = ui.row();
+        row.setPadding(ui.dp(4), ui.dp(6), ui.dp(4), ui.dp(6));
+        row.setBackground(ui.ripple(ui.rounded(Color.TRANSPARENT, 8), palette));
         LinearLayout labels = ui.column();
         labels.setPadding(0, 0, ui.dp(12), 0);
         labels.addView(ui.text(title, 15, palette.text, true));
@@ -422,14 +447,17 @@ public class MainActivity extends Activity {
         row.setOnClickListener(view -> {
             if (toggle.isEnabled()) toggle.toggle();
         });
-        parent.addView(row, ui.below(14));
+        parent.addView(row, ui.below(10));
         return toggle;
     }
 
     private LinearLayout card(LinearLayout content) {
         LinearLayout card = ui.column();
         card.setPadding(ui.dp(sidePadding), ui.dp(16), ui.dp(sidePadding), ui.dp(16));
-        card.setBackground(ui.rounded(palette.key, 18));
+        GradientDrawable cardBg = ui.rounded(palette.key, 16);
+        cardBg.setStroke(ui.dp(1), palette.special);
+        card.setBackground(cardBg);
+        card.setElevation(ui.dp(1));
         content.addView(card, ui.below(14));
         return card;
     }
@@ -443,9 +471,11 @@ public class MainActivity extends Activity {
         button.setGravity(Gravity.CENTER);
         button.setMinWidth(0);
         button.setMinHeight(ui.dp(48));
-        button.setPadding(ui.dp(5), ui.dp(8), ui.dp(5), ui.dp(8));
+        button.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
         button.setTextColor(primary ? palette.onAccent : palette.text);
-        button.setBackground(ui.ripple(ui.rounded(primary ? palette.accent : palette.surface, 11), palette));
+        GradientDrawable bg = ui.rounded(primary ? palette.accent : palette.surface, 11);
+        if (!primary) bg.setStroke(ui.dp(1), palette.special);
+        button.setBackground(ui.ripple(bg, palette));
         button.setStateListAnimator(null);
         return button;
     }

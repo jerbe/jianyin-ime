@@ -43,19 +43,36 @@ def check_frame(frame, size, preview_top, keyboard_top):
 def main():
     parser = argparse.ArgumentParser(description='Check candidate sizes on the Android 14 test emulator.')
     parser.add_argument('--serial', required=True)
+    parser.add_argument('--package', default=PACKAGE, help='JianYin application ID for an isolated test build')
+    parser.add_argument('--output', type=Path, default=OUTPUT)
     args = parser.parse_args()
     if not re.fullmatch(r'emulator-\d+', args.serial):
         parser.error('Use a test emulator serial')
+    if not re.fullmatch(re.escape(PACKAGE) + r'(?:\.\w+)*', args.package):
+        parser.error('Expected a JianYin application ID')
 
     def adb(*command):
         return subprocess.check_output(['adb', '-s', args.serial, *command], timeout=20)
 
     def screen():
         data = adb('exec-out', 'uiautomator', 'dump', '/dev/tty')
-        return ET.fromstring(data[:data.index(b'</hierarchy>') + len(b'</hierarchy>')])
+        root = ET.fromstring(data[:data.index(b'</hierarchy>') + len(b'</hierarchy>')])
+        if root.find('node').get('package') != args.package:
+            raise AssertionError('The test app is no longer in the foreground')
+        return root
+
+    def scroll_to(label, start, end):
+        for _ in range(4):
+            adb('shell', 'input', 'swipe', '55', str(start), '55', str(end), '320')
+            page = screen()
+            if any('键盘操作' in node.get('text', '') for node in page.iter('node')):
+                raise AssertionError('Unexpected keyboard guide in settings')
+            if page.find(f'.//node[@text="{label}"]') is not None:
+                return page
+        raise AssertionError(f'Missing settings entry: {label}')
 
     def settings():
-        data = adb('exec-out', 'run-as', PACKAGE, 'cat', 'shared_prefs/jianyin_preferences.xml')
+        data = adb('exec-out', 'run-as', args.package, 'cat', 'shared_prefs/jianyin_preferences.xml')
         return {item.get('name'): item.get('value', item.text) for item in ET.fromstring(data)}
 
     def tap(horizontal, vertical):
@@ -66,20 +83,21 @@ def main():
     height = int(initial.get('keyboard_height_dp', 0))
     page = screen()
     trial = page.find('.//node[@class="android.widget.EditText"]')
+    ime = args.package + '/' + ('' if args.package == PACKAGE else PACKAGE) + '.ime.JianYinImeService'
     if (height not in (200, 230) or not required.items() <= initial.items()
             or initial.get('privacy_mode') != 'true'
             or initial.get('keyboard_theme', 'blue') != 'blue'
             or page.find('node').get('bounds') != '[0,0][720,1520]'
-            or trial is None or trial.get('package') != PACKAGE or not trial.get('text').startswith('试试输入 WQVB')
-            or trial.get('bounds') != '[64,291][656,417]'
-            or adb('shell', 'settings', 'get', 'secure', 'default_input_method').strip()
-            != f'{PACKAGE}/.ime.JianYinImeService'.encode()):
+            or trial is None or trial.get('package') != args.package or not trial.get('text').startswith('试试输入 WQVB')
+            or page.find('.//node[@text="试打"]') is None
+            or adb('shell', 'settings', 'get', 'secure', 'default_input_method').strip() != ime.encode()):
         parser.error('Expected the 720x1520 Wubi test setup described in README.md')
-    output = OUTPUT / f'{height}dp'
+    output = args.output / f'{height}dp'
     output.mkdir(parents=True, exist_ok=True)
     keyboard_top = 1424 - height * 2
     first_row = keyboard_top + 146
-    tap(230, 335)
+    left, top, right, bottom = map(int, re.findall(r'\d+', trial.get('bounds')))
+    tap((left + right) // 2, (top + bottom) // 2)
     time.sleep(1.5)
     screen()
     adb('shell', f'input tap 112 {first_row}; input tap 41 {first_row}; input tap 358 1305; input tap 429 1305')
@@ -113,12 +131,10 @@ def main():
     tap(653, 1365)
     adb('shell', 'input', 'keyevent', 'BACK')
     time.sleep(0.6)
-    adb('shell', 'input', 'swipe', '400', '1340', '400', '160', '260')
-    bottom = screen()
-    if bottom.find('.//node[@text="清空本机记录并开启隐私模式"]') is None or any(
-            '键盘操作' in node.get('text', '') for node in bottom.iter('node')):
+    bottom = scroll_to('检查更新', 1280, 210)
+    if bottom.find('.//node[@text="清空本机记录并开启隐私模式"]') is None:
         raise AssertionError('Unexpected settings footer')
-    adb('shell', 'input', 'swipe', '400', '440', '400', '1300', '260')
+    scroll_to('试打', 210, 1280)
 
 
 if __name__ == '__main__':

@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -91,14 +92,18 @@ public final class DictionaryActivity extends Activity {
     private void renderSource() {
         buttons.forEach((item, tab) -> {
             tab.setTextColor(item == source ? colors.onAccent : colors.text);
-            tab.setBackground(ui.ripple(ui.rounded(item == source ? colors.accent : colors.key, 12), colors));
+            GradientDrawable tabBg = ui.rounded(item == source ? colors.accent : colors.key, 12);
+            if (item != source) tabBg.setStroke(ui.dp(1), colors.special);
+            tab.setBackground(ui.ripple(tabBg, colors));
         });
         labels.clear();
         sections.removeAllViews();
         for (Pack pack : Pack.values()) {
             if (pack.source != source) continue;
             LinearLayout row = ui.row();
-            row.setBackground(ui.ripple(ui.rounded(colors.key, 14), colors));
+            GradientDrawable rowBg = ui.rounded(colors.key, 14);
+            rowBg.setStroke(ui.dp(1), colors.special);
+            row.setBackground(ui.ripple(rowBg, colors));
             row.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
             LinearLayout details = ui.column();
             LinearLayout heading = ui.row();

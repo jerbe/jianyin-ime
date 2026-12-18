@@ -34,6 +34,7 @@ public final class JianYinPreferences {
     private static final String KEY_HAPTIC = "haptic";
     private static final String KEY_SOUND = "key_sound";
     private static final String KEY_ASSOCIATION = "word_association";
+    private static final String KEY_CORRECTION = "spelling_correction";
     private static final String KEY_PRIVACY_MODE = "privacy_mode";
 
     public enum Learning {
@@ -169,6 +170,14 @@ public final class JianYinPreferences {
 
     public static void setAssociationEnabled(Context context, boolean enabled) {
         preferences(context).edit().putBoolean(KEY_ASSOCIATION, enabled).apply();
+    }
+
+    public static boolean isCorrectionEnabled(Context context) {
+        return preferences(context).getBoolean(KEY_CORRECTION, true);
+    }
+
+    public static void setCorrectionEnabled(Context context, boolean enabled) {
+        preferences(context).edit().putBoolean(KEY_CORRECTION, enabled).apply();
     }
 
     public static boolean isPrivacyModeEnabled(Context context) {

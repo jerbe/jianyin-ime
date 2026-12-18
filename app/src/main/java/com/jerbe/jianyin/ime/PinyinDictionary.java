@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.Set;
 
 public final class PinyinDictionary {
+    static final int MAX_CODE_LENGTH = 64;
     private static final int LIMIT = 48;
     private static final int SINGLE_PREVIEW = 6;
     private static final int ALTERNATIVE_PREVIEW = 3;
@@ -29,6 +30,11 @@ public final class PinyinDictionary {
             result.append(ch >= 'a' && ch <= 'z' ? DIGITS.charAt(ch - 'a') : ch);
         }
         return result.toString();
+    }
+
+    static String spellingCode(String spelling, boolean nineKey) {
+        String letters = spelling.replace("'", "");
+        return nineKey ? encode(letters) : letters;
     }
 
     static final class Word {
@@ -49,6 +55,7 @@ public final class PinyinDictionary {
         final Map<String, List<Word>> prefixes = new HashMap<>();
         final Map<String, List<String>> continuations = new HashMap<>();
         final Map<String, List<String>> syllables = new HashMap<>();
+        SpellingCorrection corrections;
         int longestSyllable;
         int longest;
 
@@ -101,6 +108,7 @@ public final class PinyinDictionary {
         }
         next.associations.putAll(base.associations());
         next.syllables.values().forEach(Collections::sort);
+        next.corrections = new SpellingCorrection(next.words.keySet());
         active = next;
     }
 
@@ -278,6 +286,18 @@ public final class PinyinDictionary {
             }
         }
 
+        List<Path> corrections(List<Word> extra) {
+            List<Path> suggestions = new ArrayList<>();
+            Path start = new Path("", "", 0);
+            for (Word word : extra) {
+                String letters = digits ? encode(word.letters) : word.letters;
+                if (letters.startsWith(key)) continue;
+                int cost = SpellingCorrection.cost(key, letters);
+                if (cost > 0) start.extend(suggestions, word, 225 - word.score + cost, 0);
+            }
+            return suggestions;
+        }
+
         private boolean singleSyllable(Word word) {
             return !digits && word.pinyin.indexOf('\'') < 0 && word.text.codePointCount(0, word.text.length()) == 1;
         }
@@ -391,6 +411,27 @@ public final class PinyinDictionary {
                 paths.add(dest);
             }
         }
+
+        private void correct(String input, boolean nineKey, List<Path> complete, boolean prefixMatch) {
+            if (dictionary.corrections == null || !SpellingCorrection.eligible(input, nineKey)) return;
+            List<Path> target = prefixMatch ? new ArrayList<>() : complete;
+            int lastStart = prefixMatch ? 0 : input.length() - (nineKey ? 4 : 3);
+            for (int start = 0; start <= lastStart; start++) {
+                if (paths.get(start).isEmpty()) continue;
+                Path head = paths.get(start).get(0);
+                String tail = input.substring(start);
+                if (dictionary.words.containsKey(tail)) continue;
+                for (var match : dictionary.corrections.find(tail)) {
+                    if (prefixMatch && match.cost() > SpellingCorrection.REPEAT) continue;
+                    List<Word> words = dictionary.words.get(match.code());
+                    for (int i = 0; i < Math.min(3, words.size()); i++) {
+                        Word word = words.get(i);
+                        head.extend(target, word, 225 - word.score + match.cost() + 12 * i, 0);
+                    }
+                }
+            }
+            if (prefixMatch && !complete.isEmpty()) complete.addAll(1, target);
+        }
     }
 
     public static Result lookup(String input, boolean nineKey) {
@@ -398,11 +439,29 @@ public final class PinyinDictionary {
     }
 
     static Result merge(String input, boolean nineKey, Result base, List<Word> extra) {
+        return merge(input, nineKey, base, extra, true);
+    }
+
+    static Result merge(String input, boolean nineKey, Result base, List<Word> extra, boolean correct) {
         Code code = new Code(input, nineKey);
         Index index = active;
         Map<String, String> result = code.candidates(index, extra);
+        List<Path> suggestions = correct && result.isEmpty() && SpellingCorrection.eligible(input, nineKey)
+                ? code.corrections(extra) : List.of();
+        if (!suggestions.isEmpty()) {
+            String previous = spellingCode(base.spelling, nineKey);
+            String proposed = spellingCode(suggestions.get(0).pinyin, nineKey);
+            if (!input.equals(previous) && !index.words.containsKey(previous)
+                    && SpellingCorrection.cost(input, proposed) <= SpellingCorrection.REPEAT) {
+                result.put(suggestions.get(0).text, suggestions.get(0).pinyin);
+            }
+        }
         base.addTo(result, 1);
         code.addCompletions(result, extra, input);
+        for (Path path : suggestions) {
+            if (result.size() > ALTERNATIVE_PREVIEW) break;
+            result.putIfAbsent(path.text, path.pinyin);
+        }
         base.addTo(result, base.choices.size());
         return new Result(base.spelling, result);
     }
@@ -418,9 +477,18 @@ public final class PinyinDictionary {
     }
 
     static Result lookup(String input, boolean nineKey, Decoder decoder) {
+        return lookup(input, nineKey, decoder, true);
+    }
+
+    static boolean hasExactCode(String input) {
+        Index index = active;
+        return index.words.containsKey(input) || index.initials.containsKey(input);
+    }
+
+    static Result lookup(String input, boolean nineKey, Decoder decoder, boolean correct) {
         String typed = input == null ? "" : input.toLowerCase(Locale.ROOT).replace('ü', 'v')
                 .replace('’', '\'').replace(' ', '\'');
-        if (typed.isEmpty() || typed.length() > 64) return new Result(typed, Set.of());
+        if (typed.isEmpty() || typed.length() > MAX_CODE_LENGTH) return new Result(typed, Set.of());
         Code code = new Code(typed, nineKey);
         String raw = code.raw, key = code.key, suffix = code.suffix;
         if (raw.isEmpty()) return new Result(typed, Set.of());
@@ -438,6 +506,7 @@ public final class PinyinDictionary {
         List<List<Path>> paths = decoder.paths;
         List<Path> complete = new ArrayList<>(paths.get(key.length()));
         Map<String, String> fallback = new LinkedHashMap<>();
+        boolean prefixMatch = false;
         for (int start = Math.max(0, key.length() - index.longest + 1);
                 suffix.isEmpty() && start < key.length(); start++) {
             if (paths.get(start).isEmpty()) continue;
@@ -448,6 +517,7 @@ public final class PinyinDictionary {
             for (Word word : index.prefixes.getOrDefault(prefix, List.of())) {
                 int missing = word.letters.length() - length;
                 if (missing <= 0 || !matches(word, raw, split, start, key.length())) continue;
+                if (start == 0) prefixMatch = true;
                 int boundary = word.pinyin.lastIndexOf('\'');
                 if (boundary >= 0 && word.pinyin.length() - missing > boundary + 1) {
                     head.extend(complete, word, 225 - word.score + missing * 16 + rank * 12, missing);
@@ -460,6 +530,7 @@ public final class PinyinDictionary {
                 if (fallback.size() == LIMIT && (length < 2 || rank >= BEAM_SIZE)) break;
             }
         }
+        if (correct && choices.isEmpty()) decoder.correct(typed, nineKey, complete, prefixMatch);
         for (Path path : complete) {
             choices.putIfAbsent(path.text, path.pinyin + suffix);
             if (choices.size() == LIMIT) return new Result(typed, choices);
