@@ -1,5 +1,7 @@
 package com.jerbe.jianyin.ime;
 
+import com.jerbe.jianyin.AndroidCompat;
+
 import java.util.LinkedHashSet;
 import java.util.List;
 
@@ -94,7 +96,7 @@ final class NineKey {
     }
 
     static Rail rail(String input) {
-        if (numeric(input)) return new Rail(0, List.of(input.substring(0, 1)));
+        if (numeric(input)) return new Rail(0, AndroidCompat.list(input.substring(0, 1)));
         int locked = lockedLength(input);
         int start = 0;
         if (locked > 0) {
@@ -102,7 +104,7 @@ final class NineKey {
         }
         int end = start;
         while (end < input.length() && input.charAt(end) != '\'' && input.charAt(end) != '0') end++;
-        if (end == start) return new Rail(start, List.of("0"));
+        if (end == start) return new Rail(start, AndroidCompat.list("0"));
         String digits = PinyinDictionary.encode(input.substring(start, end));
         char first = digits.charAt(0);
         String group = letters(first - '0');

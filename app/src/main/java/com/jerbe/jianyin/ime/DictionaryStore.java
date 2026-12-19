@@ -1,5 +1,7 @@
 package com.jerbe.jianyin.ime;
 
+import com.jerbe.jianyin.AndroidCompat;
+
 import android.content.Context;
 import android.content.ContentResolver;
 import android.database.Cursor;
@@ -9,6 +11,8 @@ import android.database.sqlite.SQLiteOpenHelper;
 import android.database.sqlite.SQLiteStatement;
 import android.net.Uri;
 import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.Process;
 import android.os.SystemClock;
 import android.provider.OpenableColumns;
@@ -25,6 +29,7 @@ import java.nio.charset.CharacterCodingException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
@@ -121,7 +126,7 @@ public final class DictionaryStore {
     }, "dictionary-import"));
     private final ExecutorService reader = Executors.newSingleThreadExecutor();
     private final AtomicLong request = new AtomicLong();
-    private Map<Pack, Installed> installed = Map.of();
+    private Map<Pack, Installed> installed = AndroidCompat.map();
     private Runnable observer;
     private boolean busy;
     private CancellationSignal download;
@@ -135,16 +140,12 @@ public final class DictionaryStore {
     private DictionaryStore(Context context) {
         temp = new File(context.getCacheDir(), "pending" + RimeReader.SUFFIX);
         resolver = context.getContentResolver();
-        main = context.getMainExecutor();
+        main = new Handler(Looper.getMainLooper())::post;
         helper = new SQLiteOpenHelper(context, DATABASE, null, 2) {
-            @Override public void onConfigure(SQLiteDatabase db) {
-                if (db.getVersion() == 1) db.setCustomScalarFunction("t9digits", PinyinDictionary::encode);
-            }
-
             @Override public void onCreate(SQLiteDatabase db) {
                 db.execSQL("CREATE TABLE packs(id TEXT PRIMARY KEY, version TEXT, count INTEGER, hash TEXT, enabled INTEGER)");
                 db.execSQL("CREATE TABLE words(pack TEXT, word TEXT, code TEXT, letters TEXT, digits TEXT, initials TEXT, weight INTEGER, initial_digits TEXT)");
-                for (String field : List.of("letters", "digits", "initials")) {
+                for (String field : AndroidCompat.list("letters", "digits", "initials")) {
                     db.execSQL("CREATE INDEX by_" + field + " ON words(" + field + ",weight DESC)");
                 }
                 db.execSQL("CREATE INDEX by_pack ON words(pack)");
@@ -153,7 +154,14 @@ public final class DictionaryStore {
 
             @Override public void onUpgrade(SQLiteDatabase db, int from, int to) {
                 db.execSQL("ALTER TABLE words ADD COLUMN initial_digits TEXT");
-                db.execSQL("UPDATE words SET initial_digits=t9digits(initials) WHERE initials<>''");
+                try (Cursor rows = db.rawQuery("SELECT rowid,initials FROM words WHERE initials<>''", null);
+                     SQLiteStatement update = db.compileStatement("UPDATE words SET initial_digits=? WHERE rowid=?")) {
+                    while (rows.moveToNext()) {
+                        update.bindString(1, PinyinDictionary.encode(rows.getString(1)));
+                        update.bindLong(2, rows.getLong(0));
+                        update.executeUpdateDelete();
+                    }
+                }
                 indexInitialDigits(db);
             }
 
@@ -166,7 +174,7 @@ public final class DictionaryStore {
             busy = true;
             writer.execute(() -> {
                 try { publish(""); }
-                catch (RuntimeException error) { finish("扩展词库读取失败，已使用默认词库", Map.of()); }
+                catch (RuntimeException error) { finish("扩展词库读取失败，已使用默认词库", AndroidCompat.map()); }
             });
         }
     }
@@ -378,7 +386,7 @@ public final class DictionaryStore {
 
     void cancelSearch() { request.incrementAndGet(); }
 
-    void search(String input, boolean nineKey, boolean wubi, boolean singles, boolean correct,
+    void search(String input, boolean nineKey, boolean wubi, boolean singles, boolean correct, List<String> prefixes,
                 Consumer<List<PinyinDictionary.Word>> callback) {
         long token = request.incrementAndGet();
         if (input.isEmpty() || installed.isEmpty()) return;
@@ -399,25 +407,36 @@ public final class DictionaryStore {
                     String column = Character.isDigit(input.charAt(0)) ? "digits" : "letters";
                     for (int n = PinyinDictionary.firstSyllableLimit(input); n > 0; n--) {
                         if (request.get() != token) return;
-                        find(matches, column, input.substring(0, n), false);
+                        find(matches, column, input.substring(0, n), false, "");
                         if (nineKey && column.equals("letters")) break;
                     }
                 } else {
-                    find(matches, field, key, false);
+                    String locked = digits ? input.substring(0, NineKey.lockedLength(input)) : "";
+                    find(matches, field, key, false, locked);
                     if (request.get() != token) return;
+                    String initials = digits ? "initial_digits" : "initials";
                     if (!wubi && PinyinDictionary.allowInitials(input, nineKey)) {
-                        find(matches, digits ? "initial_digits" : "initials", key, false);
+                        find(matches, initials, key, false, locked);
                     }
+                    // An indexed hit can still conflict with a locked T9 reading or a separator.
+                    // The decoder validates these after the asynchronous query returns.
+                    boolean searchPrefixes = !prefixes.isEmpty() && (matches.isEmpty() || !input.equals(key));
                     if (request.get() != token) return;
                     if (wubi ? raw.length() < 4 : !input.endsWith("'") && key.length() >= 4) {
-                        find(matches, field, key, true);
+                        find(matches, field, key, true, locked);
                     }
                     if (correct && !wubi && matches.isEmpty() && request.get() == token
                             && !PinyinDictionary.hasExactCode(input)) {
                         String[] keys = SpellingCorrection.lookupKeys(input, nineKey);
                         if (keys.length > 0 && request.get() == token) {
-                            query(matches, field, field + " IN (?" + ",?".repeat(keys.length - 1) + ")", keys, "weight DESC");
+                            query(matches, field, field + " IN (?" + repeatPlaceholder(keys.length - 1) + ")",
+                                    keys, "weight DESC", "");
                         }
+                    }
+                    if (searchPrefixes && request.get() == token) {
+                        String[] keys = prefixes.toArray(new String[0]);
+                        findPrefixes(matches, field, keys, locked);
+                        if (keys[0].length() > 1 && request.get() == token) findPrefixes(matches, initials, keys, locked);
                     }
                 }
             } catch (RuntimeException error) {
@@ -429,13 +448,40 @@ public final class DictionaryStore {
         });
     }
 
-    private void find(List<PinyinDictionary.Word> out, String field, String key, boolean prefix) {
+    private void find(List<PinyinDictionary.Word> out, String field, String key, boolean prefix, String locked) {
         String where = prefix ? field + ">? AND " + field + "<?" : field + "=?";
         String[] args = prefix ? new String[]{key, key + "{"} : new String[]{key};
-        query(out, field, where, args, field + ",weight DESC");
+        query(out, field, where, args, field + ",weight DESC", locked);
     }
 
-    private void query(List<PinyinDictionary.Word> out, String field, String where, String[] args, String order) {
+    private void findPrefixes(List<PinyinDictionary.Word> out, String field, String[] keys, String locked) {
+        // All keys start at the same position, so descending order keeps the longest matches before LIMIT.
+        query(out, field, field + " IN (?" + repeatPlaceholder(keys.length - 1) + ")", keys,
+                field + " DESC,weight DESC", locked);
+    }
+
+    private static String repeatPlaceholder(int count) {
+        StringBuilder result = new StringBuilder(count * 2);
+        for (int i = 0; i < count; i++) result.append(",?");
+        return result.toString();
+    }
+
+    private void query(List<PinyinDictionary.Word> out, String field, String where, String[] args, String order,
+                       String locked) {
+        if (!locked.isEmpty()) {
+            // Filter before LIMIT so higher-weight T9 collisions cannot crowd out a locked reading.
+            // A word can extend the lock, or end at an earlier locked syllable on prefix fallback.
+            boolean initials = field.equals("initial_digits");
+            String column = initials ? "initials" : "code";
+            String boundary = initials ? "" : "'";
+            String prefix = initials ? locked.replace("'", "") : locked + boundary;
+            where += " AND (" + column + " GLOB ? OR instr(?, " + column + " || ?) = 1)";
+            int offset = args.length;
+            args = Arrays.copyOf(args, offset + 3);
+            args[offset] = prefix + "*";
+            args[offset + 1] = prefix;
+            args[offset + 2] = boundary;
+        }
         String sql = "SELECT code,word,weight FROM words INDEXED BY by_" + field
                 + " WHERE " + where + " AND pack IN (SELECT id FROM packs WHERE enabled=1)"
                 + " ORDER BY " + order + " LIMIT 96";

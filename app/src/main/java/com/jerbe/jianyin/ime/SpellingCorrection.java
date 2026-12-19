@@ -1,5 +1,7 @@
 package com.jerbe.jianyin.ime;
 
+import com.jerbe.jianyin.AndroidCompat;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -56,14 +58,14 @@ final class SpellingCorrection {
 
     List<Match> find(String input) {
         int n = input.length();
-        if (n < 3 || n > MAX_LENGTH) return List.of();
+        if (n < 3 || n > MAX_LENGTH) return AndroidCompat.list();
         char first = input.charAt(0), last = input.charAt(n - 1);
         List<Match> matches = new ArrayList<>();
         for (int length = n - 1; length <= n + 1; length++) {
-            for (String code : starts.getOrDefault(bucket(length, first), List.of())) {
+            for (String code : starts.getOrDefault(bucket(length, first), AndroidCompat.list())) {
                 add(matches, input, code);
             }
-            for (String code : ends.getOrDefault(bucket(length, last), List.of())) {
+            for (String code : ends.getOrDefault(bucket(length, last), AndroidCompat.list())) {
                 if (code.charAt(0) != first) add(matches, input, code);
             }
         }

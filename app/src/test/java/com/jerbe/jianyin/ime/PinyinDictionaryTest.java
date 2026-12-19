@@ -56,6 +56,10 @@ public final class PinyinDictionaryTest {
         checkCandidateRanking();
         checkEnglishMultiTap();
         checkSegments();
+        checkPhraseSegments();
+        checkInitialSegments();
+        checkSegmentMerging();
+        checkLockedSyllables();
         EnglishDictionary english = new EnglishDictionary(base);
         checkSpellingCorrection(english);
         equals("hel", english.lookup("hel", false).get(0), "preserve typed English");
@@ -285,6 +289,180 @@ public final class PinyinDictionaryTest {
         if (PinyinDictionary.singleCharacters("mi'426", true, extra).containsKey("倪")) failures.add("ignored lock");
     }
 
+    private void checkPhraseSegments() {
+        var decoder = new PinyinDictionary.Decoder();
+        for (String[] test : new String[][]{
+                {"nihaoda", "你好", "da"}, {"ni'hao'da", "你好", "da"}, {"nihao'da'", "你好", "da'"},
+                {"nihaoshijieda", "你好世界", "da"}, {"nihaoqxz", "你好", "qxz"},
+                {"nihaoqx", "你好", "qx"}, {"zhongguojk", "中国", "jk"}, {"nihaohh", "你好", "hh"},
+                {"nihaod", "你好", "d"}, {"nihaox", "你好", "x"}, {"nihaobp", "你好", "bp"},
+                {"nihaom", "你好吗", ""}, {"6442655", "你好", "55"},
+                {"danihao", "大", "nihao"}, {"nihaozhongguoda", "你好", "zhongguoda"},
+                {"zhongguoda", "中国", "da"}, {"da", "大", ""},
+                {"6442632", "你好", "32"}, {"ni'42632", "你好", "32"}, {"ni'hao'32", "你好", "32"},
+                {"mi'42632", "米", "42632"}, {"nihao", "你好", ""}, {"nihaoma", "你好吗", ""},
+                {"nh", "你好", ""}, {"niha", "你好", ""}, {"shenm", "什么", ""},
+                {"woxiangchishenm", "我想吃什么", ""}}) {
+            String input = test[0];
+            boolean nine = input.chars().anyMatch(Character::isDigit);
+            for (boolean correct : new boolean[]{false, true}) {
+                var base = PinyinDictionary.lookup(input, nine, decoder, correct);
+                var result = decoder.forComposition(base, List.of());
+                equals(test[1], result.choices.get(0), "first segment " + input);
+                equals(test[2], result.remaining.getOrDefault(test[1], ""), "remaining code " + input);
+            }
+        }
+        for (String input : List.of("nihoa", "nhao", "nihso", "nihhao", "nihaoo")) {
+            var typo = decoder.forComposition(PinyinDictionary.lookup(input, false, decoder), List.of());
+            equals("你好", typo.choices.get(0), "preserve spelling correction " + input);
+            equals("", typo.remaining.getOrDefault("你好", ""), "corrected word consumes all of " + input);
+        }
+        for (String[] test : new String[][]{
+                {"jki", "机"}, {"jkin", "今"}, {"zhonggup", "中国"}, {"zhonguo", "中国"},
+                {"nihaoi", "你好"}, {"nihaov", "你好"}, {"zhongguoi", "中国"}, {"woi", "我"},
+                {"shurfa", "输入法"}, {"64462", "你好"}, {"94664468", "中国"}}) {
+            String input = test[0];
+            var whole = PinyinDictionary.lookup(input, Character.isDigit(input.charAt(0)), decoder);
+            var corrected = decoder.forComposition(whole, List.of());
+            equals(test[1], corrected.choices.get(0), "keep useful correction " + input);
+            equals("", corrected.remaining.getOrDefault(test[1], ""), "no orphaned suffix after " + input);
+        }
+        var base = PinyinDictionary.lookup("nihaoda", false, decoder);
+        var result = decoder.forComposition(base, List.of());
+        equals("ni'hao'da", result.spelling, "segment display keeps the original syllables");
+        equals("da", result.remaining.get("你号"), "alternative homophone");
+        contains(result.choices, "你好大", "whole sentence still selectable");
+        equals("", result.remaining.getOrDefault("你好大", ""), "whole sentence consumes all input");
+        var extra = List.of(new PinyinDictionary.Word("ni'hao", "倪浩", 99));
+        var merged = PinyinDictionary.merge("nihaoda", false, base, extra);
+        equals("da", decoder.forComposition(merged, extra).remaining.get("倪浩"), "extension homophone");
+        extra = List.of(new PinyinDictionary.Word("ni'hao'da", "你好哒", 99));
+        merged = PinyinDictionary.merge("nihaoda", false, base, extra);
+        result = decoder.forComposition(merged, extra);
+        equals("你好哒", result.choices.get(0), "exact extension beats prefix");
+        equals("", result.remaining.getOrDefault("你好哒", ""), "exact extension consumes all input");
+        base = PinyinDictionary.lookup("nihaodanihao", false, decoder);
+        contains(base.prefixes, "nihaoda", "search longer prefixes in installed dictionaries");
+        merged = PinyinDictionary.merge("nihaodanihao", false, base, extra);
+        result = decoder.forComposition(merged, extra);
+        equals("你好哒", result.choices.get(0), "longer extension beats built-in prefix");
+        equals("nihao", result.remaining.get("你好哒"), "remaining input after extension prefix");
+    }
+
+    private void checkInitialSegments() {
+        var decoder = new PinyinDictionary.Decoder();
+        for (boolean correct : new boolean[]{false, true}) {
+            var base = PinyinDictionary.lookup("jkll", false, decoder, correct);
+            equals("[jkl, jk, j]", base.prefixes.toString(), "try initials longest first");
+            var result = decoder.forComposition(base, List.of());
+            equals(PinyinDictionary.lookup("jk", false).choices.toString(), result.choices.toString(),
+                    "same choices as typing jk alone");
+            equals("jk'll", result.spelling, "show the split without losing letters");
+            for (String word : result.choices) equals("ll", result.remaining.get(word), "jk choice " + word);
+
+            var extra = List.of(new PinyinDictionary.Word("jin'kuai'lai", "尽快来", 90));
+            var merged = PinyinDictionary.merge("jkll", false, base, extra, correct);
+            result = decoder.forComposition(merged, extra);
+            equals("尽快来", result.choices.get(0), "longer installed initials win");
+            equals("l", result.remaining.get("尽快来"), "consume three initials, not the full spelling");
+            extra = List.of(new PinyinDictionary.Word("jin'kuai'lian'luo", "尽快联络", 90));
+            merged = PinyinDictionary.merge("jkll", false, base, extra, correct);
+            result = decoder.forComposition(merged, extra);
+            equals("尽快联络", result.choices.get(0), "exact installed initials win");
+            equals("", result.remaining.getOrDefault("尽快联络", ""), "exact initials consume the entire code");
+
+            base = PinyinDictionary.lookup("555556", true, decoder, correct);
+            extra = List.of(new PinyinDictionary.Word("kuai'lai'kan'kan'la", "快来看看啦", 90));
+            merged = PinyinDictionary.merge("555556", true, base, extra, correct);
+            result = decoder.forComposition(merged, extra);
+            equals("快来看看啦", result.choices.get(0), "installed T9 initials before a shorter built-in match");
+            equals("6", result.remaining.get("快来看看啦"), "keep the remaining digit");
+
+            String rest = "jkllnihao";
+            for (String[] step : new String[][]{{"健康", "llnihao"}, {"聊聊", "nihao"}, {"你好", ""}}) {
+                base = PinyinDictionary.lookup(rest, false, decoder, correct);
+                result = decoder.forComposition(base, List.of());
+                contains(result.choices, step[0], "choose a segment of " + rest);
+                rest = result.remaining.getOrDefault(step[0], "");
+                equals(step[1], rest, "continue after " + step[0]);
+            }
+            for (String[] test : new String[][]{
+                    {"jk'll", "接口", "ll"}, {"jjlll", "解决了", "ll"}, {"bp", "把", "p"},
+                    {"bpa", "把", "pa"}, {"bpin", "把", "pin"},
+                    {"jknihao", "健康", "nihao"}, {"jkni", "尽快", "ni"},
+                    {"zghao", "中国", "hao"}, {"55555", "浏览记录", "5"}, {"j'5'555", "健健康康", "5"}}) {
+                String input = test[0];
+                boolean nine = input.chars().anyMatch(Character::isDigit);
+                base = PinyinDictionary.lookup(input, nine, decoder, correct);
+                result = decoder.forComposition(base, List.of());
+                equals(test[2], result.remaining.get(test[1]), "initial prefix " + input + " correction=" + correct);
+            }
+        }
+    }
+
+    private void checkSegmentMerging() {
+        var decoder = new PinyinDictionary.Decoder();
+        var base = PinyinDictionary.lookup("6455555", true, decoder);
+        var builtin = decoder.forComposition(base, List.of());
+        var extra = List.of(new PinyinDictionary.Word("ni", "倪", 100));
+        var merged = PinyinDictionary.merge("6455555", true, base, extra);
+        var result = decoder.forComposition(merged, extra);
+        for (String word : builtin.choices) {
+            equals("55555", result.remaining.get(word), "keep built-in T9 homophone " + word);
+        }
+        equals("55555", result.remaining.get("倪"), "add installed T9 homophone");
+
+        base = PinyinDictionary.lookup("mi'42632", true, decoder);
+        extra = List.of(new PinyinDictionary.Word("ni'hao'da", "你好哒", 99),
+                new PinyinDictionary.Word("mi'hao", "米号", 90));
+        merged = PinyinDictionary.merge("mi'42632", true, base, extra);
+        result = decoder.forComposition(merged, extra);
+        equals("米号", result.choices.get(0), "respect T9 lock despite a longer digit match");
+        equals("32", result.remaining.get("米号"), "keep digits after a locked prefix");
+
+        base = PinyinDictionary.lookup("nihaoqx", false, decoder);
+        result = decoder.forComposition(base, List.of());
+        contains(result.choices, "你好奇", "keep the whole correction as an alternative");
+        equals("", result.remaining.getOrDefault("你好奇", ""), "whole correction consumes the spelling");
+        String rest = result.remaining.get("你好");
+        result = decoder.forComposition(PinyinDictionary.lookup(rest, false, decoder), List.of());
+        contains(result.choices, "取消", "continue from full pinyin to initials");
+    }
+
+    private void checkLockedSyllables() {
+        var decoder = new PinyinDictionary.Decoder();
+        var unlocked = PinyinDictionary.lookup("xian", false, decoder);
+        contains(unlocked.choices, "西安", "QWERTY can split xian");
+        String locked = NineKey.rail("9426").choose("9426", "xian");
+        var exact = PinyinDictionary.lookup(locked, true, decoder);
+        contains(exact.choices, "先", "T9 locked xian");
+        excludes(exact.choices, "西安", "lock cannot split into xi'an");
+        excludes(exact.choices, "想", "lock cannot extend xian into xiang");
+        contains(PinyinDictionary.lookup("xian", false, decoder).choices, "西安", "return to QWERTY");
+        for (String digits : List.of("32", "5", "426")) {
+            String input = locked + "'" + digits;
+            var whole = PinyinDictionary.lookup(input, true, decoder);
+            var result = decoder.forComposition(whole, List.of());
+            checks++;
+            if (result.choices.stream().anyMatch(word -> result.spellingFor(word).startsWith("xi'an")
+                    || word.startsWith("西安"))) {
+                failures.add("split locked xian in " + input);
+            }
+        }
+        var extra = List.of(new PinyinDictionary.Word("xi'an'da", "西安大", 130),
+                new PinyinDictionary.Word("xian", "锨", 120));
+        String input = locked + "'32";
+        var whole = PinyinDictionary.lookup(input, true, decoder);
+        var merged = decoder.forComposition(PinyinDictionary.merge(input, true, whole, extra), extra);
+        equals("32", merged.remaining.get("先"), "keep digits after locked xian");
+        equals("32", merged.remaining.get("锨"), "keep installed single-syllable homophones");
+        excludes(merged.choices, "西安大", "reject installed xi'an'da for xian");
+        input = "xi'an'32";
+        whole = PinyinDictionary.lookup(input, true, decoder);
+        merged = decoder.forComposition(PinyinDictionary.merge(input, true, whole, extra), extra);
+        equals("西安大", merged.choices.get(0), "two separate locks must allow xi'an'da");
+    }
+
     private void checkBasics() {
         checkContinuousTyping();
         checkRepeatedInitials();
@@ -448,6 +626,11 @@ public final class PinyinDictionaryTest {
         if (!values.contains(expected)) {
             failures.add(stage + " " + label + " missing " + expected + " from " + values);
         }
+    }
+
+    private void excludes(List<String> values, String unexpected, String label) {
+        checks++;
+        if (values.contains(unexpected)) failures.add(stage + " " + label + " unexpectedly included " + unexpected);
     }
 
     private void equals(String expected, String actual, String label) {

@@ -1,5 +1,7 @@
 package com.jerbe.jianyin.ime;
 
+import com.jerbe.jianyin.AndroidCompat;
+
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -10,9 +12,9 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
-import android.icu.text.Transliterator;
 import android.media.AudioManager;
 import android.os.SystemClock;
+import android.os.Build;
 import android.text.InputType;
 import android.text.SpannableString;
 import android.text.Spanned;
@@ -58,12 +60,13 @@ final class KeyboardView extends LinearLayout {
     private enum Page { LETTERS, NUMBERS, QUICK, SYMBOLS, EMOJI, PHRASES, TOOLS, TOOLBAR, EDIT, LAYOUT, THEMES, CLIPBOARD, MORE }
     private record Segment(String input, String remaining, String word) {}
     private final ArrayDeque<Segment> segments = new ArrayDeque<>();
-    private Map<String, String> singleChoices;
+    private boolean singleMode;
+    private Map<String, String> remaining = AndroidCompat.map();
     private boolean temporaryPinyin, symbolsLocked;
     private int symbolPage;
     private Page symbolReturn;
     private record ToolbarTool(String icon, String label, Runnable click) {}
-    private final List<ToolbarTool> toolbarTools = List.of(
+    private final List<ToolbarTool> toolbarTools = AndroidCompat.list(
             new ToolbarTool("theme", "皮肤", () -> show(Page.THEMES)),
             new ToolbarTool("emoji", "表情", () -> show(Page.EMOJI)),
             new ToolbarTool("keyboard", "键盘选择", () -> show(Page.LAYOUT)),
@@ -96,12 +99,11 @@ final class KeyboardView extends LinearLayout {
     private boolean shift, caps, sound, haptic;
     private final EnumSet<Learning> learning = EnumSet.noneOf(Learning.class);
     private boolean traditional;
-    private Transliterator converter;
     private long shiftTime;
     private final NineKey.MultiTap multiTap = new NineKey.MultiTap();
     private int cursor, tapEnd;
     private String composing = "", spelling = "", pendingSuffix = "", lastWord = "";
-    private List<String> choices = List.of();
+    private List<String> choices = AndroidCompat.list();
     private PinyinDictionary.Decoder decoder;
     private SpellingAdapter spellings;
     private KeyboardIcon pinyinShift;
@@ -133,7 +135,7 @@ final class KeyboardView extends LinearLayout {
             refreshChoices();
         } else if (!canPredict()) {
             lastWord = "";
-            choices = List.of();
+            choices = AndroidCompat.list();
         }
         if (page == Page.MORE && choices.isEmpty()) page = home();
         rebuild();
@@ -174,7 +176,7 @@ final class KeyboardView extends LinearLayout {
         colors = JianYinPreferences.palette(service);
         sound = JianYinPreferences.isSoundEnabled(service);
         haptic = JianYinPreferences.isHapticEnabled(service);
-        traditional = JianYinPreferences.isTraditionalInputEnabled(service) && prepareConverter();
+        traditional = JianYinPreferences.isTraditionalInputEnabled(service) && ChineseConverter.available();
         englishMarks = JianYinPreferences.usesEnglishPunctuation(service);
         englishLetters = JianYinPreferences.isEnglishLetterMode(service);
         correction = !sensitive && !ascii && editor != null
@@ -218,10 +220,12 @@ final class KeyboardView extends LinearLayout {
     }
 
     private int candidateLineHeight() {
+        int height = candidatePaint.getFontMetricsInt(null);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return height;
         String sample = "输入國語";
         Paint.FontMetricsInt metrics = new Paint.FontMetricsInt();
         candidatePaint.getFontMetricsInt(sample, 0, sample.length(), 0, sample.length(), false, metrics);
-        return Math.max(candidatePaint.getFontMetricsInt(null), metrics.descent - metrics.ascent);
+        return Math.max(height, metrics.descent - metrics.ascent);
     }
 
     void startInput() {
@@ -237,7 +241,7 @@ final class KeyboardView extends LinearLayout {
                 || variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
                 || variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD)
                 || kind == InputType.TYPE_CLASS_NUMBER && variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD;
-        sensitive = password || editor != null && (editor.imeOptions & EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) != 0;
+        sensitive = password || editor != null && (editor.imeOptions & JianYinImeService.NO_PERSONALIZED_LEARNING) != 0;
         ascii = password || (kind == InputType.TYPE_CLASS_TEXT && (variation == InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
                 || variation == InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS || variation == InputType.TYPE_TEXT_VARIATION_URI));
         layout = JianYinPreferences.getLayout(service);
@@ -322,7 +326,9 @@ final class KeyboardView extends LinearLayout {
         TextView label = text(value, size, color);
         label.setHorizontallyScrolling(false);
         if (value.length() == 1) label.setEllipsize(null);
-        label.setAutoSizeTextTypeUniformWithConfiguration(10, size, 1, TypedValue.COMPLEX_UNIT_DIP);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            label.setAutoSizeTextTypeUniformWithConfiguration(10, size, 1, TypedValue.COMPLEX_UNIT_DIP);
+        }
         return label;
     }
 
@@ -393,7 +399,9 @@ final class KeyboardView extends LinearLayout {
         boolean script = name.equals("traditional");
         int tint = name.equals("menu") || (script && traditional) ? colors.accent : colors.text;
         KeyboardIcon v = new KeyboardIcon(service, script && !traditional ? "simplified" : name, tint, 2f / 3f);
-        if (script) v.setStateDescription(traditional ? "已开启" : "已关闭");
+        if (script && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            v.setStateDescription(traditional ? "已开启" : "已关闭");
+        }
         if (name.equals("down")) v.setContentDescription("收起键盘");
         action(v, Color.TRANSPARENT, click);
         row.addView(v, new LayoutParams(dp(TOOL_WIDTH_DP), -1));
@@ -599,12 +607,11 @@ final class KeyboardView extends LinearLayout {
             more.setVisibility(choices.isEmpty() ? GONE : VISIBLE);
             int locked = !predicting && nineKeysActive() ? NineKey.lockedLength(composing) : 0;
             String prefix = predicting ? "" : selectedPrefix();
-            String displayed = predicting ? "" : prefix + spelling + pendingSuffix;
-            if (!predicting && correction && !wubiActive() && !choices.isEmpty()
+            boolean corrected = !predicting && correction && !wubiActive() && !choices.isEmpty()
                     && SpellingCorrection.eligible(composing, nineKeysActive())
-                    && !composing.equals(PinyinDictionary.spellingCode(spelling, nineKeysActive()))) {
-                displayed = composing + " → " + displayed + "  · 纠错";
-            }
+                    && !composing.equals(PinyinDictionary.spellingCode(spelling, nineKeysActive()));
+            String displayed = predicting ? "" : prefix + (corrected ? composing + " → " : "")
+                    + spelling + pendingSuffix + (corrected ? "  · 纠错" : "");
             if (!predicting && temporaryPinyin && !choices.isEmpty() && service.wubiDictionary() != null) {
                 String codeHint = service.wubiDictionary().codeFor(choices.get(0));
                 if (codeHint != null) displayed += "   五笔 " + codeHint;
@@ -648,7 +655,7 @@ final class KeyboardView extends LinearLayout {
                 String word = pressedWord != null ? pressedWord : choices.get(index);
                 boolean valid = pressedInput == null || pressedInput.equals(composing);
                 pressedWord = pressedInput = null;
-                if (valid && choices.contains(word)) select(word);
+                if (valid) select(word);
             });
         }
 
@@ -690,8 +697,8 @@ final class KeyboardView extends LinearLayout {
 
     private void toggleExpanded() {
         page = page == Page.MORE ? home() : Page.MORE;
-        if (singleChoices != null) {
-            singleChoices = null;
+        if (singleMode) {
+            singleMode = false;
             refreshChoices();
         }
         rebuild();
@@ -743,9 +750,9 @@ final class KeyboardView extends LinearLayout {
         control(row(controls), "返回", 1, this::toggleExpanded);
         deleteKey(row(controls), 1);
         if (!composing.isEmpty()) control(row(controls), "重输", 1, this::cancelComposition);
-        if (pinyin) key(row(controls), singleChoices == null ? "单字" : "全部", 1, 15,
-                singleChoices == null ? colors.special : colors.accent, () -> {
-                    singleChoices = singleChoices == null ? Map.of() : null;
+        if (pinyin) key(row(controls), singleMode ? "全部" : "单字", 1, 15,
+                singleMode ? colors.accent : colors.special, () -> {
+                    singleMode = !singleMode;
                     refreshChoices();
                     rebuild();
                 });
@@ -943,9 +950,9 @@ final class KeyboardView extends LinearLayout {
 
     private final class SpellingAdapter extends BaseAdapter {
         private final ListView list = new ListView(service);
-        private final List<String> marks = page == Page.NUMBERS ? List.of("%", "/", "-", "+", "×", "÷", "=", ":")
-                : chinese && !englishMarks ? List.of("，", "。", "？", "！", "…", ".", "：", "；", "~", "、")
-                : List.of(",", ".", "?", "!", "…", ":", ";", "~", "@", "#");
+        private final List<String> marks = page == Page.NUMBERS ? AndroidCompat.list("%", "/", "-", "+", "×", "÷", "=", ":")
+                : chinese && !englishMarks ? AndroidCompat.list("，", "。", "？", "！", "…", ".", "：", "；", "~", "、")
+                : AndroidCompat.list(",", ".", "?", "!", "…", ":", ";", "~", "@", "#");
         private final int itemHeight = Math.max(dp(22), page == Page.MORE
                 ? (body.getLayoutParams().height - keyGapY) / 5 : (body.getLayoutParams().height * 3 / 4 - keyGapY) / 4);
         private NineKey.Rail rail;
@@ -1182,7 +1189,8 @@ final class KeyboardView extends LinearLayout {
             boolean up = action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP;
             if (down || (up && event.getPointerId(index) == pointerId)) {
                 boolean single = key == null;
-                boolean canceled = (event.getFlags() & MotionEvent.FLAG_CANCELED) != 0;
+                boolean canceled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                        && (event.getFlags() & MotionEvent.FLAG_CANCELED) != 0;
                 if (up && !canceled && popup == null) swipe(event.getX(index), event.getY(index));
                 if (key != null && key.isPressed() && !canceled) {
                     if (popup != null && up) {
@@ -1529,7 +1537,9 @@ final class KeyboardView extends LinearLayout {
                 TextView edit = fittingText("编辑", 14, colors.accent);
                 line.addView(edit, new LayoutParams(dp(52), -1));
                 action(edit, Color.TRANSPARENT, () -> editPhrase(index));
-                item.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_NONE);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    item.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_NONE);
+                }
                 item.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 item.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
                 item.setPadding(dp(10), 0, dp(6), 0);
@@ -1544,8 +1554,12 @@ final class KeyboardView extends LinearLayout {
             body.addView(text(message, 15, colors.muted), new LayoutParams(-1, 0, 1));
         } else {
             LinearLayout list = scroller(body);
-            list.setImportantForContentCapture(IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS);
-            list.setImportantForAutofill(IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                list.setImportantForContentCapture(IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS);
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                list.setImportantForAutofill(IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
+            }
             for (String value : items) {
                 String preview = value.length() > 160 ? value.substring(0, 160) + "…" : value;
                 TextView item = text(preview, 15, colors.text);
@@ -1664,18 +1678,8 @@ final class KeyboardView extends LinearLayout {
         add(line, tile, 1, colors.key, toggle::toggle);
     }
 
-    private boolean prepareConverter() {
-        if (converter != null) return true;
-        try {
-            converter = Transliterator.getInstance("Simplified-Traditional");
-            return true;
-        } catch (IllegalArgumentException unavailable) {
-            return false;
-        }
-    }
-
     private void toggleTraditional() {
-        if (!traditional && !prepareConverter()) {
+        if (!traditional && !ChineseConverter.available()) {
             Toast.makeText(service, "当前系统不支持繁体转换", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -1685,19 +1689,19 @@ final class KeyboardView extends LinearLayout {
     }
 
     private String outputText(String value) {
-        return traditional ? converter.transliterate(value) : value;
+        return traditional ? ChineseConverter.toTraditional(value) : value;
     }
 
     private String candidateOutput(String value) {
         if (englishDraft) return value;
         String text = outputText(value);
-        if (pendingSuffix.isEmpty() || (singleChoices != null && !singleChoices.getOrDefault(value, "").isEmpty())) return text;
+        if (pendingSuffix.isEmpty() || !remaining.getOrDefault(value, "").isEmpty()) return text;
         return text + pendingSuffix;
     }
 
     private String candidateText(String value) {
         String text = candidateOutput(value);
-        return password ? "•".repeat(text.codePointCount(0, text.length())) : text;
+        return password ? AndroidCompat.repeat("•", text.codePointCount(0, text.length())) : text;
     }
 
     private void pickInputMethod() {
@@ -1744,7 +1748,7 @@ final class KeyboardView extends LinearLayout {
         for (Palette p : JianYinPreferences.THEMES) {
             LinearLayout preview = column();
             preview.setPadding(dp(4), padding, dp(4), padding);
-            for (String letters : compact ? List.of("QWE") : List.of("QWE", "ASD")) {
+            for (String letters : compact ? AndroidCompat.list("QWE") : AndroidCompat.list("QWE", "ASD")) {
                 LinearLayout line = row(preview);
                 for (String value : letters.split("")) {
                     TextView letter = fittingText(value, 13, p.text);
@@ -1895,19 +1899,20 @@ final class KeyboardView extends LinearLayout {
     }
 
     private void refreshChoices() {
+        remaining = AndroidCompat.map();
         if (englishDraft) {
             extensions.cancelSearch();
             spelling = "";
             EnglishDictionary dictionary = service.englishDictionary();
             choices = canCompleteEnglish() && dictionary != null
-                    ? dictionary.lookup(composing, caps, correction) : List.of(composing);
+                    ? dictionary.lookup(composing, caps, correction) : AndroidCompat.list(composing);
             return;
         }
         boolean wubi = wubiActive(), nineKey = nineKeysActive();
         if (composing.length() > (wubi ? WubiDictionary.MAX_CODE_LENGTH : PinyinDictionary.MAX_CODE_LENGTH)) {
             extensions.cancelSearch();
             spelling = composing;
-            choices = List.of();
+            choices = AndroidCompat.list();
             return;
         }
         if (nineKey && (NineKey.numeric(composing) || composing.indexOf('0') >= 0)) {
@@ -1915,7 +1920,7 @@ final class KeyboardView extends LinearLayout {
             learning.clear();
             if (NineKey.numeric(composing)) {
                 spelling = composing;
-                choices = List.of(composing);
+                choices = AndroidCompat.list(composing);
             } else {
                 PinyinDictionary.Result mixed = NineKey.withZero(composing);
                 spelling = mixed.spelling;
@@ -1924,28 +1929,28 @@ final class KeyboardView extends LinearLayout {
             return;
         }
         PinyinDictionary.Result base;
-        if (singleChoices != null) {
+        if (singleMode) {
             base = null;
-            singleChoices = PinyinDictionary.singleCharacters(composing, nineKey, List.of());
-            choices = List.copyOf(singleChoices.keySet());
+            remaining = PinyinDictionary.singleCharacters(composing, nineKey, AndroidCompat.list());
+            choices = AndroidCompat.copyList(remaining.keySet());
         } else if (wubi) {
             base = null;
             WubiDictionary dictionary = service.wubiDictionary();
             spelling = composing;
-            choices = dictionary == null ? List.of() : dictionary.lookup(composing);
+            choices = dictionary == null ? AndroidCompat.list() : dictionary.lookup(composing);
             if (!choices.isEmpty()) choices.removeIf(this::missingGlyph);
         } else {
             if (decoder == null) decoder = new PinyinDictionary.Decoder();
             base = PinyinDictionary.lookup(composing, nineKey, decoder, correction);
-            spelling = base.spelling;
-            choices = base.choices;
+            showPinyin(decoder.forComposition(base, AndroidCompat.list()));
         }
         List<String> original = choices;
-        if (singleChoices == null) preferLearned(base);
-        extensions.search(composing, nineKey, wubi, singleChoices != null, correction, extra -> {
-            if (singleChoices != null) {
-                singleChoices = PinyinDictionary.singleCharacters(composing, nineKey, extra);
-                choices = List.copyOf(singleChoices.keySet());
+        if (wubi) preferLearned(null);
+        List<String> prefixes = base == null ? AndroidCompat.list() : base.prefixes;
+        extensions.search(composing, nineKey, wubi, singleMode, correction, prefixes, extra -> {
+            if (singleMode) {
+                remaining = PinyinDictionary.singleCharacters(composing, nineKey, extra);
+                choices = AndroidCompat.copyList(remaining.keySet());
                 rebuild();
                 return;
             }
@@ -1959,14 +1964,19 @@ final class KeyboardView extends LinearLayout {
                 preferLearned(null);
             } else {
                 PinyinDictionary.Result merged = PinyinDictionary.merge(composing, nineKey, base, extra, correction);
-                spelling = merged.spelling;
-                choices = merged.choices;
-                preferLearned(merged);
+                showPinyin(decoder.forComposition(merged, extra));
             }
             if (choices.equals(previousChoices) && spelling.equals(previousSpelling)) return;
             if (page == Page.MORE) rebuild();
             else if (page == Page.LETTERS) renderHeader();
         });
+    }
+
+    private void showPinyin(PinyinDictionary.Result result) {
+        spelling = result.spelling;
+        choices = result.choices;
+        remaining = result.remaining;
+        preferLearned(result);
     }
 
     private void preferLearned(PinyinDictionary.Result result) {
@@ -2002,7 +2012,7 @@ final class KeyboardView extends LinearLayout {
     }
 
     private void updateComposition() {
-        singleChoices = null;
+        singleMode = false;
         refreshChoices();
         if (page == Page.MORE) {
             if (choices.isEmpty()) page = home();
@@ -2017,7 +2027,8 @@ final class KeyboardView extends LinearLayout {
         extensions.cancelSearch();
         multiTap.reset();
         englishDraft = false;
-        singleChoices = null;
+        singleMode = false;
+        remaining = AndroidCompat.map();
         segments.clear();
         composing = spelling = pendingSuffix = "";
         decoder = null;
@@ -2027,7 +2038,7 @@ final class KeyboardView extends LinearLayout {
     private void resetCandidates() {
         finishComposition();
         lastWord = "";
-        choices = List.of();
+        choices = AndroidCompat.list();
     }
 
     private void clearCandidates() {
@@ -2051,16 +2062,14 @@ final class KeyboardView extends LinearLayout {
     }
 
     private void select(String word) {
-        if (singleChoices != null) {
-            String rest = singleChoices.get(word);
-            if (rest == null) return;
-            if (!rest.isEmpty()) {
-                segments.addLast(new Segment(composing, rest, word));
-                composing = rest;
-                learning.clear();
-                updateComposition();
-                return;
-            }
+        if (!choices.contains(word)) return;
+        String rest = remaining.getOrDefault(word, "");
+        if (!rest.isEmpty()) {
+            segments.addLast(new Segment(composing, rest, word));
+            composing = rest;
+            learning.clear();
+            updateComposition();
+            return;
         }
         InputConnection ic = connection();
         if (ic == null || !ic.commitText(selectedPrefix() + candidateOutput(word), 1)) return;
@@ -2068,7 +2077,7 @@ final class KeyboardView extends LinearLayout {
         lastWord = !englishDraft && pendingSuffix.isEmpty() && canPredict() ? lastWord + word : "";
         finishComposition();
         if (lastWord.length() > 8) lastWord = lastWord.substring(lastWord.length() - 8);
-        choices = lastWord.isEmpty() ? List.of() : PinyinDictionary.associations(lastWord);
+        choices = lastWord.isEmpty() ? AndroidCompat.list() : PinyinDictionary.associations(lastWord);
         if (temporaryPinyin) setTemporaryPinyin(false);
         if (page == Page.MORE) {
             page = home();

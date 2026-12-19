@@ -5,6 +5,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
 
@@ -38,7 +39,9 @@ final class KeyLabel extends View {
         KeyLabel key = new KeyLabel(context, chinese ? mode : "英", 15, color,
                 chinese ? "/英" : mode + "/", gray, chinese ? Gravity.END : Gravity.START);
         key.setContentDescription(mode + "/英");
-        key.setStateDescription(chinese ? ("五".equals(mode) ? "五笔" : "中文") : "英文");
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            key.setStateDescription(chinese ? ("五".equals(mode) ? "五笔" : "中文") : "英文");
+        }
         return key;
     }
 

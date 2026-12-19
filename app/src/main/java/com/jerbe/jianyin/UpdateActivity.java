@@ -13,6 +13,7 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Build;
 import android.os.CancellationSignal;
 import android.provider.Settings;
 import android.view.Gravity;
@@ -263,33 +264,53 @@ public final class UpdateActivity extends Activity {
         }
         pending = update;
         display(() -> {
-            if (getPackageManager().canRequestPackageInstalls()) install(apk);
-            else requestPermission();
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || getPackageManager().canRequestPackageInstalls()) install(apk);
+            else requestPermission(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:" + getPackageName())));
         });
     }
 
     private String verifyPackage(PendingUpdate update) throws PackageManager.NameNotFoundException {
         PackageManager manager = getPackageManager();
-        PackageManager.PackageInfoFlags flags = PackageManager.PackageInfoFlags.of(PackageManager.GET_SIGNING_CERTIFICATES);
-        PackageInfo current = manager.getPackageInfo(getPackageName(), flags);
-        PackageInfo next = manager.getPackageArchiveInfo(update.file().getPath(), flags);
-        if (next == null || !getPackageName().equals(next.packageName)
-                || !update.release().matches(next.versionName, next.getLongVersionCode(), current.getLongVersionCode())) {
+        PackageInfo current, next;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            PackageManager.PackageInfoFlags flags = PackageManager.PackageInfoFlags.of(PackageManager.GET_SIGNING_CERTIFICATES);
+            current = manager.getPackageInfo(getPackageName(), flags);
+            next = manager.getPackageArchiveInfo(update.file().getPath(), flags);
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            current = manager.getPackageInfo(getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);
+            next = manager.getPackageArchiveInfo(update.file().getPath(), PackageManager.GET_SIGNING_CERTIFICATES);
+        } else {
+            current = manager.getPackageInfo(getPackageName(), PackageManager.GET_SIGNATURES);
+            next = manager.getPackageArchiveInfo(update.file().getPath(), PackageManager.GET_SIGNATURES);
+        }
+        if (next == null) return "安装包的应用标识或版本与本次更新不符。";
+        long currentVersion = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                ? current.getLongVersionCode() : current.versionCode;
+        long nextVersion = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                ? next.getLongVersionCode() : next.versionCode;
+        if (!getPackageName().equals(next.packageName)
+                || !update.release().matches(next.versionName, nextVersion, currentVersion)) {
             return "安装包的应用标识或版本与本次更新不符。";
         }
-        Signature[] signers = current.signingInfo == null ? null : current.signingInfo.getApkContentsSigners();
-        if (signers == null || signers.length == 0 || next.signingInfo == null
-                || !Arrays.equals(signers, next.signingInfo.getApkContentsSigners())) {
+        Signature[] signers = packageSigners(current), newSigners = packageSigners(next);
+        if (signers == null || signers.length == 0 || newSigners == null || !Arrays.equals(signers, newSigners)) {
             return "安装包与当前应用的签名不同。请使用与当前安装来源一致的版本。";
         }
         return null;
     }
 
-    private void requestPermission() {
+    private Signature[] packageSigners(PackageInfo info) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            return info.signingInfo == null ? null : info.signingInfo.getApkContentsSigners();
+        }
+        return info.signatures;
+    }
+
+    private void requestPermission(Intent settings) {
         show("允许安装更新", "安装包已通过校验。请在系统设置中允许简隐输入法安装应用，返回后继续安装。", "去设置", () -> {
             try {
-                startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                        Uri.parse("package:" + getPackageName())));
+                startActivity(settings);
                 restoreOnResume = true;
             } catch (ActivityNotFoundException | SecurityException unavailable) {
                 show("无法打开系统设置", "请在系统设置中允许简隐输入法安装应用后重试。", "重试", this::restorePending);
@@ -303,7 +324,9 @@ public final class UpdateActivity extends Activity {
         PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
         params.setAppPackageName(getPackageName());
         params.setSize(verified.length);
-        params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_REQUIRED);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_REQUIRED);
+        }
         worker.execute(() -> {
             try {
                 int id = installer.createSession(params);
@@ -357,7 +380,12 @@ public final class UpdateActivity extends Activity {
                 && data.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1) == sessionId) {
             int status = data.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
             if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-                Intent prompt = data.getParcelableExtra(Intent.EXTRA_INTENT, Intent.class);
+                Intent prompt;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    prompt = data.getParcelableExtra(Intent.EXTRA_INTENT, Intent.class);
+                } else {
+                    prompt = (Intent) data.getParcelableExtra(Intent.EXTRA_INTENT);
+                }
                 if (prompt == null) installFailed();
                 else display(() -> {
                     try { startActivity(prompt); }

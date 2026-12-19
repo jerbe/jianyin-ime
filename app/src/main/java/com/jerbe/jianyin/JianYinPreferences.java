@@ -85,7 +85,7 @@ public final class JianYinPreferences {
         }
     }
 
-    public static final List<Palette> THEMES = List.of(Palette.values());
+    public static final List<Palette> THEMES = AndroidCompat.list(Palette.values());
 
     private JianYinPreferences() {
     }
@@ -132,7 +132,7 @@ public final class JianYinPreferences {
     }
 
     public static Set<String> hiddenToolbarTools(Context context) {
-        return preferences(context).getStringSet(KEY_HIDDEN_TOOLS, Set.of());
+        return preferences(context).getStringSet(KEY_HIDDEN_TOOLS, AndroidCompat.set());
     }
 
     public static void setToolbarToolVisible(Context context, String tool, boolean visible) {

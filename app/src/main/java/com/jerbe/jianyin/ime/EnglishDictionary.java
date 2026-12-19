@@ -1,5 +1,7 @@
 package com.jerbe.jianyin.ime;
 
+import com.jerbe.jianyin.AndroidCompat;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -28,12 +30,12 @@ final class EnglishDictionary {
     }
 
     List<String> lookup(String typed, boolean caps, boolean correct) {
-        if (typed.isEmpty()) return List.of();
+        if (typed.isEmpty()) return AndroidCompat.list();
         List<String> result = new ArrayList<>();
         result.add(typed);
         String key = typed.toLowerCase(Locale.ROOT);
         boolean upper = caps || typed.length() > 1 && typed.equals(typed.toUpperCase(Locale.ROOT));
-        for (String word : prefixes.getOrDefault(key, List.of())) {
+        for (String word : prefixes.getOrDefault(key, AndroidCompat.list())) {
             String tail = word.substring(typed.length());
             result.add(typed + (upper ? tail.toUpperCase(Locale.ROOT) : tail));
         }

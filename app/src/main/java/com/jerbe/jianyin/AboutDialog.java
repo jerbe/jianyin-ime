@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
+import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
@@ -115,7 +116,7 @@ public final class AboutDialog extends Dialog {
 
     private void addHeading(LinearLayout content, int title, int margin) {
         TextView heading = ui.text(getContext().getString(title), 16, colors.text, true);
-        heading.setAccessibilityHeading(true);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) heading.setAccessibilityHeading(true);
         content.addView(heading, ui.below(margin));
     }
 

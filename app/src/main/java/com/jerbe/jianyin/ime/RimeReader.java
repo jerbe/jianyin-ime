@@ -1,5 +1,7 @@
 package com.jerbe.jianyin.ime;
 
+import com.jerbe.jianyin.AndroidCompat;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -56,20 +58,20 @@ final class RimeReader {
             while ((line = reader.readLine()) != null) {
                 headerBytes += line.length() + 1;
                 if (headerBytes > 2 * 1024 * 1024) throw new IOException("词库文件头过长");
-                String field = line.replace("\uFEFF", "").strip();
+                String field = AndroidCompat.trimUnicode(line.replace("\uFEFF", ""));
                 if (field.isEmpty() || field.startsWith("#")) continue;
                 if (field.equals("---")) { header = true; continue; }
                 if (!header) throw new IOException("请选择 Rime " + SUFFIX + " 文件");
                 if (field.equals("...")) break;
                 int colon = field.indexOf(':');
                 if (colon < 1) continue;
-                String value = field.substring(colon + 1).strip().replace("\"", "").replace("'", "");
+                String value = AndroidCompat.trimUnicode(field.substring(colon + 1)).replace("\"", "").replace("'", "");
                 switch (field.substring(0, colon)) {
                     case "name" -> name = value;
                     case "version" -> version = value;
                 }
             }
-            if (line == null || name.isBlank() || name.length() > 96 || version.isBlank() || version.length() > 64) {
+            if (line == null || AndroidCompat.isBlank(name) || name.length() > 96 || AndroidCompat.isBlank(version) || version.length() > 64) {
                 throw new IOException("词库文件头缺失或无效");
             }
             if (expected != null && !name.equals(expected)) throw new IOException("文件不匹配，请选择 " + expected + SUFFIX);
@@ -80,14 +82,14 @@ final class RimeReader {
             boolean pinyin = !name.equals("wubi86") && !name.equals("english") && !name.equals("association");
             int count = 0, skipped = 0;
             while ((line = reader.readLine()) != null) {
-                if (line.isBlank() || line.startsWith("#")) continue;
+                if (AndroidCompat.isBlank(line) || line.startsWith("#")) continue;
                 int first = line.indexOf('\t'), last = line.indexOf('\t', first + 1);
                 if (last < 0) last = line.length();
                 if (first < 1 || last <= first + 1) throw new IOException("词条格式错误");
                 String word = line.substring(0, first);
                 int space = line.indexOf('\t', last + 1);
-                String weight = last == line.length() ? "" : line.substring(last + 1, space < 0 ? line.length() : space).strip();
-                if (bundled && (space >= 0 || weight.isEmpty() || word.isBlank())) {
+                String weight = last == line.length() ? "" : AndroidCompat.trimUnicode(line.substring(last + 1, space < 0 ? line.length() : space));
+                if (bundled && (space >= 0 || weight.isEmpty() || AndroidCompat.isBlank(word))) {
                     throw new IOException(name + SUFFIX + " 需要词条、编码和权重三列");
                 }
                 long frequency;
@@ -106,7 +108,7 @@ final class RimeReader {
                     boolean valid = switch (name) {
                         case "wubi86" -> code.length() <= 4 && code.chars().allMatch(c -> c >= 'a' && c <= 'y');
                         case "english" -> code.equals(word) && ENGLISH.matcher(code).matches();
-                        case "association" -> !code.isBlank() && code.length() <= 64 && code.indexOf('\0') < 0;
+                        case "association" -> !AndroidCompat.isBlank(code) && code.length() <= 64 && code.indexOf('\0') < 0;
                         default -> false;
                     };
                     if (!valid) {

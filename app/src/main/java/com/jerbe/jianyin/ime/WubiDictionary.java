@@ -1,5 +1,7 @@
 package com.jerbe.jianyin.ime;
 
+import com.jerbe.jianyin.AndroidCompat;
+
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -19,7 +21,7 @@ final class WubiDictionary {
             codes.putIfAbsent(row.word(), row.code());
             entries.computeIfAbsent(row.code(), k -> new LinkedHashSet<>()).add(row.word());
         }
-        exact = Set.copyOf(entries.keySet());
+        exact = AndroidCompat.copySet(entries.keySet());
         Map<String, Set<String>> prefixes = new LinkedHashMap<>();
         entries.forEach((code, words) -> {
             for (int i = 1; i < code.length(); i++) {
@@ -34,8 +36,8 @@ final class WubiDictionary {
     }
 
     List<String> lookup(String input) {
-        if (input == null || input.isEmpty() || input.length() > MAX_CODE_LENGTH) return List.of();
-        return new ArrayList<>(entries.getOrDefault(input.toLowerCase(Locale.ROOT), Set.of()));
+        if (input == null || input.isEmpty() || input.length() > MAX_CODE_LENGTH) return AndroidCompat.list();
+        return new ArrayList<>(entries.getOrDefault(input.toLowerCase(Locale.ROOT), AndroidCompat.set()));
     }
 
     List<String> merge(String code, List<String> base, List<PinyinDictionary.Word> extra) {

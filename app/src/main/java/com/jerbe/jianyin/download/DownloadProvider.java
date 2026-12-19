@@ -209,13 +209,25 @@ public final class DownloadProvider extends ContentProvider {
         private String text(String address, int limit, boolean asset) throws IOException {
             HttpsURLConnection connection = connect(address, false, asset);
             try (InputStream in = connection.getInputStream()) {
-                byte[] data = in.readNBytes(limit + 1);
+                byte[] data = readLimited(in, limit + 1);
                 checkCancelled();
                 if (data.length == 0 || data.length > limit) throw new IOException();
                 return new String(data, StandardCharsets.UTF_8);
             } finally {
                 disconnect(connection);
             }
+        }
+
+        private byte[] readLimited(InputStream in, int limit) throws IOException {
+            byte[] data = new byte[limit];
+            int offset = 0;
+            while (offset < data.length) {
+                int count = in.read(data, offset, data.length - offset);
+                if (count < 0) break;
+                if (count == 0) continue;
+                offset += count;
+            }
+            return offset == data.length ? data : java.util.Arrays.copyOf(data, offset);
         }
 
         private AppRelease release() throws IOException, JSONException {

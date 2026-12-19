@@ -11,6 +11,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
@@ -120,12 +121,21 @@ public class MainActivity extends Activity {
         String previousText = trial == null ? "" : trial.getText().toString();
         palette = JianYinPreferences.palette(this);
         getWindow().setStatusBarColor(palette.surface);
-        getWindow().setNavigationBarColor(palette.surface);
-        WindowInsetsController bars = getWindow().getDecorView().getWindowInsetsController();
-        if (bars != null) {
-            int lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                    | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-            bars.setSystemBarsAppearance(Color.luminance(palette.surface) > 0.5f ? lightBars : 0, lightBars);
+        boolean light = Color.luminance(palette.surface) > 0.5f;
+        // Before API 26 the navigation buttons are always light.
+        getWindow().setNavigationBarColor(light && Build.VERSION.SDK_INT < Build.VERSION_CODES.O
+                ? Color.BLACK : palette.surface);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController bars = getWindow().getDecorView().getWindowInsetsController();
+            if (bars != null) {
+                int lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                        | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                bars.setSystemBarsAppearance(light ? lightBars : 0, lightBars);
+            }
+        } else {
+            int flags = light ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0;
+            if (light && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            getWindow().getDecorView().setSystemUiVisibility(flags);
         }
         page = new ScrollView(this);
         page.setId(R.id.settings_scroll);
@@ -159,8 +169,12 @@ public class MainActivity extends Activity {
         heading.addView(status);
         trial = new EditText(this);
         trial.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
-        trial.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
-        trial.setImportantForContentCapture(View.IMPORTANT_FOR_CONTENT_CAPTURE_NO);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            trial.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            trial.setImportantForContentCapture(View.IMPORTANT_FOR_CONTENT_CAPTURE_NO);
+        }
         trial.setSaveEnabled(false);
         trial.setFreezesText(false);
         trial.setTextColor(palette.text);
@@ -384,8 +398,10 @@ public class MainActivity extends Activity {
     private void addOption(LinearLayout parent, Button option) {
         option.setMaxLines(1);
         option.setHorizontallyScrolling(false);
-        option.setAutoSizeTextTypeUniformWithConfiguration(ui.dp(10), Math.max(ui.dp(11), Math.round(option.getTextSize())),
-                Math.max(1, ui.dp(1)), TypedValue.COMPLEX_UNIT_PX);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            option.setAutoSizeTextTypeUniformWithConfiguration(ui.dp(10), Math.max(ui.dp(11), Math.round(option.getTextSize())),
+                    Math.max(1, ui.dp(1)), TypedValue.COMPLEX_UNIT_PX);
+        }
         LinearLayout.LayoutParams params = ui.weighted();
         if (parent.getChildCount() != 0) params.setMarginStart(ui.dp(8));
         parent.addView(option, params);
@@ -399,7 +415,9 @@ public class MainActivity extends Activity {
         card.addView(title, ui.below(18));
         SeekBar slider = new SeekBar(this);
         slider.setContentDescription(label);
-        slider.setStateDescription(valueLabel.getText());
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            slider.setStateDescription(valueLabel.getText());
+        }
         slider.setMax((max - min) / step);
         slider.setThumbTintList(ColorStateList.valueOf(palette.accent));
         slider.setProgressTintList(ColorStateList.valueOf(palette.accent));
@@ -409,7 +427,9 @@ public class MainActivity extends Activity {
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
                 int value = min + progress * step;
                 valueLabel.setText(getString(R.string.size_dp, value));
-                bar.setStateDescription(valueLabel.getText());
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    bar.setStateDescription(valueLabel.getText());
+                }
                 if (fromUser) save.accept(value);
             }
 

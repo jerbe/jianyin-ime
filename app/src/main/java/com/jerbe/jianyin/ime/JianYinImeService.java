@@ -1,13 +1,19 @@
 package com.jerbe.jianyin.ime;
 
+import android.annotation.SuppressLint;
 import android.inputmethodservice.InputMethodService;
 import android.util.Log;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodSubtype;
 
 import java.io.IOException;
 
 public class JianYinImeService extends InputMethodService {
+    // An inlined bit in imeOptions. Our own editor and IME honor it on API 24 and 25 too.
+    @SuppressLint("InlinedApi")
+    static final int NO_PERSONALIZED_LEARNING = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING;
+
     private static final String TAG = "JianYinIme";
     private KeyboardView keyboardView;
     private static WubiDictionary wubi;

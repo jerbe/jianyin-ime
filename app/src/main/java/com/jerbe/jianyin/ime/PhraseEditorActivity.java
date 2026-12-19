@@ -1,9 +1,12 @@
 package com.jerbe.jianyin.ime;
 
+import com.jerbe.jianyin.AndroidCompat;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.os.Bundle;
+import android.os.Build;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
@@ -63,9 +66,13 @@ public final class PhraseEditorActivity extends Activity {
         input.setId(android.R.id.edit);
         input.setHint("输入常用语");
         input.setSingleLine();
-        input.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
-        input.setImportantForContentCapture(View.IMPORTANT_FOR_CONTENT_CAPTURE_NO);
-        input.setImeOptions(EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING | EditorInfo.IME_ACTION_DONE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            input.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            input.setImportantForContentCapture(View.IMPORTANT_FOR_CONTENT_CAPTURE_NO);
+        }
+        input.setImeOptions(JianYinImeService.NO_PERSONALIZED_LEARNING | EditorInfo.IME_ACTION_DONE);
         if (index >= 0) input.setText(entries.get(index));
         input.setSelection(input.length());
         panel.addView(input);
@@ -81,7 +88,7 @@ public final class PhraseEditorActivity extends Activity {
                 }).show());
         button(actions, "取消", this::finish);
         Runnable submit = () -> {
-            String value = input.getText().toString().strip();
+            String value = AndroidCompat.trimUnicode(input.getText().toString());
             if (value.isEmpty()) {
                 input.setError("请输入常用语");
                 return;
