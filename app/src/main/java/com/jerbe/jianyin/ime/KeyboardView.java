@@ -2048,10 +2048,14 @@ final class KeyboardView extends LinearLayout {
     }
 
     private String selectedPrefix() {
+        return outputText(selectedPrefixText());
+    }
+
+    private String selectedPrefixText() {
         if (segments.isEmpty()) return "";
         StringBuilder text = new StringBuilder();
         for (Segment segment : segments) text.append(segment.word());
-        return outputText(text.toString());
+        return text.toString();
     }
 
     private String rawCode() {
@@ -2074,9 +2078,9 @@ final class KeyboardView extends LinearLayout {
         InputConnection ic = connection();
         if (ic == null || !ic.commitText(selectedPrefix() + candidateOutput(word), 1)) return;
         if (!englishDraft) recordSelection(word);
-        lastWord = !englishDraft && pendingSuffix.isEmpty() && canPredict() ? lastWord + word : "";
+        lastWord = !englishDraft && pendingSuffix.isEmpty() && canPredict()
+                ? PinyinDictionary.appendContext(lastWord, selectedPrefixText() + word) : "";
         finishComposition();
-        if (lastWord.length() > 8) lastWord = lastWord.substring(lastWord.length() - 8);
         choices = lastWord.isEmpty() ? AndroidCompat.list() : PinyinDictionary.associations(lastWord);
         if (temporaryPinyin) setTemporaryPinyin(false);
         if (page == Page.MORE) {

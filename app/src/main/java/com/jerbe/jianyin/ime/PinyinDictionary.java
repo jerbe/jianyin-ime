@@ -176,6 +176,19 @@ public final class PinyinDictionary {
         return new ArrayList<>(result);
     }
 
+    static String appendContext(String previous, String committed) {
+        String prior = previous == null ? "" : previous;
+        String next = committed == null ? "" : committed;
+        int count = prior.codePointCount(0, prior.length()) + next.codePointCount(0, next.length());
+        if (count <= 8) return prior + next;
+        int keepPrior = Math.max(0, 8 - Math.min(3, next.codePointCount(0, next.length())));
+        int priorCount = prior.codePointCount(0, prior.length());
+        String tail = prior.substring(prior.offsetByCodePoints(0, Math.max(0, priorCount - keepPrior)));
+        int nextCount = next.codePointCount(0, next.length());
+        if (nextCount > 8) next = next.substring(next.offsetByCodePoints(0, nextCount - 8));
+        return tail + next;
+    }
+
     private static boolean matchesLetter(char typed, char letter) {
         return typed == letter || (typed >= '2' && typed <= '9' && typed == DIGITS.charAt(letter - 'a'));
     }
@@ -489,9 +502,9 @@ public final class PinyinDictionary {
                     lookup(head.typed, head.nineKey).addTo(leading, LIMIT);
                 }
                 if (leading.isEmpty()) continue;
-                // Offer the same homophones as decoding this prefix on its own.
-                for (Path path : paths.get(end)) leading.putIfAbsent(path.text, path.pinyin);
                 String rest = code.remainingAfter(head);
+                if (rest.isEmpty() && hasExactCode(code.key) && exactWholeMatches(whole, code)) return whole;
+                for (Path path : paths.get(end)) leading.putIfAbsent(path.text, path.pinyin);
                 Map<String, String> pending = new HashMap<>();
                 for (var entry : leading.entrySet()) {
                     pending.put(entry.getKey(), rest);
@@ -501,6 +514,15 @@ public final class PinyinDictionary {
                 return new Result(whole.spelling, leading, AndroidCompat.list(), pending);
             }
             return whole;
+        }
+
+        private boolean exactWholeMatches(Result whole, Code code) {
+            for (String word : whole.choices) {
+                String spelling = whole.spellingFor(word);
+                if (word.codePointCount(0, word.length()) >= 3
+                        && spellingCode(spelling, code.nineKey).equals(code.key)) return true;
+            }
+            return false;
         }
 
         private void decode() {
@@ -667,6 +689,7 @@ public final class PinyinDictionary {
             if (cost > 0) canSplit = cost > SpellingCorrection.REPEAT
                     && (!decoded.isEmpty() || code.mayContainInitials(index, decodedEnd, first));
         }
-        return new Result(typed, choices, canSplit ? code.prefixes(paths, decodedEnd) : AndroidCompat.list(), AndroidCompat.map());
+        List<String> prefixes = canSplit ? code.prefixes(paths, decodedEnd) : AndroidCompat.list();
+        return new Result(typed, choices, prefixes, AndroidCompat.map());
     }
 }

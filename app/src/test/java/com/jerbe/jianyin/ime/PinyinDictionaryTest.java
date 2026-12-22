@@ -245,6 +245,10 @@ public final class PinyinDictionaryTest {
     }
 
     private void checkCandidateRanking() {
+        equals("我今天下午", PinyinDictionary.appendContext("我", "今天下午"), "preserve full segmented phrase for associations");
+        equals("我已经到家今天下午有事", PinyinDictionary.appendContext("我已经到家", "今天下午有事"), "retain recent complete association context");
+        contains(PinyinDictionary.associations(PinyinDictionary.appendContext("我", "今天")), "天气",
+                "segmented context uses complete phrase associations");
         List<String> choices = List.of("是", "十", "时", "事");
         String counts = null;
         for (String word : List.of("时", "时", "时", "事", "事", "十")) {
@@ -291,9 +295,16 @@ public final class PinyinDictionaryTest {
 
     private void checkPhraseSegments() {
         var decoder = new PinyinDictionary.Decoder();
+        var overlap = decoder.forComposition(PinyinDictionary.lookup("wxchifan", false, decoder), List.of());
+        equals("hifan", overlap.remaining.get("我想吃"), "mixed initials retain unconsumed full-pinyin tail");
+        var nineOverlap = decoder.forComposition(PinyinDictionary.lookup("9694264244326", true, decoder), List.of());
+        contains(nineOverlap.choices, "我想吃饭", "complete T9 sentence remains selectable");
         for (String[] test : new String[][]{
                 {"nihaoda", "你好", "da"}, {"ni'hao'da", "你好", "da"}, {"nihao'da'", "你好", "da'"},
                 {"nihaoshijieda", "你好世界", "da"}, {"nihaoqxz", "你好", "qxz"},
+                {"woxiangchifan", "我想吃", "fan"},
+                {"woshizhongguoren", "我是", "zhongguoren"}, {"woyijingdaojiale", "我", "yijingdaojiale"},
+                {"jintianxiawuyoushi", "今天下午", "youshi"},
                 {"nihaoqx", "你好", "qx"}, {"zhongguojk", "中国", "jk"}, {"nihaohh", "你好", "hh"},
                 {"nihaod", "你好", "d"}, {"nihaox", "你好", "x"}, {"nihaobp", "你好", "bp"},
                 {"nihaom", "你好吗", ""}, {"6442655", "你好", "55"},
@@ -312,6 +323,8 @@ public final class PinyinDictionaryTest {
                 equals(test[2], result.remaining.getOrDefault(test[1], ""), "remaining code " + input);
             }
         }
+        var complete = decoder.forComposition(PinyinDictionary.lookup("woxiangchifan", false, decoder), List.of());
+        contains(complete.choices, "我想吃饭", "exact complete phrase remains selectable");
         for (String input : List.of("nihoa", "nhao", "nihso", "nihhao", "nihaoo")) {
             var typo = decoder.forComposition(PinyinDictionary.lookup(input, false, decoder), List.of());
             equals("你好", typo.choices.get(0), "preserve spelling correction " + input);
