@@ -60,6 +60,8 @@ final class KeyboardView extends LinearLayout {
     private enum Page { LETTERS, NUMBERS, QUICK, SYMBOLS, EMOJI, PHRASES, TOOLS, TOOLBAR, EDIT, LAYOUT, THEMES, CLIPBOARD, MORE }
     private record Segment(String input, String remaining, String word) {}
     private final ArrayDeque<Segment> segments = new ArrayDeque<>();
+    private final ArrayDeque<String> pausedInput = new ArrayDeque<>();
+    private String pausedSuffix = "";
     private boolean singleMode;
     private Map<String, String> remaining = AndroidCompat.map();
     private boolean temporaryPinyin, symbolsLocked;
@@ -244,6 +246,8 @@ final class KeyboardView extends LinearLayout {
         sensitive = password || editor != null && (editor.imeOptions & JianYinImeService.NO_PERSONALIZED_LEARNING) != 0;
         ascii = password || (kind == InputType.TYPE_CLASS_TEXT && (variation == InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
                 || variation == InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS || variation == InputType.TYPE_TEXT_VARIATION_URI));
+        pausedInput.clear();
+        pausedSuffix = "";
         layout = JianYinPreferences.getLayout(service);
         preferredChinese = JianYinPreferences.isChinese(service);
         chinese = !ascii && preferredChinese;
@@ -257,6 +261,8 @@ final class KeyboardView extends LinearLayout {
         JianYinPreferences.preferences(service).unregisterOnSharedPreferenceChangeListener(preferenceChange);
         keyPress.cancel();
         clearState();
+        pausedInput.clear();
+        pausedSuffix = "";
         if (page == Page.MORE || page == Page.CLIPBOARD) body.removeAllViews();
         resetHeader();
     }
@@ -413,12 +419,37 @@ final class KeyboardView extends LinearLayout {
             symbolPage = 0;
             symbolsLocked = false;
         }
-        if (next == home()) multiTap.reset();
-        else endTyping();
-        if (composing.isEmpty()) resetCandidates();
+        boolean keyboardPage = next == Page.LETTERS || next == Page.NUMBERS || next == Page.QUICK || next == Page.SYMBOLS;
+        boolean oldKeyboardPage = page == Page.LETTERS || page == Page.NUMBERS || page == Page.QUICK || page == Page.SYMBOLS;
+        if (!oldKeyboardPage && keyboardPage && composing.isEmpty() && !pausedInput.isEmpty()) restoreTyping();
+        if (oldKeyboardPage && !keyboardPage && !composing.isEmpty()) pauseTyping();
+        if (keyboardPage) multiTap.reset();
+        else if (composing.isEmpty()) resetCandidates();
         page = next;
         tab = null;
         rebuild();
+    }
+
+    private void pauseTyping() {
+        if (!composing.isEmpty()) pausedInput.addLast(composing);
+        pausedSuffix += pendingSuffix;
+        temporaryPinyin = false;
+        finishComposition();
+        choices = AndroidCompat.list();
+        decoder = null;
+    }
+
+    private void restoreTyping() {
+        String resumed = String.join("", pausedInput);
+        pausedInput.clear();
+        if (resumed.isEmpty()) return;
+        composing = resumed;
+        pendingSuffix = pausedSuffix;
+        pausedSuffix = "";
+        decoder = null;
+        if (chinese && wubiLayout()) temporaryPinyin = true;
+        beginLearning();
+        refreshChoices();
     }
 
     private void rebuild() {
@@ -2099,6 +2130,8 @@ final class KeyboardView extends LinearLayout {
     }
 
     private void cancelComposition() {
+        pausedInput.clear();
+        pausedSuffix = "";
         if (temporaryPinyin && !composing.isEmpty()) setTemporaryPinyin(false);
         clearCandidates();
         if (page == Page.MORE) show(home());
