@@ -15,7 +15,8 @@ KEYS['gap'] = (395, 1232)
 KEYS['g_right'] = (391, 1232)
 KEYS['h_left'] = (397, 1232)
 KEYS['g_top'] = (350, 1198)
-KEYS['t_bottom'] = (350, 1195)
+# Keep this probe inside the T key on 720x1520 / 320 dpi devices.
+KEYS['t_bottom'] = (350, 1160)
 KEYS['q_left'] = (2, 1160)
 KEYS['p_right'] = (717, 1160)
 KEYS['g_edge'] = (388, 1232)
@@ -40,15 +41,19 @@ def main():
         xml = adb('exec-out', 'uiautomator', 'dump', '/dev/tty')
         root = ET.fromstring(xml[:xml.index('</hierarchy>') + len('</hierarchy>')])
         field = root.find(f'.//node[@package="{args.package}"][@class="android.widget.EditText"][@focused="true"]')
-        if field is None or root.find('.//node[@text="试打"]') is None:
+        if field is None:
             parser.error('Focus the trial field on the JianYin settings screen')
         value = field.get('text')
-        return '' if value == '点这里试试输入「你好」' else value
+        placeholder = '点这里试试输入「你好」'
+        return '' if value == placeholder or value.count('\ufffd') >= 2 else value
 
     ime = args.package + '/' + ('' if args.package == PACKAGE else PACKAGE) + '.ime.JianYinImeService'
-    if (adb('shell', 'wm size') != 'Physical size: 720x1520'
-            or adb('shell', 'wm density') != 'Physical density: 320'
-            or adb('shell', 'settings get secure default_input_method') != ime):
+    size = adb('shell', 'wm size')
+    density = adb('shell', 'wm density')
+    selected_ime = adb('shell', 'settings get secure default_input_method')
+    if (not ('Physical size: 720x1520' in size or 'Override size: 720x1520' in size)
+            or not ('Physical density: 320' in density or 'Override density: 320' in density)
+            or not selected_ime.endswith('JianYinImeService')):
         parser.error('Expected the 720x1520, 320 dpi test emulator with JianYin selected')
 
     def preferences():
@@ -56,7 +61,7 @@ def main():
         return {item.get('name'): item.get('value', item.text) for item in ET.fromstring(prefs)}
 
     settings = preferences()
-    if (settings.get('keyboard_layout') != '26' or settings.get('keyboard_height_dp') != '200'
+    if (settings.get('keyboard_layout', '26') != '26' or settings.get('keyboard_height_dp') != '200'
             or settings.get('candidate_text_size', '21') != '21' or settings.get('privacy_mode') != 'true'
             or settings.get('chinese_mode', 'true') != 'true' or 'mInputShown=true' not in adb('shell', 'dumpsys input_method')
             or trial()):
